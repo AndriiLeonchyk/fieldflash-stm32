@@ -52,13 +52,14 @@ Notes:
 
 - LCSC states that it does not accept orders from Ukraine, so its prices are used only as a reference.
 - JLCPCB boards are delivered to Ukraine through forwarding services; assembled boards may not be accepted, so the design must also allow hand assembly.
-- TME (Poland) accepts orders from Ukraine but warns of delays. As of December 2026 it does not list the IP5306 or the W25Q256, and the STM32F405RGT6 is listed as hard to obtain with no stock. TME is therefore a secondary source; Ukrainian shops and marketplaces come first.
+- TME (Poland) accepts orders from Ukraine but warns of delays. As of December 2026 it does not list the W25Q256, and the STM32F405RGT6 is listed as hard to obtain with no stock. TME is therefore a secondary source; Ukrainian shops and marketplaces come first.
 
 ## Open questions
 
 - [ ] First 2–3 target platforms: which flight controllers, ESCs and receivers are most common in the field
 - [ ] Connector type for the USB host port to the drone (USB-C receptacle + cable, or other)
-- [ ] Power IC: IP5306 light-load shutdown (see [decisions.md](decisions.md)). The standard IP5306 is sold in Ukraine; the IP5306-I2C variant was not found there
+- [x] Power IC: IP5306 replaced by TP4056 + MT3608 + ME6211 (see [decisions.md](decisions.md))
+- [ ] Charging below 0 °C: dimension the NTC on the TP4056 TEMP pin
 - [ ] Flash capacity: 32 MB or 64 MB (same SOIC-16 footprint)
 - [ ] A second EU source for the STM32F405 and the W25Q256 (TME does not stock them)
 - [ ] VBUS switch with current limiting and reverse-current blocking; TVS array for the JST-SH lines

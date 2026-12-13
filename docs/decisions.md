@@ -16,23 +16,55 @@ Each decision is recorded together with its reason and the rejected options — 
 - Layout: ~4 MB as a FAT drive for USB (`INBOX`, `REPORT.TXT`) — it only holds one package while it is checked — and the rest as LittleFS for verified profiles.
 - Note: capacities above 16 MB require 4-byte addressing — handled in the driver.
 
-## Power: LiPo 1S 500 mAh + IP5306 + 3.3 V LDO
+## Power: LiPo 1S 500 mAh, discrete charger + boost + LDO
 
-- The IP5306 charges the battery from USB and outputs 5 V — the VBUS voltage for the drone.
-- The IP5306 has no 3.3 V output, so the logic uses a separate LDO (ME6211 or AP2112K-3.3).
+```
+USB 5 V ──► TP4056 charger ──► LiPo 1S
+   │                              │
+   └─► Schottky ─┐        AO3401 (load sharing)
+                 ▼                │
+               VSYS ◄─────────────┘   3.0–5 V
+                 ├─► ME6211 LDO ──► 3.3 V logic (always on)
+                 └─► MT3608 boost (EN from MCU) ──► 5 V ──► VBUS switch ──► drone
+```
+
+| Block | Part | Package | Role |
+| --- | --- | --- | --- |
+| Charger | TP4056 | SOP-8 | linear Li-ion charger, 4.2 V, current set by RPROG |
+| Load sharing | AO3401 P-MOSFET + SS34 Schottky | SOT-23, SMA | USB powers the system while the battery charges; the battery takes over when USB is unplugged |
+| 3.3 V rail | ME6211C33 | SOT-23-5 | LDO for the MCU, flash, OLED |
+| 5 V rail | MT3608 + inductor + SS34 | SOT-23-6 | boost converter for the drone's VBUS, enabled by the MCU only while flashing |
+
+**Why this replaced the IP5306.** The IP5306 turns its 5 V output off when the load stays below ~45 mA for 32 s, so the device could lose power while the operator browses the menu. The I2C variant that can disable this was not found in Ukrainian shops, and holding the load above the threshold wastes the battery. The discrete chain has no auto-shutdown and every part in it is sold in Ukraine by several sellers (December 2026: TP4056 ~12–15 UAH, MT3608 ~4–24 UAH, ME6211 ~7.5–10.5 UAH, AO3401 ~1–15 UAH, SS34 ~2–5 UAH).
+
+**Side benefits.**
+
+- The 5 V boost runs only while a target is being flashed; in the menu the device draws only the 3.3 V logic. The IP5306 kept its 5 V boost running all the time.
+- The 3.3 V LDO is fed from VSYS (3.0–5 V) rather than from 5 V, so it no longer burns a third of the energy dropping 5 V to 3.3 V.
+
+**Calculations (from datasheets; to be confirmed by measurement).**
+
+- **Charge current:** RPROG = 5 kΩ → 250 mA (0.5 C for 500 mAh), per the TP4056 table. Lower current is kinder to the cell in the cold.
+- **5 V output:** MT3608 reference 0.6 V; R1 = 73.2 kΩ, R2 = 10 kΩ → 0.6 × (1 + 73.2 / 10) ≈ 5.0 V.
+- **Boost input current:** for 5 V × 0.5 A to the drone at VBAT = 3.4 V and ~85 % efficiency, I_in ≈ 2.5 W / (3.4 V × 0.85) ≈ 0.87 A — well below the MT3608 switch limit (4 A in the Aerosemi datasheet; some revisions state 2 A).
+- **3.3 V headroom:** ME6211 dropout is 110–280 mV at 100 mA depending on the datasheet revision, so the 3.3 V rail holds down to VBAT ≈ 3.45–3.6 V. Below that the firmware reports a low battery and shuts down.
 - **Battery life estimate:** ~7 mAh per flash → 500 / 7 ≈ 70 in theory; with a margin for cold and ageing, 50–60 flashes per charge.
-- The VBUS line to the drone has a current-limited switch: a short circuit in the cable must not shut down the whole device.
-- The switch must also block reverse current: a drone powered from its own battery can drive 5 V back into VBUS.
 
-**Known risk — IP5306 light-load shutdown.** Per the datasheet, the IP5306 turns its 5 V output off when the load stays below ~45 mA for 32 s. While the operator is browsing the menu, the device may draw less than that and lose power. Options under evaluation:
+**Points to handle in the schematic.**
 
-| Option | Trade-off | Available in Ukraine (Dec 2026) |
-| --- | --- | --- |
-| IP5306 I2C variant | auto-shutdown can be disabled over I2C; one more bus device | not found in Ukrainian shops |
-| A different charger / power-path IC with a 3.3 V rail | removes the problem and the 5 V → 3.3 V LDO loss; new part to qualify | to be checked per part |
-| Periodic keep-alive load | simple, but wastes battery — rejected | — |
+- A simple boost has no output disconnect: with EN low, VBAT minus a diode drop still reaches its output. The current-limited VBUS switch after the boost provides the real disconnect.
+- The VBUS switch must also block reverse current: a drone powered from its own battery can drive 5 V back into VBUS.
+- LiPo cells must not be charged below 0 °C. The TP4056 TEMP pin with an NTC can block charging outside a safe window — to be dimensioned.
+- The cell is assumed to carry its own protection board (over-discharge, short circuit).
 
-The standard IP5306 (ESOP-8) is widely sold on Ukrainian marketplaces, but keeping it would mean holding the load above the threshold — the rejected keep-alive option. The real choice is between the imported I2C variant and a different power IC that is available in Ukraine.
+**Rejected options.**
+
+| Option | Why not |
+| --- | --- |
+| IP5306 | light-load auto-shutdown; boost always on |
+| IP5306-I2C | fixes the shutdown, but not found in Ukrainian shops |
+| Power-path charger ICs (BQ24074, MCP73871) | QFN packages, higher price, availability in Ukraine unconfirmed |
+| Periodic keep-alive load | wastes the battery |
 
 ## User interface: 0.96" OLED + rotary encoder with button
 

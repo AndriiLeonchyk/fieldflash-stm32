@@ -73,10 +73,12 @@ A full ArduPilot flash takes roughly 15–60 s (limited by the target's own flas
 ```mermaid
 flowchart LR
     PC["Admin PC<br/>USB-C"] -->|USB OTG FS<br/>INBOX drive| MCU
-    BAT["LiPo 1S<br/>500 mAh"] --> PMIC["IP5306<br/>charger + 5 V"]
-    PMIC -->|5 V| LDO["3.3 V LDO"]
+    BAT["LiPo 1S<br/>500 mAh"] <--> CHG["TP4056 charger<br/>+ load sharing"]
+    CHG -->|VSYS 3.0–5 V| LDO["ME6211<br/>3.3 V LDO"]
     LDO -->|3.3 V| MCU["STM32F405RGT6<br/>LQFP64"]
-    PMIC -->|5 V| SW["Current-limited<br/>power switch"]
+    CHG -->|VSYS| BOOST["MT3608 boost<br/>5 V, on demand"]
+    MCU -.->|EN| BOOST
+    BOOST -->|5 V| SW["Current-limited<br/>power switch"]
     SW -->|VBUS| TUSB["USB to drone"]
     MCU -->|USB OTG HS<br/>embedded FS PHY| TUSB
     MCU -->|SPI1| FLASH["SPI NOR flash<br/>32–64 MB"]
@@ -89,7 +91,7 @@ flowchart LR
 | --- | --- | --- |
 | Microcontroller | STM32F405RGT6, LQFP64 | two USB controllers: one as a device for the PC, one as a host for the drone; 192 KB RAM |
 | Storage | W25Q256 or W25Q512, SOIC-16, 32–64 MB | FAT drive (~4 MB) for `INBOX` + LittleFS for verified profiles; 15–60 profiles depending on capacity |
-| Power | LiPo 1S 500 mAh, IP5306, 3.3 V LDO | USB charging, 5 V for the target, 3.3 V for logic |
+| Power | LiPo 1S 500 mAh, TP4056, MT3608, ME6211 | USB charging, 5 V for the target only while flashing, 3.3 V for logic |
 | User interface | 0.96" OLED, rotary encoder with button, LED | works in gloves, readable outdoors |
 | Connectors | USB-C (PC), USB host port (drone; connector type is an open question), JST-SH 8-pin | USB flashing, UART, SWD, ESC |
 
@@ -105,7 +107,7 @@ The full microcontroller and connector pinout is in [docs/pinout.md](docs/pinout
 | STM32F405RGT6 in LQFP64 | two USB controllers (to the PC and to the drone); the same F4 family used in many flight controllers; LQFP is easier to solder and inspect than QFN |
 | On-board SPI flash instead of microSD | smaller; a card cannot be lost or swapped |
 | Loading "like a USB stick" via `INBOX` | familiar to the administrator, yet only verified files reach working storage |
-| LiPo 1S + IP5306 + separate LDO | the IP5306 only outputs 5 V, so a 3.3 V LDO is needed; estimated ~7 mAh per flash → 50–60 flashes per charge |
+| Discrete charger + boost + LDO instead of a power-bank IC | no light-load auto-shutdown; 5 V boost runs only while flashing; all parts sold in Ukraine; estimated ~7 mAh per flash → 50–60 flashes per charge |
 | Encoder + OLED | operation in gloves without a touchscreen |
 | 2-layer, 1.6 mm board | top layer for components and signals, bottom layer a solid ground plane — sufficient even for USB |
 | Parts available in Ukraine, hand-solderable packages | every part has two sources reachable from Ukraine; 0603 passives and leaded ICs allow hand assembly |
@@ -128,7 +130,7 @@ A hierarchical schematic, one sheet per functional block:
 | --- | --- |
 | `00_Top` | top level: connections between blocks |
 | `01_MCU` | STM32F405, 8 MHz crystal, power decoupling, VCAP, BOOT0, own SWD |
-| `02_Power` | LiPo, IP5306, 3.3 V LDO, battery voltage sensing |
+| `02_Power` | LiPo, TP4056 charger, load sharing, MT3608 5 V boost, ME6211 3.3 V LDO, battery voltage sensing |
 | `03_USB_PC` | USB-C to the PC, ESD protection |
 | `04_Target` | USB host to the drone, current-limited 5 V switch, JST-SH connector, series resistors and TVS |
 | `05_Storage` | SPI NOR flash (W25Q256 / W25Q512) |
@@ -151,7 +153,7 @@ Routing goes from the most critical nets to the least critical, by hand:
 2. **Crystal** — right next to PH0/PH1, solid ground underneath.
 3. **MCU power** — 100 nF next to every VDD pin (no further than 2–3 mm; power enters the capacitor pad first), VDDA through a ferrite bead, 2.2 µF on VCAP1/VCAP2.
 4. **SPI to flash** — short.
-5. **Power circuits** — compact IP5306 loop, wide 5 V traces.
+5. **Power circuits** — compact MT3608 switching loop (input capacitor, inductor, diode, output capacitor close together), wide 5 V traces.
 6. All other signals.
 
 The bottom layer is a solid ground plane, uncut under USB, SPI and the crystal; every ground pad has a via to ground next to it.

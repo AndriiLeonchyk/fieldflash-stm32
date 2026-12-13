@@ -5,6 +5,8 @@ It flashes and configures vehicles without a laptop, without a phone and without
 
 This repository holds the complete product design: the printed circuit board in **Altium Designer** (schematic, layout, 3D model, manufacturing files), the embedded firmware in C, and a Python tool that prepares and signs firmware profiles. The core of the project is the hardware design in Altium — from requirements and component libraries to Gerber files and a 3D render of the finished device.
 
+> **Design principle:** the device must be easy to assemble and every component must be easy to buy in Ukraine. See [Designed to be built in Ukraine](#designed-to-be-built-in-ukraine).
+
 ---
 
 ## Contents
@@ -14,6 +16,7 @@ This repository holds the complete product design: the printed circuit board in 
 - [What it flashes](#what-it-flashes)
 - [How the device is built](#how-the-device-is-built)
 - [Key decisions and why](#key-decisions-and-why)
+- [Designed to be built in Ukraine](#designed-to-be-built-in-ukraine)
 - [Altium design workflow](#altium-design-workflow)
 - [Repository structure](#repository-structure)
 - [Status](#status)
@@ -113,6 +116,31 @@ The full microcontroller and connector pinout is in [docs/pinout.md](docs/pinout
 | Parts available in Ukraine, hand-solderable packages | every part has two sources reachable from Ukraine; 0603 passives and leaded ICs allow hand assembly |
 
 More detail with calculations is in [docs/decisions.md](docs/decisions.md); numeric requirements are in [docs/requirements.md](docs/requirements.md).
+
+## Designed to be built in Ukraine
+
+**Goal:** anyone with an ordinary soldering iron must be able to assemble FieldFlash from parts that can be bought in Ukraine today — without waiting for a foreign distributor and without special equipment.
+
+A field tool is only useful if it can be built, repaired and replicated where it is used. The first component selection was based on prices from a large Chinese distributor, which turned out not to accept orders from Ukraine; one part was also not sold in Ukraine at all. The component list was therefore reviewed against what Ukrainian shops actually stock, and several parts were changed.
+
+### What was changed and why
+
+| Before | After | Why |
+| --- | --- | --- |
+| IP5306 power-bank IC | TP4056 charger + MT3608 boost + ME6211 LDO + AO3401 / SS34 load sharing | the IP5306 switches its output off at light load, and the I2C variant that fixes this is not sold in Ukraine; the new parts are sold by several Ukrainian sellers and are easy to solder |
+| W25Q512 flash only (64 MB) | SOIC-16 footprint for W25Q256 (32 MB) or W25Q512 (64 MB) | the W25Q256 is cheaper and easier to find in Ukraine; the same footprint takes either chip, so capacity is chosen at purchase time without changing the board |
+| 0402 passives considered for size | 0603 passives | can be soldered and reworked with an ordinary iron |
+| any package | leaded packages only: SOIC, SOP, SOT, LQFP | pins are visible, so every joint can be inspected and fixed by hand; no QFN or BGA |
+
+### Rules every component follows
+
+1. **Two sources in Ukraine.** Each part is available from at least two sellers reachable from Ukraine — a Ukrainian shop or marketplace, or an EU distributor that ships to Ukraine.
+2. **Drop-in alternatives.** Where possible a part has a replacement with the same footprint, so a shortage never forces a board redesign.
+3. **Genuine parts.** The microcontroller and memory are bought only from sellers that guarantee original components.
+4. **Hand assembly.** Packages and spacing allow assembly with a soldering iron; machine assembly is an option, not a requirement.
+5. **Few unique parts.** The same capacitor and resistor values are reused everywhere, so there are fewer items to buy and stock.
+
+The full list of sourcing requirements is in [docs/requirements.md](docs/requirements.md#sourcing); the power-chain change with calculations is in [docs/decisions.md](docs/decisions.md).
 
 ## Altium design workflow
 

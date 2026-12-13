@@ -25,7 +25,7 @@ In one minute, restore a supported drone or UGV to the unit's reference firmware
 | --- | --- | --- |
 | Time from "select profile" to "done" | ≤ 60 s for ArduPilot | goal; limited by the target's flash speed |
 | Flashes per charge | ≥ 50 | estimate: ~7 mAh per flash, 500 mAh battery |
-| Profiles stored on the device | 30–60 | estimate: 64 MB flash, images up to 2 MB |
+| Profiles stored on the device | 15–25 (32 MB) or 30–60 (64 MB) | estimate: images up to 2 MB; flash capacity is an open question |
 | Board size | ~45×75 mm | |
 | Enclosure size | ~50×82×16 mm | |
 | Radio modules | none | security requirement |
@@ -36,11 +36,30 @@ In one minute, restore a supported drone or UGV to the unit's reference firmware
 - Only own or permitted firmware; closed vendor firmware is not supported.
 - No Wi-Fi, Bluetooth or any other radio.
 
+## Sourcing
+
+The device must be buildable from parts that can be bought from Ukraine without special arrangements.
+
+| ID | Requirement |
+| --- | --- |
+| S1 | Every part has at least two sources reachable from Ukraine: a Ukrainian distributor or shop, or a distributor in the EU that ships to Ukraine |
+| S2 | Where possible, a part has a drop-in alternative with the same footprint, so a shortage does not force a board change |
+| S3 | Microcontrollers and memory are bought only from sellers that guarantee genuine parts |
+| S4 | Packages are hand-solderable: passives 0603, ICs in SOIC, SOT, SOP or LQFP; QFN, WSON and BGA only when there is no alternative |
+| S5 | A single order of parts stays within the duty-free parcel limit where practical (currently €150 per parcel) |
+
+Notes:
+
+- LCSC states that it does not accept orders from Ukraine, so its prices are used only as a reference.
+- JLCPCB boards are delivered to Ukraine through forwarding services; assembled boards may not be accepted, so the design must also allow hand assembly.
+
 ## Open questions
 
 - [ ] First 2–3 target platforms: which flight controllers, ESCs and receivers are most common in the field
 - [ ] Connector type for the USB host port to the drone (USB-C receptacle + cable, or other)
-- [ ] Power IC: IP5306 light-load shutdown (see [decisions.md](decisions.md))
+- [ ] Power IC: IP5306 light-load shutdown (see [decisions.md](decisions.md)) and its availability in Ukraine
+- [ ] Flash capacity: 32 MB or 64 MB (same SOIC-16 footprint)
+- [ ] EU distributors that ship to Ukraine (for example TME) — confirm terms
 - [ ] VBUS switch with current limiting and reverse-current blocking; TVS array for the JST-SH lines
 - [ ] Operating temperature range
 - [ ] Confirm the numeric requirements by measurement

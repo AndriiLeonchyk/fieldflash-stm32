@@ -79,7 +79,7 @@ flowchart LR
     PMIC -->|5 V| SW["Current-limited<br/>power switch"]
     SW -->|VBUS| TUSB["USB to drone"]
     MCU -->|USB OTG HS<br/>embedded FS PHY| TUSB
-    MCU -->|SPI1| FLASH["W25Q512<br/>64 MB"]
+    MCU -->|SPI1| FLASH["SPI NOR flash<br/>32–64 MB"]
     MCU -->|I2C1| OLED["0.96-inch OLED"]
     ENC["Rotary encoder<br/>with button"] -->|TIM2| MCU
     MCU -->|UART · SWD · NRST · ESC| JST["JST-SH 8-pin<br/>to drone"]
@@ -88,7 +88,7 @@ flowchart LR
 | Block | Component | Role |
 | --- | --- | --- |
 | Microcontroller | STM32F405RGT6, LQFP64 | two USB controllers: one as a device for the PC, one as a host for the drone; 192 KB RAM |
-| Storage | W25Q512, SOIC-16, 64 MB | FAT drive (~8 MB) for `INBOX` + LittleFS for verified profiles; 30–60 profiles |
+| Storage | W25Q256 or W25Q512, SOIC-16, 32–64 MB | FAT drive (~4 MB) for `INBOX` + LittleFS for verified profiles; 15–60 profiles depending on capacity |
 | Power | LiPo 1S 500 mAh, IP5306, 3.3 V LDO | USB charging, 5 V for the target, 3.3 V for logic |
 | User interface | 0.96" OLED, rotary encoder with button, LED | works in gloves, readable outdoors |
 | Connectors | USB-C (PC), USB host port (drone; connector type is an open question), JST-SH 8-pin | USB flashing, UART, SWD, ESC |
@@ -108,6 +108,7 @@ The full microcontroller and connector pinout is in [docs/pinout.md](docs/pinout
 | LiPo 1S + IP5306 + separate LDO | the IP5306 only outputs 5 V, so a 3.3 V LDO is needed; estimated ~7 mAh per flash → 50–60 flashes per charge |
 | Encoder + OLED | operation in gloves without a touchscreen |
 | 2-layer, 1.6 mm board | top layer for components and signals, bottom layer a solid ground plane — sufficient even for USB |
+| Parts available in Ukraine, hand-solderable packages | every part has two sources reachable from Ukraine; 0603 passives and leaded ICs allow hand assembly |
 
 More detail with calculations is in [docs/decisions.md](docs/decisions.md); numeric requirements are in [docs/requirements.md](docs/requirements.md).
 
@@ -130,7 +131,7 @@ A hierarchical schematic, one sheet per functional block:
 | `02_Power` | LiPo, IP5306, 3.3 V LDO, battery voltage sensing |
 | `03_USB_PC` | USB-C to the PC, ESD protection |
 | `04_Target` | USB host to the drone, current-limited 5 V switch, JST-SH connector, series resistors and TVS |
-| `05_Storage` | W25Q512 SPI flash |
+| `05_Storage` | SPI NOR flash (W25Q256 / W25Q512) |
 | `06_UI` | OLED, encoder, button, LED |
 
 ### 3. Board rules

@@ -9,7 +9,7 @@
 | USB to PC (OTG FS) | PA11 (DM), PA12 (DP) | VBUS sensing disabled, or PA9 through a divider |
 | USB to drone (OTG HS, embedded FS PHY) | PB14 (DM), PB15 (DP) | operates as host at Full Speed |
 | 5 V switch on target VBUS | PC8 (EN), PC9 (FAULT) | current-limited switch |
-| SPI flash W25Q512 (SPI1) | PA4 CS, PA5 SCK, PA6 MISO, PA7 MOSI | short routing |
+| SPI flash W25Q256 / W25Q512 (SPI1) | PA4 CS, PA5 SCK, PA6 MISO, PA7 MOSI | short routing |
 | OLED (I2C1) | PB6 SCL, PB7 SDA | |
 | Encoder (TIM2, encoder mode) | PA0, PA1 | |
 | Encoder button | PC13 | input only |

@@ -26,11 +26,13 @@ Each decision is recorded together with its reason and the rejected options — 
 
 **Known risk — IP5306 light-load shutdown.** Per the datasheet, the IP5306 turns its 5 V output off when the load stays below ~45 mA for 32 s. While the operator is browsing the menu, the device may draw less than that and lose power. Options under evaluation:
 
-| Option | Trade-off |
-| --- | --- |
-| IP5306 I2C variant | auto-shutdown can be disabled over I2C; one more bus device |
-| A different charger / power-path IC with a 3.3 V rail | removes the problem and the 5 V → 3.3 V LDO loss; new part to qualify |
-| Periodic keep-alive load | simple, but wastes battery — rejected |
+| Option | Trade-off | Available in Ukraine (Dec 2026) |
+| --- | --- | --- |
+| IP5306 I2C variant | auto-shutdown can be disabled over I2C; one more bus device | not found in Ukrainian shops |
+| A different charger / power-path IC with a 3.3 V rail | removes the problem and the 5 V → 3.3 V LDO loss; new part to qualify | to be checked per part |
+| Periodic keep-alive load | simple, but wastes battery — rejected | — |
+
+The standard IP5306 (ESOP-8) is widely sold on Ukrainian marketplaces, but keeping it would mean holding the load above the threshold — the rejected keep-alive option. The real choice is between the imported I2C variant and a different power IC that is available in Ukraine.
 
 ## User interface: 0.96" OLED + rotary encoder with button
 

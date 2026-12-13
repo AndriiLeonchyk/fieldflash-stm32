@@ -1,0 +1,36 @@
+# --- Altium Designer ---
+History/
+Project Logs for */
+Project Outputs for */
+__Previews/
+*.PrjPcbStructure
+*.SchDocPreview
+*.PcbDocPreview
+*.LOG
+*.bak
+~$*
+
+# --- Firmware build ---
+build/
+Debug/
+Release/
+*.o
+*.d
+*.elf
+*.map
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+
+# --- Signing keys: never in git ---
+keys/
+*.pem
+*.key
+
+# --- OS and editors ---
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/

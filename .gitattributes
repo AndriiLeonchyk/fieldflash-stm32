@@ -1,0 +1,12 @@
+# Altium and 3D model binaries: git does not try to merge them
+*.SchDoc  binary
+*.PcbDoc  binary
+*.SchLib  binary
+*.PcbLib  binary
+*.IntLib  binary
+*.step    binary
+*.STEP    binary
+
+# Altium text files
+*.PrjPcb  text eol=crlf
+*.OutJob  text eol=crlf

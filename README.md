@@ -1,0 +1,219 @@
+# FieldFlash
+
+**A pocket-sized field programmer for drones and UGVs, built on the STM32F405.**
+It flashes and configures vehicles without a laptop, without a phone and without any radio — using only the unit's own verified, digitally signed firmware.
+
+This repository holds the complete product design: the printed circuit board in **Altium Designer** (schematic, layout, 3D model, manufacturing files), the embedded firmware in C, and a Python tool that prepares and signs firmware profiles. The core of the project is the hardware design in Altium — from requirements and component libraries to Gerber files and a 3D render of the finished device.
+
+---
+
+## Contents
+
+- [Why](#why)
+- [How it is used](#how-it-is-used)
+- [What it flashes](#what-it-flashes)
+- [How the device is built](#how-the-device-is-built)
+- [Key decisions and why](#key-decisions-and-why)
+- [Altium design workflow](#altium-design-workflow)
+- [Repository structure](#repository-structure)
+- [Status](#status)
+- [Security](#security)
+- [License](#license)
+
+---
+
+## Why
+
+**Goal:** in one minute, restore any supported drone or UGV to the unit's reference firmware and settings — wearing gloves, in freezing weather, without a laptop.
+
+Today this takes a laptop, or a phone with an app and firmware downloaded from the internet. A laptop is bulky and drains fast in the cold, the phone is needed for other tasks, and Wi-Fi/Bluetooth adapters emit RF and widen the attack surface. On top of that, every operator can flash "their own" version — and the fleet stops being uniform.
+
+FieldFlash is a tool **for a unit**, not for a single pilot: an administrator prepares and signs a set of profiles, and the device in the field flashes only those and keeps a log.
+
+| | Laptop / phone | FieldFlash |
+| --- | --- | --- |
+| What you carry | laptop or phone + cables | one pocket device |
+| Radio (Wi-Fi/BT) | often yes | none |
+| Firmware source | internet, any version | only the unit's signed profiles |
+| Operation in gloves | hard | rotary encoder with push button |
+| Flashing log | no | yes |
+
+## How it is used
+
+```
+1. Select a profile with the encoder  →  2. Plug in the cable  →  3. Press the button
+                                                                      │
+   ┌──────────────────────────────────────────────────────────────────┘
+   ▼
+ detect board → check compatibility → verify signature → flash
+   → verify written image → write parameters → log entry → "DONE"
+```
+
+The device detects the connected board and shows **only compatible** profiles — it is impossible to accidentally flash fixed-wing firmware onto a multicopter.
+
+**How profiles get into the device.** When connected to a PC, FieldFlash appears as a USB drive with an `INBOX` folder. The administrator copies a signed `.pkg` package there. After safe removal, the device verifies the signature, format and compatibility, and only then moves the package into internal working storage. The result of the check is written to `REPORT.TXT` on the same drive. The simplicity of a USB stick is kept, but an unverified file never reaches the working storage.
+
+## What it flashes
+
+| Target | Firmware | Interface | Image size (estimate) |
+| --- | --- | --- | --- |
+| Multicopters (quad to octo) | ArduCopter | USB, ArduPilot bootloader protocol, `.apj` | ~0.8–1 MB and more |
+| Fixed-wing | ArduPlane | USB, same | ~1–2 MB |
+| UGVs on ArduPilot | ArduRover | USB, same | ~1–2 MB |
+| FPV drones | Betaflight / INAV | USB DFU | ~0.4–0.5 MB |
+| ESCs | BLHeli / AM32 | signal wire, half-duplex | small |
+| Receivers | ExpressLRS | UART | small |
+| Any STM32 | — | SWD | — |
+| Parameters | `.param` | MAVLink after flashing | a few KB |
+
+A full ArduPilot flash takes roughly 15–60 s (limited by the target's own flash memory); parameters take seconds. Closed vendor firmware is not supported.
+
+## How the device is built
+
+```mermaid
+flowchart LR
+    PC["Admin PC<br/>USB-C"] -->|USB OTG FS<br/>INBOX drive| MCU
+    BAT["LiPo 1S<br/>500 mAh"] --> PMIC["IP5306<br/>charger + 5 V"]
+    PMIC -->|5 V| LDO["3.3 V LDO"]
+    LDO -->|3.3 V| MCU["STM32F405RGT6<br/>LQFP64"]
+    PMIC -->|5 V| SW["Current-limited<br/>power switch"]
+    SW -->|VBUS| TUSB["USB to drone"]
+    MCU -->|USB OTG HS<br/>embedded FS PHY| TUSB
+    MCU -->|SPI1| FLASH["W25Q512<br/>64 MB"]
+    MCU -->|I2C1| OLED["0.96-inch OLED"]
+    ENC["Rotary encoder<br/>with button"] -->|TIM2| MCU
+    MCU -->|UART · SWD · NRST · ESC| JST["JST-SH 8-pin<br/>to drone"]
+```
+
+| Block | Component | Role |
+| --- | --- | --- |
+| Microcontroller | STM32F405RGT6, LQFP64 | two USB controllers: one as a device for the PC, one as a host for the drone; 192 KB RAM |
+| Storage | W25Q512, SOIC-16, 64 MB | FAT drive (~8 MB) for `INBOX` + LittleFS for verified profiles; 30–60 profiles |
+| Power | LiPo 1S 500 mAh, IP5306, 3.3 V LDO | USB charging, 5 V for the target, 3.3 V for logic |
+| User interface | 0.96" OLED, rotary encoder with button, LED | works in gloves, readable outdoors |
+| Connectors | USB-C (PC), USB host port (drone; connector type is an open question), JST-SH 8-pin | USB flashing, UART, SWD, ESC |
+
+Board size is about 45×75 mm; the enclosure is about 50×82×16 mm.
+
+The full microcontroller and connector pinout is in [docs/pinout.md](docs/pinout.md).
+
+## Key decisions and why
+
+| Decision | Why |
+| --- | --- |
+| No laptop, no phone, no radio | the phone is needed for other tasks in the field; wireless adapters emit RF; smaller attack surface |
+| STM32F405RGT6 in LQFP64 | two USB controllers (to the PC and to the drone); the same F4 family used in many flight controllers; LQFP is easier to solder and inspect than QFN |
+| On-board SPI flash instead of microSD | smaller; a card cannot be lost or swapped |
+| Loading "like a USB stick" via `INBOX` | familiar to the administrator, yet only verified files reach working storage |
+| LiPo 1S + IP5306 + separate LDO | the IP5306 only outputs 5 V, so a 3.3 V LDO is needed; estimated ~7 mAh per flash → 50–60 flashes per charge |
+| Encoder + OLED | operation in gloves without a touchscreen |
+| 2-layer, 1.6 mm board | top layer for components and signals, bottom layer a solid ground plane — sufficient even for USB |
+
+More detail with calculations is in [docs/decisions.md](docs/decisions.md); numeric requirements are in [docs/requirements.md](docs/requirements.md).
+
+## Altium design workflow
+
+The hardware is designed in Altium Designer following one method: **goal → numeric requirements → functional blocks → component selection checked by calculation → schematic → board → manufacturing files.**
+
+### 1. Component libraries — `hardware/altium/libraries/`
+
+Each component gets a schematic symbol (`.SchLib`), a footprint (`.PcbLib`) and a 3D model (STEP). Footprints are built from the land patterns recommended in the manufacturers' datasheets rather than taken on trust from the internet; STM32 pin assignments are checked against STM32CubeMX.
+
+### 2. Schematic — `hardware/altium/*.SchDoc`
+
+A hierarchical schematic, one sheet per functional block:
+
+| Sheet | Contents |
+| --- | --- |
+| `00_Top` | top level: connections between blocks |
+| `01_MCU` | STM32F405, 8 MHz crystal, power decoupling, VCAP, BOOT0, own SWD |
+| `02_Power` | LiPo, IP5306, 3.3 V LDO, battery voltage sensing |
+| `03_USB_PC` | USB-C to the PC, ESD protection |
+| `04_Target` | USB host to the drone, current-limited 5 V switch, JST-SH connector, series resistors and TVS |
+| `05_Storage` | W25Q512 SPI flash |
+| `06_UI` | OLED, encoder, button, LED |
+
+### 3. Board rules
+
+Before routing, design rules are set in Altium so that DRC catches errors automatically:
+
+- USB differential pairs — routed as pairs, short and length-matched. The link is USB 2.0 Full Speed (12 Mbit/s), so traces of a few centimetres are electrically short; a true 90 Ω pair on a 2-layer 1.6 mm board would need traces of roughly 0.8–1 mm, too wide for 0.5 mm LQFP pins and USB-C pads. Coplanar ground on both sides of the pair is used instead;
+- 5 V power traces to the drone — at least 0.5 mm wide;
+- clearances and minimum sizes — matched to the PCB manufacturer's capabilities;
+- layer stack: 2 layers, FR-4, 1.6 mm.
+
+### 4. Placement and routing — `hardware/altium/FieldFlash.PcbDoc`
+
+Routing goes from the most critical nets to the least critical, by hand:
+
+1. **USB** — short, length-matched pairs with no vias and ground pour on both sides, ESD protection next to the connector.
+2. **Crystal** — right next to PH0/PH1, solid ground underneath.
+3. **MCU power** — 100 nF next to every VDD pin (no further than 2–3 mm; power enters the capacitor pad first), VDDA through a ferrite bead, 2.2 µF on VCAP1/VCAP2.
+4. **SPI to flash** — short.
+5. **Power circuits** — compact IP5306 loop, wide 5 V traces.
+6. All other signals.
+
+The bottom layer is a solid ground plane, uncut under USB, SPI and the crystal; every ground pad has a via to ground next to it.
+
+### 5. Checks and manufacturing files — `hardware/outputs/`
+
+After a clean DRC/ERC, a single `FieldFlash.OutJob` file generates everything needed for manufacturing and review:
+
+- Gerber and drill files;
+- bill of materials (BOM) and pick-and-place file for automated assembly;
+- schematic and board drawings as PDF;
+- STEP model of the board for enclosure design;
+- 3D renders of the finished device.
+
+### 6. Enclosure — `hardware/mechanical/`
+
+The board's STEP model from Altium is imported into FreeCAD / Fusion 360, where the enclosure (PETG or TPU) is designed around it, with a window for the OLED and an opening for the encoder.
+
+## Repository structure
+
+```
+fieldflash-stm32/
+├── README.md                 this file
+├── LICENSE                   MIT license
+├── docs/                     project documentation
+│   ├── requirements.md       numeric requirements
+│   ├── decisions.md          key decisions and calculations
+│   ├── pinout.md             STM32 and drone connector pinout
+│   └── images/               renders, schematic and board screenshots
+├── hardware/                 hardware
+│   ├── altium/               Altium Designer project
+│   │   └── libraries/        symbols, footprints, 3D models
+│   ├── outputs/              Gerber, BOM, PDF, STEP, renders
+│   └── mechanical/           enclosure
+├── firmware/                 STM32 firmware in C
+│   ├── core/                 hardware-independent logic
+│   ├── platform/             STM32-specific code (HAL, USB, SPI, display)
+│   └── tests/                host tests for core/
+└── tools/                    Python tool
+    └── fieldflash_pkg/       building and signing .pkg packages
+```
+
+Every main folder has its own `README.md` explaining what it contains and how to work with it.
+
+## Status
+
+- [x] Concept, requirements, architecture and component selection
+- [ ] Pinout verified in STM32CubeMX
+- [ ] Component libraries in Altium
+- [ ] Schematic
+- [ ] Board placement and routing
+- [ ] DRC, manufacturing files, 3D render
+- [ ] Enclosure
+- [ ] Firmware: SWD, menu, USB DFU, ArduPilot protocol, MAVLink
+- [ ] Python tool for `.pkg` packages
+
+## Security
+
+- The device flashes only **own or permitted** firmware carrying the unit's digital signature. The private key is held only by the administrator; the device contains only the public key.
+- No radio modules — the device cannot be detected or attacked over the air.
+- After the programmer itself is flashed, flash read-out protection is enabled (RDP level 1).
+- The project is not intended to, and does not help, bypass read-out protection or signature checks of third-party firmware.
+
+## License
+
+Code — [MIT](LICENSE). © 2026 Andrii Leonchyk.

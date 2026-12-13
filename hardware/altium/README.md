@@ -1,0 +1,33 @@
+# Altium Designer project
+
+## Project files
+
+The files below make up the Altium project as it is laid out in this folder; they are added as each design stage is completed (see [Status](../../README.md#status)).
+
+| File | What it is |
+| --- | --- |
+| `FieldFlash.PrjPcb` | project file: ties together all schematic sheets, the board and settings |
+| `00_Top.SchDoc` … `06_UI.SchDoc` | hierarchical schematic sheets, one per functional block |
+| `FieldFlash.PcbDoc` | printed circuit board: layer stack, rules, placement, routing |
+| `FieldFlash.OutJob` | output set: Gerber, drill, BOM, PDF, STEP, 3D |
+| `libraries/` | `FieldFlash.SchLib`, `FieldFlash.PcbLib` and component STEP models |
+
+## Schematic sheets
+
+| Sheet | Block |
+| --- | --- |
+| `00_Top` | top level, connections between blocks |
+| `01_MCU` | STM32F405, crystal, decoupling, VCAP, BOOT0, SWD |
+| `02_Power` | LiPo, IP5306, 3.3 V LDO, battery sensing |
+| `03_USB_PC` | USB-C to the PC, ESD |
+| `04_Target` | USB host to the drone, 5 V switch, JST-SH, line protection |
+| `05_Storage` | W25Q512 |
+| `06_UI` | OLED, encoder, button, LED |
+
+## How to open
+
+Open `FieldFlash.PrjPcb` in Altium Designer. The libraries are linked to the project by relative paths, so they do not need to be installed separately.
+
+## What is not stored in git
+
+Altium's temporary folders (`History/`, `Project Logs for …`, `__Previews/`) and the generated `Project Outputs for …` are in `.gitignore`. Final manufacturing files go into [`../outputs/`](../outputs/).

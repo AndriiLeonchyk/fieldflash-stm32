@@ -174,13 +174,14 @@ The board's STEP model from Altium is imported into FreeCAD / Fusion 360, where 
 ```
 fieldflash-stm32/
 ├── README.md                 this file
-├── LICENSE                   MIT license
+├── LICENSE                   MIT license (code and documentation)
 ├── docs/                     project documentation
 │   ├── requirements.md       numeric requirements
 │   ├── decisions.md          key decisions and calculations
 │   ├── pinout.md             STM32 and drone connector pinout
 │   └── images/               renders, schematic and board screenshots
 ├── hardware/                 hardware
+│   ├── LICENSE               CERN-OHL-P-2.0 license (hardware)
 │   ├── altium/               Altium Designer project
 │   │   └── libraries/        symbols, footprints, 3D models
 │   ├── outputs/              Gerber, BOM, PDF, STEP, renders
@@ -216,4 +217,11 @@ Every main folder has its own `README.md` explaining what it contains and how to
 
 ## License
 
-Code — [MIT](LICENSE). © 2026 Andrii Leonchyk.
+© 2026 Andrii Leonchyk.
+
+| Part | License | File |
+| --- | --- | --- |
+| Hardware: schematic, board, libraries, manufacturing files, enclosure (`hardware/`) | CERN Open Hardware Licence v2 — Permissive (CERN-OHL-P-2.0) | [hardware/LICENSE](hardware/LICENSE) |
+| Firmware, Python tool, documentation (everything else) | MIT | [LICENSE](LICENSE) |
+
+Both licenses allow free use, modification and manufacturing of the device, including commercially, provided the attribution is kept.

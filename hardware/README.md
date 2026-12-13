@@ -7,4 +7,6 @@
 | [`outputs/`](outputs/) | generated files: Gerber, BOM, PDF, STEP, renders |
 | [`mechanical/`](mechanical/) | device enclosure |
 
+Everything in this folder is licensed under [CERN-OHL-P-2.0](LICENSE): an open hardware license created by CERN. Unlike MIT, it specifically covers schematics, boards and the manufacturing of physical devices.
+
 Workflow: libraries → schematic → rules → placement → routing → DRC → Output Job → enclosure. Details are in the [Altium design workflow](../README.md#altium-design-workflow) section of the main README.

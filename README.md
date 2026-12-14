@@ -76,7 +76,7 @@ A full ArduPilot flash takes roughly 15–60 s (limited by the target's own flas
 ```mermaid
 flowchart LR
     PC["Admin PC<br/>USB-C"] -->|USB OTG FS<br/>INBOX drive| MCU
-    BAT["LiPo 1S<br/>500 mAh"] <--> CHG["TP4056 charger<br/>+ load sharing"]
+    BAT["LiPo 1S<br/>500–1000 mAh"] <--> CHG["TP4056 charger<br/>+ load sharing"]
     CHG -->|VSYS 3.0–5 V| LDO["ME6211<br/>3.3 V LDO"]
     PWR["Power switch"] -.->|CE| LDO
     LDO -->|3.3 V| MCU["STM32F405RGT6<br/>LQFP64"]
@@ -95,12 +95,12 @@ flowchart LR
 | --- | --- | --- |
 | Microcontroller | STM32F405RGT6, LQFP64 | two USB controllers: one as a device for the PC, one as a host for the drone; 192 KB RAM |
 | Storage | W25Q256 or W25Q512, SOIC-16, 32–64 MB | FAT drive (~4 MB) for `INBOX` + LittleFS for verified profiles; 15–60 profiles depending on capacity |
-| Power | LiPo 1S 500 mAh, TP4056, MT3608, ME6211, slide switch | USB charging (also while switched off), 5 V for the target only while flashing, 3.3 V for logic; the switch turns the device fully off |
+| Power | LiPo 1S 500–1000 mAh, TP4056, MT3608, ME6211, slide switch | USB charging (also while switched off), 5 V for the target only while flashing, 3.3 V for logic; the switch turns the device fully off |
 | Clock | 32.768 kHz crystal, always-on backup LDO for the RTC | real time in the flashing log, kept while the device is off |
 | User interface | 0.96" OLED module (I2C, 4 pins), rotary encoder with button, LED | works in gloves, readable outdoors |
 | Connectors | USB-C (PC), USB-A receptacle (drone), JST-SH 8-pin | USB flashing with the operator's usual cable, UART, SWD, ESC |
 
-Board size is about 45×75 mm; the enclosure is about 50×82×16 mm.
+Board size is about 45×75 mm; the enclosure is about 50×82×19 mm, with a pocket for a battery of up to 34×50×6 mm under the board.
 
 The full microcontroller and connector pinout is in [docs/pinout.md](docs/pinout.md).
 

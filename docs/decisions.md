@@ -16,7 +16,7 @@ Each decision is recorded together with its reason and the rejected options — 
 - Layout: ~4 MB as a FAT drive for USB (`INBOX`, `REPORT.TXT`) — it only holds one package while it is checked — and the rest as LittleFS for verified profiles.
 - Note: capacities above 16 MB require 4-byte addressing — handled in the driver.
 
-## Power: LiPo 1S 500 mAh, discrete charger + boost + LDO
+## Power: LiPo 1S 500–1000 mAh, discrete charger + boost + LDO
 
 ```
 USB 5 V ──► TP4056 charger ──► LiPo 1S (with protection board)
@@ -37,6 +37,15 @@ USB 5 V ──► TP4056 charger ──► LiPo 1S (with protection board)
 | Power switch | small slide switch | THT or SMD | pulls the ME6211 CE pin; carries only microamps |
 | RTC backup | ME6211C33, always on | SOT-23-5 | feeds the STM32 VBAT pin so the clock keeps running while the device is off |
 | 5 V rail | MT3608 + inductor + SS34 | SOT-23-6 | boost converter for the drone's VBUS, enabled by the MCU only while flashing |
+
+**Battery: a pocket, not a part number.** The enclosure has a pocket of up to 34×50×6 mm under the board, and any 1S Li-Po cell with its own protection board that fits it can be used.
+
+- The boost draws up to ~0.9 A from the cell while flashing (see the calculations below). That is about 1.7 C for a 500 mAh cell and about 0.9 C for a 1000 mAh cell. Common pouch cells are rated around 1 C continuous (estimate; check the seller's datasheet), and in the cold the voltage sags further, so ~1000 mAh (603450 class) is preferred and ~500 mAh (502535 / 602535 class) is the minimum.
+- December 2026: 500 mAh cells are sold on Prom; an exact 603450 1000 mAh cell was found only at EU distributors, so the pocket also accepts other sizes that fit, for example 603040.
+- The 250 mA charge current suits the whole range: 0.25–0.5 C.
+- Battery connector: JST-PH 2.0, 2 pins. Sellers wire the polarity both ways, so it is checked with a multimeter before the first connection; the board marks + and − next to the connector.
+
+**Enclosure height (estimate).** Walls 2 × 1.5 mm + battery 6 mm + gap 1 mm + board 1.6 mm + tallest top part ~7 mm (USB-A receptacle, encoder body, OLED module on its header) ≈ 18.6 mm, so the enclosure is ~19 mm thick. The earlier 16 mm did not fit even a 5 mm cell.
 
 **Why this replaced the IP5306.** The IP5306 turns its 5 V output off when the load stays below ~45 mA for 32 s, so the device could lose power while the operator browses the menu. The I2C variant that can disable this was not found in Ukrainian shops, and holding the load above the threshold wastes the battery. The discrete chain has no auto-shutdown and every part in it is sold in Ukraine by several sellers (December 2026: TP4056 ~12–15 UAH, MT3608 ~4–24 UAH, ME6211 ~7.5–10.5 UAH, AO3401 ~1–15 UAH, SS34 ~2–5 UAH).
 

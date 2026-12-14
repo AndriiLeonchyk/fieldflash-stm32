@@ -24,11 +24,12 @@ In one minute, restore a supported drone or UGV to the unit's reference firmware
 | Parameter | Value | Source |
 | --- | --- | --- |
 | Time from "select profile" to "done" | ≤ 60 s for ArduPilot | goal; limited by the target's flash speed |
-| Flashes per charge | ≥ 50 | estimate: ~7 mAh per flash, 500 mAh battery |
+| Flashes per charge | ≥ 50 | estimate: ~7 mAh per flash, with the smallest (500 mAh) battery |
 | Profiles stored on the device | 15–25 (32 MB) or 30–60 (64 MB) | estimate: images up to 2 MB; flash capacity is an open question |
 | Drain when switched off | ~50 µA | estimate: RTC backup LDO, RTC, charger leakage, battery divider; a charge lasts over a year in storage |
 | Board size | ~45×75 mm | |
-| Enclosure size | ~50×82×16 mm | |
+| Battery pocket | up to 34×50×6 mm | fits cells from ~500 mAh (502535 class) to ~1000 mAh (603450 class) |
+| Enclosure size | ~50×82×19 mm | estimate: stack-up in [decisions.md](decisions.md) |
 | Radio modules | none | security requirement |
 | Operating temperature | to be defined | open question |
 

@@ -38,6 +38,6 @@ The USB-C connector to the PC also needs one 5.1 kΩ resistor from CC1 to ground
 | 5 | SWDIO | PB1 | software SWD (GPIO) |
 | 6 | SWCLK | PB0 | |
 | 7 | Target NRST | PB10 | |
-| 8 | ESC signal | PC6 (USART6) | half-duplex, BLHeli / AM32 |
+| 8 | ESC signal | PC6 (USART6) | half-duplex, Bluejay / AM32; fallback when passthrough through the flight controller is not available |
 
 Every signal line on the connector has a 33–100 Ω series resistor and TVS protection next to the connector: the cable to the drone is the most likely source of ESD and wrong connections.

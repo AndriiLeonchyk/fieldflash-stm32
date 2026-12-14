@@ -59,7 +59,7 @@ USB 5 V ──► TP4056 charger ──► LiPo 1S (with protection board)
 - **Charge current:** RPROG = 5 kΩ → 250 mA (0.5 C for 500 mAh), per the TP4056 table. Lower current is kinder to the cell in the cold.
 - **5 V output:** MT3608 reference 0.6 V; R1 = 73.2 kΩ, R2 = 10 kΩ → 0.6 × (1 + 73.2 / 10) ≈ 5.0 V.
 - **Boost input current:** for 5 V × 0.5 A to the drone at VBAT = 3.4 V and ~85 % efficiency, I_in ≈ 2.5 W / (3.4 V × 0.85) ≈ 0.87 A — well below the MT3608 switch limit (4 A in the Aerosemi datasheet; some revisions state 2 A).
-- **3.3 V headroom:** ME6211 dropout is 110–280 mV at 100 mA depending on the datasheet revision, so the 3.3 V rail holds down to VBAT ≈ 3.45–3.6 V. Below that the firmware reports a low battery and shuts down.
+- **3.3 V headroom:** ME6211 dropout is 110–280 mV at 100 mA depending on the datasheet revision, so the 3.3 V rail holds down to VBAT ≈ 3.45–3.6 V. Below that the firmware shows a low-battery warning, refuses to start a flash, and goes to sleep; the slide switch turns the device fully off.
 - **Battery life estimate:** ~7 mAh per flash → 500 / 7 ≈ 70 in theory; with a margin for cold and ageing, 50–60 flashes per charge.
 
 **Power switch.** A slide switch drives the CE pin of the 3.3 V LDO rather than the battery current.
@@ -68,6 +68,7 @@ USB 5 V ──► TP4056 charger ──► LiPo 1S (with protection board)
 - The switch carries only microamps, so any small slide switch will do. A switch in series with the battery would have to carry the boost input current of up to ~1 A, while small slide switches are rated for 0.3–0.5 A.
 - The TP4056 is connected straight to the cell, so the battery charges while the device is switched off.
 - Off-state drain (estimate from datasheets): ~40 µA for the backup LDO, a few µA for the RTC, the TP4056 leakage and the battery divider — about 50 µA, or ~1.2 mAh a day. A full charge lasts more than a year in storage.
+- Forgotten switch: after a few minutes without input the firmware turns the screen off and puts the MCU into Stop mode. Stop mode, unlike Standby, wakes on any external interrupt, so a turn or press of the encoder wakes the device without moving any pins. Stop-mode drain is well under 1 mA (estimate, to be measured), so a device left on lasts weeks instead of hours.
 - Rejected: a soft power button with Standby mode. The STM32F405 wakes from Standby only on PA0 (WKUP), which would move the encoder, and a firmware fault could drain the battery.
 
 **Clock for the log.** The log records the time of every flash (requirement F6), so the RTC must keep running while the device is off.

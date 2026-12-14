@@ -44,12 +44,13 @@ FieldFlash is a tool **for a unit**, not for a single pilot: an administrator pr
 ## How it is used
 
 ```
-1. Select a profile with the encoder  →  2. Plug in the cable  →  3. Press the button
-                                                                      │
-   ┌──────────────────────────────────────────────────────────────────┘
-   ▼
- detect board → check compatibility → verify signature → flash
-   → verify written image → write parameters → log entry → "DONE"
+1. Switch on  →  2. Plug in the cable  →  3. Pick a profile  →  4. Press the button
+                        │                       ▲                      │
+                        ▼                       │                      ▼
+              detect board and vehicle ──► only compatible     verify signature → flash
+                        type                profiles shown     → verify written image
+                                                               → write parameters
+                                                               → log entry → "DONE"
 ```
 
 The device detects the connected board and shows **only compatible** profiles. The board alone does not say what vehicle it is in — the same flight controller can fly a multicopter or a fixed-wing — so for ArduPilot the device also reads the vehicle type over MAVLink before flashing and offers only profiles for that type. If the board has no firmware to ask, the operator confirms the vehicle type on the screen. Betaflight and INAV profiles are matched by board.
@@ -64,7 +65,7 @@ The device detects the connected board and shows **only compatible** profiles. T
 | Fixed-wing | ArduPlane | USB, same | ~1–2 MB |
 | UGVs on ArduPilot | ArduRover | USB, same | ~1–2 MB |
 | FPV drones | Betaflight / INAV | USB DFU | ~0.4–0.5 MB |
-| ESCs | BLHeli / AM32 | signal wire, half-duplex | small |
+| ESCs | Bluejay / AM32 | through the flight controller (passthrough) over USB; signal wire, half-duplex, as a fallback | small |
 | Receivers | ExpressLRS | UART | small |
 | Any STM32 | — | SWD | — |
 | Parameters | `.param` | MAVLink after flashing | a few KB |

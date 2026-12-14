@@ -3,7 +3,7 @@
 **A pocket-sized field programmer for drones and UGVs, built on the STM32F405.**
 It flashes and configures vehicles without a laptop, without a phone and without any radio — using only the unit's own verified, digitally signed firmware.
 
-This repository holds the complete product design: the printed circuit board in **Altium Designer** (schematic, layout, 3D model, manufacturing files), the embedded firmware in C, and a Python tool that prepares and signs firmware profiles. The core of the project is the hardware design in Altium — from requirements and component libraries to Gerber files and a 3D render of the finished device.
+This repository holds the complete product design: the printed circuit board in **Altium Designer** (schematic, layout, 3D model, manufacturing files), the embedded firmware in C, and a Python tool that prepares and signs firmware profiles. The core of the project is the hardware design in Altium — from requirements and component libraries to Gerber files and a 3D render of the finished device. The same board is also kept as a KiCad project, so anyone can open and build it without a paid licence.
 
 > **Design principle:** the device must be easy to assemble and every component must be easy to buy in Ukraine. See [Designed to be built in Ukraine](#designed-to-be-built-in-ukraine).
 
@@ -221,6 +221,7 @@ fieldflash-stm32/
 │   ├── LICENSE               CERN-OHL-P-2.0 license (hardware)
 │   ├── altium/               Altium Designer project
 │   │   └── libraries/        symbols, footprints, 3D models
+│   ├── kicad/                the same board in KiCad
 │   ├── outputs/              Gerber, BOM, PDF, STEP, renders
 │   └── mechanical/           enclosure
 ├── firmware/                 STM32 firmware in C

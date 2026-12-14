@@ -4,6 +4,7 @@
 | --- | --- |
 | [`altium/`](altium/) | Altium Designer project: schematic, board, rules, Output Job |
 | [`altium/libraries/`](altium/libraries/) | project libraries: symbols, footprints, 3D models |
+| [`kicad/`](kicad/) | the same board as a KiCad project, free to open and modify |
 | [`outputs/`](outputs/) | generated files: Gerber, BOM, PDF, STEP, renders |
 | [`mechanical/`](mechanical/) | device enclosure |
 

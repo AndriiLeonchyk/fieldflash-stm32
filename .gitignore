@@ -10,6 +10,12 @@ __Previews/
 *.bak
 ~$*
 
+# --- KiCad ---
+*-backups/
+*.lck
+fp-info-cache
+*.kicad_prl
+
 # --- Firmware build ---
 build/
 Debug/

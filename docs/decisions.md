@@ -19,12 +19,13 @@ Each decision is recorded together with its reason and the rejected options — 
 ## Power: LiPo 1S 500 mAh, discrete charger + boost + LDO
 
 ```
-USB 5 V ──► TP4056 charger ──► LiPo 1S
+USB 5 V ──► TP4056 charger ──► LiPo 1S (with protection board)
    │                              │
+   │                              ├─► ME6211 (always on) ──► STM32 VBAT (RTC)
    └─► Schottky ─┐        AO3401 (load sharing)
                  ▼                │
                VSYS ◄─────────────┘   3.0–5 V
-                 ├─► ME6211 LDO ──► 3.3 V logic (always on)
+                 ├─► ME6211 LDO ──► 3.3 V logic        CE ◄── power switch
                  └─► MT3608 boost (EN from MCU) ──► 5 V ──► VBUS switch ──► drone
 ```
 
@@ -32,7 +33,9 @@ USB 5 V ──► TP4056 charger ──► LiPo 1S
 | --- | --- | --- | --- |
 | Charger | TP4056 | SOP-8 | linear Li-ion charger, 4.2 V, current set by RPROG |
 | Load sharing | AO3401 P-MOSFET + SS34 Schottky | SOT-23, SMA | USB powers the system while the battery charges; the battery takes over when USB is unplugged |
-| 3.3 V rail | ME6211C33 | SOT-23-5 | LDO for the MCU, flash, OLED |
+| 3.3 V rail | ME6211C33 | SOT-23-5 | LDO for the MCU, flash, OLED; its CE pin is the power switch |
+| Power switch | small slide switch | THT or SMD | pulls the ME6211 CE pin; carries only microamps |
+| RTC backup | ME6211C33, always on | SOT-23-5 | feeds the STM32 VBAT pin so the clock keeps running while the device is off |
 | 5 V rail | MT3608 + inductor + SS34 | SOT-23-6 | boost converter for the drone's VBUS, enabled by the MCU only while flashing |
 
 **Why this replaced the IP5306.** The IP5306 turns its 5 V output off when the load stays below ~45 mA for 32 s, so the device could lose power while the operator browses the menu. The I2C variant that can disable this was not found in Ukrainian shops, and holding the load above the threshold wastes the battery. The discrete chain has no auto-shutdown and every part in it is sold in Ukraine by several sellers (December 2026: TP4056 ~12–15 UAH, MT3608 ~4–24 UAH, ME6211 ~7.5–10.5 UAH, AO3401 ~1–15 UAH, SS34 ~2–5 UAH).
@@ -50,7 +53,25 @@ USB 5 V ──► TP4056 charger ──► LiPo 1S
 - **3.3 V headroom:** ME6211 dropout is 110–280 mV at 100 mA depending on the datasheet revision, so the 3.3 V rail holds down to VBAT ≈ 3.45–3.6 V. Below that the firmware reports a low battery and shuts down.
 - **Battery life estimate:** ~7 mAh per flash → 500 / 7 ≈ 70 in theory; with a margin for cold and ageing, 50–60 flashes per charge.
 
+**Power switch.** A slide switch drives the CE pin of the 3.3 V LDO rather than the battery current.
+
+- Off: the logic has no power. The MT3608 EN and VBUS switch EN lines have pull-down resistors, so the boost and the target port are off as well.
+- The switch carries only microamps, so any small slide switch will do. A switch in series with the battery would have to carry the boost input current of up to ~1 A, while small slide switches are rated for 0.3–0.5 A.
+- The TP4056 is connected straight to the cell, so the battery charges while the device is switched off.
+- Off-state drain (estimate from datasheets): ~40 µA for the backup LDO, a few µA for the RTC, the TP4056 leakage and the battery divider — about 50 µA, or ~1.2 mAh a day. A full charge lasts more than a year in storage.
+- Rejected: a soft power button with Standby mode. The STM32F405 wakes from Standby only on PA0 (WKUP), which would move the encoder, and a firmware fault could drain the battery.
+
+**Clock for the log.** The log records the time of every flash (requirement F6), so the RTC must keep running while the device is off.
+
+- 32.768 kHz crystal on PC14/PC15 (LSE). The F4 LSE oscillator has low drive, so the crystal and its load capacitors are chosen per ST application note AN2867 (crystal with CL of about 6–7 pF; to be checked).
+- The VBAT pin accepts at most 3.6 V, so it cannot take the cell voltage directly (up to 4.2 V). It is fed by a second, always-on ME6211 — the same part as the main LDO, so nothing new to source. The XC6206 (~1 µA quiescent current instead of ~40 µA) is a lower-drain alternative once two sources in Ukraine are confirmed; so far one Ukrainian distributor lists it.
+- The time is set from the administrator's PC: the Python tool writes a signed time file into `INBOX`, and the device sets the RTC from it. Until the clock has been set, the log records an entry number instead of a time.
+
 **Points to handle in the schematic.**
+
+- USB-C to the PC: CC1 and CC2 each get their own 5.1 kΩ resistor to ground. Without them a USB-C charger or a C-to-C cable supplies no 5 V.
+- Battery voltage divider: high values (about 1 MΩ in total) with 100 nF at the ADC pin, so it draws only a few µA while the device is off.
+- Charge status: the TP4056 CHRG and STDBY outputs go to the MCU, so the screen can show "charging" / "charged". A charge LED on CHRG also works while the device is switched off.
 
 - A simple boost has no output disconnect: with EN low, VBAT minus a diode drop still reaches its output. The current-limited VBUS switch after the boost provides the real disconnect.
 - The VBUS switch must also block reverse current: a drone powered from its own battery can drive 5 V back into VBUS.
@@ -65,6 +86,8 @@ USB 5 V ──► TP4056 charger ──► LiPo 1S
 | IP5306-I2C | fixes the shutdown, but not found in Ukrainian shops |
 | Power-path charger ICs (BQ24074, MCP73871) | QFN packages, higher price, availability in Ukraine unconfirmed |
 | Periodic keep-alive load | wastes the battery |
+| Power switch in series with the battery | must carry ~1 A; small slide switches are rated 0.3–0.5 A |
+| Soft power button + Standby mode | wake-up only on PA0; a firmware fault drains the battery |
 
 ## User interface: 0.96" OLED + rotary encoder with button
 

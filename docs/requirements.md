@@ -15,7 +15,7 @@ In one minute, restore a supported drone or UGV to the unit's reference firmware
 | F3 | Detect the board automatically; show only compatible profiles in the menu |
 | F4 | Verify the digital signature of every profile on import and before flashing |
 | F5 | Verify the written image after flashing |
-| F6 | Log: board, version, time, result |
+| F6 | Log: board, version, time, result; time from an RTC that runs while the device is off and is set from the administrator's PC |
 | F7 | Load profiles from a PC like a USB drive (`INBOX` folder), report in `REPORT.TXT` |
 | F8 | One-handed operation in gloves: rotary encoder with push button |
 
@@ -26,6 +26,7 @@ In one minute, restore a supported drone or UGV to the unit's reference firmware
 | Time from "select profile" to "done" | ≤ 60 s for ArduPilot | goal; limited by the target's flash speed |
 | Flashes per charge | ≥ 50 | estimate: ~7 mAh per flash, 500 mAh battery |
 | Profiles stored on the device | 15–25 (32 MB) or 30–60 (64 MB) | estimate: images up to 2 MB; flash capacity is an open question |
+| Drain when switched off | ~50 µA | estimate: RTC backup LDO, RTC, charger leakage, battery divider; a charge lasts over a year in storage |
 | Board size | ~45×75 mm | |
 | Enclosure size | ~50×82×16 mm | |
 | Radio modules | none | security requirement |

@@ -52,7 +52,7 @@ FieldFlash is a tool **for a unit**, not for a single pilot: an administrator pr
    → verify written image → write parameters → log entry → "DONE"
 ```
 
-The device detects the connected board and shows **only compatible** profiles — it is impossible to accidentally flash fixed-wing firmware onto a multicopter.
+The device detects the connected board and shows **only compatible** profiles. The board alone does not say what vehicle it is in — the same flight controller can fly a multicopter or a fixed-wing — so for ArduPilot the device also reads the vehicle type over MAVLink before flashing and offers only profiles for that type. If the board has no firmware to ask, the operator confirms the vehicle type on the screen. Betaflight and INAV profiles are matched by board.
 
 **How profiles get into the device.** When connected to a PC, FieldFlash appears as a USB drive with an `INBOX` folder. The administrator copies a signed `.pkg` package there. After safe removal, the device verifies the signature, format and compatibility, and only then moves the package into internal working storage. The result of the check is written to `REPORT.TXT` on the same drive. The simplicity of a USB stick is kept, but an unverified file never reaches the working storage.
 
@@ -78,6 +78,7 @@ flowchart LR
     PC["Admin PC<br/>USB-C"] -->|USB OTG FS<br/>INBOX drive| MCU
     BAT["LiPo 1S<br/>500 mAh"] <--> CHG["TP4056 charger<br/>+ load sharing"]
     CHG -->|VSYS 3.0–5 V| LDO["ME6211<br/>3.3 V LDO"]
+    PWR["Power switch"] -.->|CE| LDO
     LDO -->|3.3 V| MCU["STM32F405RGT6<br/>LQFP64"]
     CHG -->|VSYS| BOOST["MT3608 boost<br/>5 V, on demand"]
     MCU -.->|EN| BOOST
@@ -94,7 +95,8 @@ flowchart LR
 | --- | --- | --- |
 | Microcontroller | STM32F405RGT6, LQFP64 | two USB controllers: one as a device for the PC, one as a host for the drone; 192 KB RAM |
 | Storage | W25Q256 or W25Q512, SOIC-16, 32–64 MB | FAT drive (~4 MB) for `INBOX` + LittleFS for verified profiles; 15–60 profiles depending on capacity |
-| Power | LiPo 1S 500 mAh, TP4056, MT3608, ME6211 | USB charging, 5 V for the target only while flashing, 3.3 V for logic |
+| Power | LiPo 1S 500 mAh, TP4056, MT3608, ME6211, slide switch | USB charging (also while switched off), 5 V for the target only while flashing, 3.3 V for logic; the switch turns the device fully off |
+| Clock | 32.768 kHz crystal, always-on backup LDO for the RTC | real time in the flashing log, kept while the device is off |
 | User interface | 0.96" OLED, rotary encoder with button, LED | works in gloves, readable outdoors |
 | Connectors | USB-C (PC), USB host port (drone; connector type is an open question), JST-SH 8-pin | USB flashing, UART, SWD, ESC |
 
@@ -157,9 +159,9 @@ A hierarchical schematic, one sheet per functional block:
 | Sheet | Contents |
 | --- | --- |
 | `00_Top` | top level: connections between blocks |
-| `01_MCU` | STM32F405, 8 MHz crystal, power decoupling, VCAP, BOOT0, own SWD |
-| `02_Power` | LiPo, TP4056 charger, load sharing, MT3608 5 V boost, ME6211 3.3 V LDO, battery voltage sensing |
-| `03_USB_PC` | USB-C to the PC, ESD protection |
+| `01_MCU` | STM32F405, 8 MHz and 32.768 kHz crystals, power decoupling, VCAP, VBAT, BOOT0, own SWD |
+| `02_Power` | LiPo, TP4056 charger with charge status, load sharing, power switch, MT3608 5 V boost, ME6211 3.3 V LDO, always-on RTC backup LDO, battery voltage sensing |
+| `03_USB_PC` | USB-C to the PC, 5.1 kΩ resistors on CC1 and CC2, ESD protection |
 | `04_Target` | USB host to the drone, current-limited 5 V switch, JST-SH connector, series resistors and TVS |
 | `05_Storage` | SPI NOR flash (W25Q256 / W25Q512) |
 | `06_UI` | OLED, encoder, button, LED |

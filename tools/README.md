@@ -17,5 +17,6 @@
 2. The tool signs the package with the **private key**, held only by the administrator.
 3. The package is copied into the device's `INBOX` folder.
 4. The device verifies the signature with the **public key** built into its firmware, and only then accepts the profile.
+5. The tool also writes a signed time file into `INBOX`; the device sets its real-time clock from it, so the flashing log has correct times.
 
 Private keys are never stored in this repository — `*.pem`, `*.key` and the `keys/` folder are in `.gitignore`.

@@ -36,6 +36,26 @@ In one minute, restore a supported drone or UGV to the unit's reference firmware
 - Only own or permitted firmware; closed vendor firmware is not supported.
 - No Wi-Fi, Bluetooth or any other radio.
 
+## Target platforms
+
+No public data ranks the flight controllers, ESCs and receivers used in the field, so the design does not depend on specific models. It depends only on how each category is flashed, and those methods are standard across vendors. The hardware already provides every interface below; field feedback can change only the order in which the firmware supports them.
+
+Assumptions (December 2026, to be confirmed with operators and technicians):
+
+- STM32F405 is the most common flight controller MCU; F722 and H743 follow. All of them run Betaflight, INAV and ArduPilot.
+- BLHeli_32 is no longer developed. 32-bit ESCs move to the open-source AM32; BLHeli_S ESCs move to Bluejay.
+- Receivers are mostly ExpressLRS, connected to the flight controller over UART (CRSF).
+
+| Priority | Target | Method | Interface on FieldFlash |
+| --- | --- | --- | --- |
+| 1 | FPV flight controllers on Betaflight / INAV (STM32 F4/F7/H7) | USB DFU, the STM32 built-in bootloader; the same on every vendor's board | USB host |
+| 2 | Fixed-wing, UGVs and multirotors on ArduPilot | ArduPilot bootloader over USB; the same on every ArduPilot board | USB host |
+| 3 | ESCs on Bluejay / AM32 | Passthrough through the flight controller over USB; the direct signal wire is the fallback | USB host, ESC pin of the JST-SH connector |
+| 4 | ExpressLRS receivers | UART, or passthrough through the flight controller | UART on the JST-SH connector |
+| 5 | Any STM32 | SWD | SWD on the JST-SH connector |
+
+To check before the firmware work: some new Betaflight boards use Artery AT32 MCUs instead of STM32. Their DFU bootloader must be checked against the AT32 documentation.
+
 ## Sourcing
 
 The device must be buildable from parts that can be bought from Ukraine without special arrangements.
@@ -56,7 +76,7 @@ Notes:
 
 ## Open questions
 
-- [ ] First 2–3 target platforms: which flight controllers, ESCs and receivers are most common in the field
+- [x] Target platforms: support by flashing method, in the priority order of [Target platforms](#target-platforms); confirm the order with operators and technicians
 - [ ] Connector type for the USB host port to the drone (USB-C receptacle + cable, or other)
 - [x] Power IC: IP5306 replaced by TP4056 + MT3608 + ME6211 (see [decisions.md](decisions.md))
 - [ ] Charging below 0 °C: dimension the NTC on the TP4056 TEMP pin

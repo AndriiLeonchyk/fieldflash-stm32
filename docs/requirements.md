@@ -29,7 +29,7 @@ In one minute, restore a supported drone or UGV to the unit's reference firmware
 | --- | --- | --- |
 | Time from "select profile" to "done" | ≤ 60 s for ArduPilot | goal; limited by the target's flash speed |
 | Flashes per charge | ≥ 50 | estimate: ~7 mAh per flash, with the smallest (500 mAh) battery |
-| Profiles stored on the device | 15–25 (32 MB) or 30–60 (64 MB) | estimate: images up to 2 MB; flash capacity is an open question |
+| Profiles stored on the device | ~30 with the W25Q256 (32 MB), ~65 with the W25Q512 (64 MB); from ~13 (all ArduPilot on H7) to ~50 (all Betaflight) in 32 MB | estimate: see the memory map in [decisions.md](decisions.md) |
 | Drain when switched off | ~50 µA | estimate: RTC backup LDO, RTC, charger leakage, battery divider; a charge lasts over a year in storage |
 | Board size | ~45×75 mm | |
 | Battery pocket | up to 34×50×6 mm | fits cells from ~500 mAh (502535 class) to ~1000 mAh (603450 class) |
@@ -86,7 +86,7 @@ Notes:
 - [x] Connector for the USB host port to the drone: through-hole USB-A receptacle (see [decisions.md](decisions.md))
 - [x] Power IC: IP5306 replaced by TP4056 + MT3608 + ME6211 (see [decisions.md](decisions.md))
 - [ ] Charging below 0 °C: dimension the NTC on the TP4056 TEMP pin
-- [ ] Flash capacity: 32 MB or 64 MB (same SOIC-16 footprint)
+- [x] Flash capacity: start with the W25Q256 (32 MB); the W25Q512 (64 MB) fits the same footprint when more profiles are needed (see [decisions.md](decisions.md))
 - [ ] A second EU source for the STM32F405 and the W25Q256 (TME does not stock them)
 - [ ] VBUS switch with current limiting and reverse-current blocking; TVS array for the JST-SH lines
 - [ ] Operating temperature range

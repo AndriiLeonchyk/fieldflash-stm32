@@ -99,7 +99,7 @@ flowchart LR
 | Block | Component | Role |
 | --- | --- | --- |
 | Microcontroller | STM32F405RGT6, LQFP64 | two USB controllers: one as a device for the PC, one as a host for the drone; 192 KB RAM |
-| Storage | W25Q256 or W25Q512, SOIC-16, 32–64 MB | FAT drive (~4 MB) for `INBOX` + LittleFS for verified profiles; 15–60 profiles depending on capacity |
+| Storage | W25Q256 (32 MB) by default, W25Q512 (64 MB) on the same SOIC-16 footprint | FAT drive (~4 MB) for `INBOX` + LittleFS for verified profiles; about 30 profiles in 32 MB, about 65 in 64 MB (estimate) |
 | Power | LiPo 1S 500–1000 mAh, TP4056, MT3608, ME6211, slide switch | USB charging (also while switched off), 5 V for the target only while flashing, 3.3 V for logic; the switch turns the device fully off |
 | Clock | 32.768 kHz crystal, always-on backup LDO for the RTC | real time in the flashing log, kept while the device is off |
 | User interface | 0.96" OLED module (I2C, 4 pins), rotary encoder with button, LED | works in gloves, readable outdoors |

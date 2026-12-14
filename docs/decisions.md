@@ -18,6 +18,43 @@ Each decision is recorded together with its reason and the rejected options — 
 - Layout: ~4 MB as a FAT drive for USB (`INBOX`, `REPORT.TXT`) — it only holds one package while it is checked — and the rest as LittleFS for verified profiles.
 - Note: capacities above 16 MB require 4-byte addressing — handled in the driver.
 
+**Decision: start with the W25Q256 (32 MB).** It is cheaper and easier to buy in Ukraine, and it holds enough profiles for a typical unit. The W25Q512 (64 MB) goes on the same footprint when a unit needs many ArduPilot profiles for H7 boards or several versions of every profile.
+
+**Memory map (estimate).**
+
+```
+STM32F405 internal
+├── Flash 1 MB ........ the programmer's own firmware + public key
+└── RAM 192 KB ........ USB buffers, signature verification
+
+External SPI flash: W25Q256 = 32 MB (or W25Q512 = 64 MB)
+├── FAT drive ~4 MB ... INBOX: one package from the PC while it is checked
+├── LittleFS .......... verified profiles (the main space)
+├── Log ............... ~1 MB holds about 10,000 entries
+└── Reserve ~10 % ..... free blocks LittleFS needs for reliable writes
+```
+
+| Chip | Total | FAT, log, reserve | **For profiles** |
+| --- | --- | --- | --- |
+| W25Q256 | 32 MB | ~6 MB | **~26 MB** |
+| W25Q512 | 64 MB | ~8 MB | **~56 MB** |
+
+**Profiles that fit (estimate).** A profile is the firmware image plus parameters, manifest and signature; its size is set by the firmware.
+
+| Firmware | Image size | Profiles in 32 MB | Profiles in 64 MB |
+| --- | --- | --- | --- |
+| ArduPilot on H7 boards (2 MB flash) | ~1.5–2 MB | ~13–17 | ~28–37 |
+| ArduCopter on F4 boards (1 MB flash) | ~1 MB | ~26 | ~56 |
+| Betaflight / INAV | ~0.5 MB | ~50 | ~110 |
+| ESCs, ExpressLRS receivers | up to ~1 MB, often less | tens | tens |
+| Parameters only (`.param`) | a few KB | practically unlimited | practically unlimited |
+
+A realistic mix in 32 MB — 10 ArduPilot profiles (~15 MB) and 20 Betaflight profiles (~10 MB) — is about 30 profiles; 64 MB holds about 65.
+
+**Why this is enough.** A profile is not one per drone: it is one reference configuration per type of vehicle (board + vehicle type + the unit's settings). One profile flashes every drone of that type in the unit, however many there are, so a unit with several vehicle types needs about 10–30 profiles.
+
+**Possible gain.** ArduPilot `.apj` files already carry a compressed image. Storing profiles compressed and decompressing them while flashing could roughly double the number of profiles (estimate, to be checked on real files). This is a firmware task and does not change the board.
+
 ## Power: LiPo 1S 500–1000 mAh, discrete charger + boost + LDO
 
 ```

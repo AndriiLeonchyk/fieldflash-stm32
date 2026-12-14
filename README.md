@@ -71,6 +71,8 @@ The device detects the connected board and shows **only compatible** profiles. T
 
 A full ArduPilot flash takes roughly 15–60 s (limited by the target's own flash memory); parameters take seconds. Closed vendor firmware is not supported.
 
+**ESCs need the drone's battery.** FieldFlash powers only the flight controller over USB. ESCs are powered from the drone's main battery, so it must be connected while ESC firmware is flashed — both through the flight controller (passthrough) and over the direct signal wire. The device reminds the operator on the screen before an ESC flash.
+
 ## How the device is built
 
 ```mermaid
@@ -246,6 +248,7 @@ Every main folder has its own `README.md` explaining what it contains and how to
 ## Security
 
 - The device flashes only **own or permitted** firmware carrying the unit's digital signature. The private key is held only by the administrator; the device contains only the public key.
+- Old profiles cannot be replayed: every package carries a version number, and the device rejects a package older than the version it already holds for that profile. To roll back on purpose, the administrator signs the older firmware again as a new version.
 - No radio modules — the device cannot be detected or attacked over the air.
 - After the programmer itself is flashed, flash read-out protection is enabled (RDP level 1).
 - The project is not intended to, and does not help, bypass read-out protection or signature checks of third-party firmware.

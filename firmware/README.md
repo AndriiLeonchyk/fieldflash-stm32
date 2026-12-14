@@ -14,8 +14,8 @@ Language: C. Target microcontroller: STM32F405RGT6.
 
 ## Storage
 
-- ~8 MB of flash — a FAT drive for USB: the `INBOX` folder and the `REPORT.TXT` file.
-- The rest — LittleFS for verified profiles and the log.
+- ~4 MB of flash — a FAT drive for USB: the `INBOX` folder and the `REPORT.TXT` file. It only has to hold one package (up to ~2 MB) while it is being checked.
+- The rest — LittleFS for verified profiles, the log and the highest accepted version of each profile (rollback protection).
 
 ## Updating the programmer itself
 

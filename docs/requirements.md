@@ -1,3 +1,5 @@
+**English** | [Українська](requirements.ua.md)
+
 # Requirements
 
 Method: first the goal, then numeric requirements, and only after that the schematic and code. Numbers marked "estimate" are to be confirmed by measurement.

@@ -1,3 +1,5 @@
+**English** | [Українська](README.ua.md)
+
 # Hardware
 
 | Folder | Contents |

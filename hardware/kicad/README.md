@@ -1,3 +1,5 @@
+**English** | [Українська](README.ua.md)
+
 # KiCad project
 
 The same FieldFlash board, kept as a KiCad project alongside the Altium one.

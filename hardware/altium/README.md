@@ -1,3 +1,5 @@
+**English** | [Українська](README.ua.md)
+
 # Altium Designer project
 
 ## Project files

@@ -1,3 +1,5 @@
+**English** | [Українська](decisions.ua.md)
+
 # Key decisions
 
 Each decision is recorded together with its reason and the rejected options — so that six months later it is clear not only "what" but also "why".

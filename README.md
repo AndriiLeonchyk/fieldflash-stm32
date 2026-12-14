@@ -1,3 +1,5 @@
+**English** | [Українська](README.ua.md)
+
 # FieldFlash
 
 **A pocket-sized field programmer for drones and UGVs, built on the STM32F405.**
@@ -211,7 +213,7 @@ The board's STEP model from Altium is imported into FreeCAD / Fusion 360, where 
 
 ```
 fieldflash-stm32/
-├── README.md                 this file
+├── README.md                 this file (README.ua.md — in Ukrainian)
 ├── LICENSE                   MIT license (code and documentation)
 ├── docs/                     project documentation
 │   ├── requirements.md       numeric requirements
@@ -233,7 +235,7 @@ fieldflash-stm32/
     └── fieldflash_pkg/       building and signing .pkg packages
 ```
 
-Every main folder has its own `README.md` explaining what it contains and how to work with it.
+Every document has a Ukrainian version next to it, with the `.ua.md` suffix. Every main folder has its own `README.md` (and `README.ua.md`) explaining what it contains and how to work with it. The English version is the primary one.
 
 ## Status
 

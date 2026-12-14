@@ -1,3 +1,5 @@
+**English** | [Українська](README.ua.md)
+
 # STM32 firmware
 
 Language: C. Target microcontroller: STM32F405RGT6.

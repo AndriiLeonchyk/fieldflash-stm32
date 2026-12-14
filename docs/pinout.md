@@ -1,3 +1,5 @@
+**English** | [Українська](pinout.ua.md)
+
 # Pinout
 
 > Status: preliminary. Every assignment is checked against the STM32F405 datasheet and STM32CubeMX before it goes into the Altium schematic.

@@ -89,10 +89,20 @@ USB 5 V ──► TP4056 charger ──► LiPo 1S (with protection board)
 | Power switch in series with the battery | must carry ~1 A; small slide switches are rated 0.3–0.5 A |
 | Soft power button + Standby mode | wake-up only on PA0; a firmware fault drains the battery |
 
-## User interface: 0.96" OLED + rotary encoder with button
+## Drone port: USB-A receptacle
+
+- A USB host port is type A by the USB standard, so the operator plugs in the same USB-A to USB-C or USB-A to micro-USB cable that already comes with every flight controller and laptop.
+- A through-hole USB-A receptacle is soldered with an ordinary iron and holds up to repeated plugging in the field better than small surface-mount connectors.
+- A USB-C host port would need CC pull-up resistors and a C-to-C or C-to-micro cable, and a 0.5 mm-pitch receptacle that is hard to solder by hand.
+- The USB-C port stays on the PC side: it is the device port and the charging input, where USB-C is expected.
+- Height: the receptacle stands about 7 mm above the board, the same as the encoder, so it does not set the enclosure height on its own.
+
+## User interface: 0.96" OLED module + rotary encoder with button
 
 - A touchscreen does not work in gloves; an encoder does.
 - An OLED has high contrast and is readable outdoors.
+- A ready-made 4-pin I2C module (SSD1306) instead of a bare panel on a flex cable: it is sold in almost every Ukrainian electronics shop, and the booster capacitors and pull-ups are already on it. It is mounted on a 4-pin header.
+- Module pin order differs between sellers (GND–VCC–SCL–SDA or VCC–GND–SCL–SDA). The footprint follows the more common GND–VCC order, and the pin order is checked before soldering.
 
 ## Board: 2 layers, FR-4, 1.6 mm, ~45×75 mm
 

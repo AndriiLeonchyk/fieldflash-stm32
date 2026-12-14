@@ -20,9 +20,9 @@ The files below make up the Altium project as it is laid out in this folder; the
 | `01_MCU` | STM32F405, 8 MHz and 32.768 kHz crystals, decoupling, VCAP, VBAT, BOOT0, SWD |
 | `02_Power` | LiPo, TP4056 with charge status, load sharing, power switch, MT3608 boost, ME6211 LDO, RTC backup LDO, battery sensing |
 | `03_USB_PC` | USB-C to the PC, CC 5.1 kΩ resistors, ESD |
-| `04_Target` | USB host to the drone, 5 V switch, JST-SH, line protection |
+| `04_Target` | USB-A host port to the drone, 5 V switch, JST-SH, line protection |
 | `05_Storage` | SPI NOR flash, SOIC-16 (W25Q256 / W25Q512) |
-| `06_UI` | OLED, encoder, button, LED |
+| `06_UI` | OLED module header, encoder, button, LED |
 
 ## How to open
 

@@ -83,10 +83,10 @@ flowchart LR
     CHG -->|VSYS| BOOST["MT3608 boost<br/>5 V, on demand"]
     MCU -.->|EN| BOOST
     BOOST -->|5 V| SW["Current-limited<br/>power switch"]
-    SW -->|VBUS| TUSB["USB to drone"]
+    SW -->|VBUS| TUSB["USB-A port<br/>to drone"]
     MCU -->|USB OTG HS<br/>embedded FS PHY| TUSB
     MCU -->|SPI1| FLASH["SPI NOR flash<br/>32–64 MB"]
-    MCU -->|I2C1| OLED["0.96-inch OLED"]
+    MCU -->|I2C1| OLED["0.96-inch OLED module"]
     ENC["Rotary encoder<br/>with button"] -->|TIM2| MCU
     MCU -->|UART · SWD · NRST · ESC| JST["JST-SH 8-pin<br/>to drone"]
 ```
@@ -97,8 +97,8 @@ flowchart LR
 | Storage | W25Q256 or W25Q512, SOIC-16, 32–64 MB | FAT drive (~4 MB) for `INBOX` + LittleFS for verified profiles; 15–60 profiles depending on capacity |
 | Power | LiPo 1S 500 mAh, TP4056, MT3608, ME6211, slide switch | USB charging (also while switched off), 5 V for the target only while flashing, 3.3 V for logic; the switch turns the device fully off |
 | Clock | 32.768 kHz crystal, always-on backup LDO for the RTC | real time in the flashing log, kept while the device is off |
-| User interface | 0.96" OLED, rotary encoder with button, LED | works in gloves, readable outdoors |
-| Connectors | USB-C (PC), USB host port (drone; connector type is an open question), JST-SH 8-pin | USB flashing, UART, SWD, ESC |
+| User interface | 0.96" OLED module (I2C, 4 pins), rotary encoder with button, LED | works in gloves, readable outdoors |
+| Connectors | USB-C (PC), USB-A receptacle (drone), JST-SH 8-pin | USB flashing with the operator's usual cable, UART, SWD, ESC |
 
 Board size is about 45×75 mm; the enclosure is about 50×82×16 mm.
 
@@ -133,6 +133,8 @@ A field tool is only useful if it can be built, repaired and replicated where it
 | W25Q512 flash only (64 MB) | SOIC-16 footprint for W25Q256 (32 MB) or W25Q512 (64 MB) | the W25Q256 is cheaper and easier to find in Ukraine; the same footprint takes either chip, so capacity is chosen at purchase time without changing the board |
 | 0402 passives considered for size | 0603 passives | can be soldered and reworked with an ordinary iron |
 | any package | leaded packages only: SOIC, SOP, SOT, LQFP | pins are visible, so every joint can be inspected and fixed by hand; no QFN or BGA |
+| USB-C or other port to the drone | through-hole USB-A receptacle | soldered with any iron and mechanically strong; operators already carry USB-A to USB-C and USB-A to micro-USB cables; a host port needs no USB-C CC logic |
+| bare OLED panel on a flex cable | ready-made 0.96" OLED module (I2C, 4 pins) | sold in almost every Ukrainian electronics shop; the panel, its booster capacitors and pull-ups are already on the module; only four pins to solder |
 
 ### Rules every component follows
 
@@ -162,9 +164,9 @@ A hierarchical schematic, one sheet per functional block:
 | `01_MCU` | STM32F405, 8 MHz and 32.768 kHz crystals, power decoupling, VCAP, VBAT, BOOT0, own SWD |
 | `02_Power` | LiPo, TP4056 charger with charge status, load sharing, power switch, MT3608 5 V boost, ME6211 3.3 V LDO, always-on RTC backup LDO, battery voltage sensing |
 | `03_USB_PC` | USB-C to the PC, 5.1 kΩ resistors on CC1 and CC2, ESD protection |
-| `04_Target` | USB host to the drone, current-limited 5 V switch, JST-SH connector, series resistors and TVS |
+| `04_Target` | USB-A host port to the drone, current-limited 5 V switch, JST-SH connector, series resistors and TVS |
 | `05_Storage` | SPI NOR flash (W25Q256 / W25Q512) |
-| `06_UI` | OLED, encoder, button, LED |
+| `06_UI` | OLED module header, encoder, button, LED |
 
 ### 3. Board rules
 

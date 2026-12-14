@@ -78,7 +78,7 @@ Notes:
 ## Open questions
 
 - [x] Target platforms: support by flashing method, in the priority order of [Target platforms](#target-platforms); confirm the order with operators and technicians
-- [ ] Connector type for the USB host port to the drone (USB-C receptacle + cable, or other)
+- [x] Connector for the USB host port to the drone: through-hole USB-A receptacle (see [decisions.md](decisions.md))
 - [x] Power IC: IP5306 replaced by TP4056 + MT3608 + ME6211 (see [decisions.md](decisions.md))
 - [ ] Charging below 0 °C: dimension the NTC on the TP4056 TEMP pin
 - [ ] Flash capacity: 32 MB or 64 MB (same SOIC-16 footprint)

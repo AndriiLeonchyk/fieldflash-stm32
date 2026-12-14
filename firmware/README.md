@@ -25,6 +25,13 @@ Language: C. Target microcontroller: STM32F405RGT6.
 
 ## Updating the programmer itself
 
-1. First time — ST-Link through the SWD pads on the board.
-2. After that — the STM32 built-in USB DFU (menu item "Update firmware").
-3. After flashing, read-out protection RDP level 1 is enabled.
+1. First time — ST-Link through the SWD pads on the board; then read-out protection RDP level 1 is enabled.
+2. Stage 1 — over USB with STM32CubeProgrammer on the administrator's PC: enter DFU mode (menu item "Update firmware", or hold the BOOT0 button while switching on), set RDP to level 0 (this erases the internal flash; profiles in the external flash stay), write the new firmware, set RDP to level 1 again.
+3. Stage 2 — own bootloader: a signed update is copied into `INBOX` like a profile; the bootloader checks the signature and writes the new firmware itself, with no PC tools and without lowering RDP.
+
+Why it is done this way, and why RDP level 2 is not used yet, is explained in [docs/decisions.md](../docs/decisions.md#protecting-the-programmer-and-updating-its-firmware).
+
+## Erasing profiles
+
+- Menu item "Erase all profiles", confirmed by a long press: erases the external SPI flash (profiles, log, `INBOX`). The file system headers go first, so the profiles disappear at once; the rest of the chip is erased with a progress bar.
+- Stage 2: profiles are encrypted with a per-device key kept in the MCU, so erasing that key makes the data unreadable in under a second.

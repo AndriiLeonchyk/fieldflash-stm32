@@ -127,6 +127,54 @@ USB 5 V ──► TP4056 charger ──► LiPo 1S (with protection board)
 - **ICs in leaded packages** (SOIC, SOT, LQFP): pins are visible, so joints can be inspected and fixed by hand.
 - **Fewer unique values.** The same 100 nF and 4.7 µF capacitors and a small set of resistor values everywhere: fewer parts to source and to stock.
 
+## Protecting the programmer and updating its firmware
+
+**The problem.** The programmer's own firmware holds the public key and the logic that decides what may be flashed. If anyone could read it or replace it, the signature check would mean nothing. The STM32 read-out protection (RDP) prevents that, but it also blocks the simple way of updating the firmware over USB. The plan below keeps the device protected and still updatable, in two stages.
+
+**STM32F405 protection levels.**
+
+| Level | What it does | Can it be undone |
+| --- | --- | --- |
+| RDP 0 | no protection: SWD and the built-in USB DFU can read and write the flash | — |
+| RDP 1 | the flash cannot be read or written over SWD, the built-in DFU or from RAM; the firmware itself still runs and can write its own flash | yes, but going back to RDP 0 erases the whole internal flash first, so the firmware cannot be extracted that way |
+| RDP 2 | as level 1, plus SWD and the built-in bootloader are disabled for good | no, it is permanent |
+
+**Stage 1 (now): RDP 1, a BOOT0 button and an update procedure on the administrator's PC.**
+
+- After the programmer is flashed, RDP 1 is enabled. The firmware and its public key cannot be read out over SWD or USB.
+- With RDP 1 the built-in USB DFU cannot write the flash directly, so an update is done by the administrator on a PC with STM32CubeProgrammer:
+  1. Put the device into DFU mode: the menu item "Update firmware", or hold the BOOT0 button while switching the device on.
+  2. Set RDP back to level 0. The MCU erases its whole internal flash; the profiles and the log in the external SPI flash are not touched.
+  3. Write the new firmware.
+  4. Set RDP to level 1 again.
+- **BOOT0 button.** BOOT0 keeps its 10 kΩ resistor to ground, and a small button connects it to 3.3 V. Holding it while switching on starts the STM32 built-in bootloader even when the firmware is broken, so a failed update never turns the device into a brick. The power switch acts as the reset, so no separate reset button is needed. The button sits behind a small hole in the enclosure, so it cannot be pressed by accident.
+- RDP 2 is **not** used in stage 1: it is permanent, and without our own bootloader the device could never be updated or recovered again.
+
+**Stage 2 (later): own bootloader for signed updates.**
+
+- A small bootloader in the first flash sectors (sectors 0–1, 32 KB) starts before the main firmware.
+- The administrator signs a firmware update with the same Python tool and copies it into `INBOX`, like a profile. The bootloader checks the signature and writes the new firmware itself. Firmware may write its own flash under RDP 1, so no PC tools and no erase are needed.
+- An update with a bad signature is rejected; if writing is interrupted, the bootloader stays and accepts the update again.
+- Only once this bootloader has been proven may RDP 2 be considered, because it would then be the only way to update the device.
+
+**Limit to be aware of.** RDP 1 stops ordinary read-out over SWD and USB. A well-equipped laboratory can still attack STM32F4 RDP 1 with fault injection, so RDP protects the firmware against casual copying, not against a determined lab.
+
+## A lost or captured device
+
+**The problem.** The profiles (firmware and the unit's parameters) and the log are stored in the external SPI flash. RDP protects only the MCU's internal flash, so anyone who takes the device could desolder the SPI flash and read the unit's settings and the list of flashed vehicles.
+
+**Stage 1 (now): "Erase all profiles" in the menu.**
+
+- The menu item, confirmed by a long press, erases the whole external SPI flash: the profiles, the log and the `INBOX` drive.
+- A full chip erase of a 32–64 MB chip takes from tens of seconds to a few minutes (per the datasheet; to be checked). The device first erases the file system headers, so the profiles disappear from the menu at once, and then erases the rest of the chip while showing progress.
+
+**Stage 2 (later): encrypted profiles and an instant erase.**
+
+- On first start the device creates its own random key with the STM32 hardware random number generator and keeps it in internal flash, protected by RDP 1. The key never leaves the device.
+- On import, a verified profile is encrypted (AES) with this key before it is written to the external flash. A desoldered SPI chip then holds only unreadable data.
+- "Erase all profiles" then only has to erase the 16 KB flash sector with the key, which takes under a second: without the key, the data in the external flash cannot be decrypted (crypto-erase). The full chip erase can follow.
+- Profiles are still signed by the administrator on the PC and are not encrypted there, so no key has to be shared between the PC and the devices.
+
 ## No radio
 
 - The phone is needed for other tasks in the field.

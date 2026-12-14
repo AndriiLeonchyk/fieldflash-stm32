@@ -18,6 +18,8 @@ In one minute, restore a supported drone or UGV to the unit's reference firmware
 | F6 | Log: board, version, time, result; time from an RTC that runs while the device is off and is set from the administrator's PC |
 | F7 | Load profiles from a PC like a USB drive (`INBOX` folder), report in `REPORT.TXT` |
 | F8 | One-handed operation in gloves: rotary encoder with push button |
+| F9 | Erase all profiles, the log and the `INBOX` drive from the menu, confirmed by a long press |
+| F10 | The programmer's own firmware is protected from read-out (RDP 1), can be updated only by the administrator, and can always be recovered with the BOOT0 button |
 
 ## Numeric requirements
 

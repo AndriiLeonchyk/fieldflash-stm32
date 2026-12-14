@@ -21,7 +21,7 @@
 | 32.768 kHz crystal (LSE, RTC) | PC14, PC15 | time for the log; crystal and load capacitors per ST AN2867 |
 | VBAT | VBAT | from the always-on backup LDO, so the RTC runs while the device is off |
 | Own SWD | PA13 SWDIO, PA14 SWCLK, NRST | pads for the first flashing |
-| BOOT0 | BOOT0 | 10 kΩ to ground |
+| BOOT0 | BOOT0 | 10 kΩ to ground; a button to 3.3 V behind a small hole in the enclosure starts the built-in bootloader for recovery |
 
 Pins marked "proposed" or "chosen in CubeMX" are free GPIOs on the LQFP64 package; the final assignment is fixed after the CubeMX check.
 

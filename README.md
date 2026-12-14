@@ -164,7 +164,7 @@ A hierarchical schematic, one sheet per functional block:
 | Sheet | Contents |
 | --- | --- |
 | `00_Top` | top level: connections between blocks |
-| `01_MCU` | STM32F405, 8 MHz and 32.768 kHz crystals, power decoupling, VCAP, VBAT, BOOT0, own SWD |
+| `01_MCU` | STM32F405, 8 MHz and 32.768 kHz crystals, power decoupling, VCAP, VBAT, BOOT0 with recovery button, own SWD |
 | `02_Power` | LiPo, TP4056 charger with charge status, load sharing, power switch, MT3608 5 V boost, ME6211 3.3 V LDO, always-on RTC backup LDO, battery voltage sensing |
 | `03_USB_PC` | USB-C to the PC, 5.1 kΩ resistors on CC1 and CC2, ESD protection |
 | `04_Target` | USB-A host port to the drone, current-limited 5 V switch, JST-SH connector, series resistors and TVS |
@@ -252,7 +252,8 @@ Every main folder has its own `README.md` explaining what it contains and how to
 - The device flashes only **own or permitted** firmware carrying the unit's digital signature. The private key is held only by the administrator; the device contains only the public key.
 - Old profiles cannot be replayed: every package carries a version number, and the device rejects a package older than the version it already holds for that profile. To roll back on purpose, the administrator signs the older firmware again as a new version.
 - No radio modules — the device cannot be detected or attacked over the air.
-- After the programmer itself is flashed, flash read-out protection is enabled (RDP level 1).
+- After the programmer itself is flashed, flash read-out protection is enabled (RDP level 1). Updates are made only by the administrator; a BOOT0 button allows recovery after a failed update. A later bootloader will accept only signed updates. See [docs/decisions.md](docs/decisions.md#protecting-the-programmer-and-updating-its-firmware).
+- If the device may be lost or captured, the menu item "Erase all profiles" wipes the profiles, the log and the `INBOX` drive. Profiles will later be encrypted with a per-device key, so erasing the key makes them unreadable at once.
 - The project is not intended to, and does not help, bypass read-out protection or signature checks of third-party firmware.
 
 ## License

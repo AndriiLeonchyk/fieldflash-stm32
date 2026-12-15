@@ -15,6 +15,7 @@ __Previews/
 *.lck
 fp-info-cache
 *.kicad_prl
+.history/
 
 # --- Firmware build ---
 build/

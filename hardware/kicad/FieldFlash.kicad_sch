@@ -1,0 +1,100 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "a45c0c96-d241-4207-acf3-239f64d737d0")
+	(paper "A4")
+	(lib_symbols)
+	(sheet
+		(at 43.18 85.09)
+		(size 48.26 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1016)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "bffd9914-2459-481f-82fe-b93f08c082c0")
+		(property "Sheetname" "02_Power"
+			(at 43.18 84.4038 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "02_Power.kicad_sch"
+			(at 43.18 111.0492 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "VBAT" bidirectional
+			(at 91.44 95.25 0)
+			(uuid "b5d51fa6-72b4-418b-9c80-205367f6f145")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "CHG_CHRG" output
+			(at 91.44 101.6 0)
+			(uuid "09dd4f31-c5ac-4904-aeb4-fcc9e90fd67e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "CHG_STDBY" output
+			(at 91.44 105.41 0)
+			(uuid "15520b68-0900-4cf3-a1fe-028a4ad7a4cf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "VBUS" bidirectional
+			(at 43.18 100.33 180)
+			(uuid "1c423bd8-7155-4f6c-b88f-a630c8c2b0fe")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "FieldFlash"
+				(path "/a45c0c96-d241-4207-acf3-239f64d737d0"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

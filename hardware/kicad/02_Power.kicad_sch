@@ -4,6 +4,14 @@
 	(generator_version "10.0")
 	(uuid "3eb0156a-0e4d-477f-bdad-7e771955b22e")
 	(paper "A4")
+	(title_block
+		(title "FieldFlash - power and charging")
+		(date "2026-12-16")
+		(rev "A")
+		(company "Andrii Leonchyk")
+		(comment 1 "Pocket field programmer for drones and UGVs, STM32F405")
+		(comment 2 "Hardware licence: CERN-OHL-P-2.0")
+	)
 	(lib_symbols
 		(symbol "Battery_Management:TP4056-42-ESOP8"
 			(exclude_from_sim no)

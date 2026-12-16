@@ -70,7 +70,7 @@ USB 5 V ──► TP4056 charger ──► LiPo 1S (with protection board)
 
 | Block | Part | Package | Role |
 | --- | --- | --- | --- |
-| Charger | TP4056 | SOP-8 | linear Li-ion charger, 4.2 V, current set by RPROG |
+| Charger | TP4056 | ESOP-8 (SOP-8 with exposed pad) | linear Li-ion charger, 4.2 V, current set by RPROG |
 | Load sharing | AO3401 P-MOSFET + SS34 Schottky | SOT-23, SMA | USB powers the system while the battery charges; the battery takes over when USB is unplugged |
 | 3.3 V rail | ME6211C33 | SOT-23-5 | LDO for the MCU, flash, OLED; its CE pin is the power switch |
 | Power switch | small slide switch | THT or SMD | pulls the ME6211 CE pin; carries only microamps |
@@ -81,7 +81,7 @@ USB 5 V ──► TP4056 charger ──► LiPo 1S (with protection board)
 
 - The boost draws up to ~0.9 A from the cell while flashing (see the calculations below). That is about 1.7 C for a 500 mAh cell and about 0.9 C for a 1000 mAh cell. Common pouch cells are rated around 1 C continuous (estimate; check the seller's datasheet), and in the cold the voltage sags further, so ~1000 mAh (603450 class) is preferred and ~500 mAh (502535 / 602535 class) is the minimum.
 - December 2026: 500 mAh cells are sold on Prom; an exact 603450 1000 mAh cell was found only at EU distributors, so the pocket also accepts other sizes that fit, for example 603040.
-- The 250 mA charge current suits the whole range: 0.25–0.5 C.
+- The ~250 mA charge current suits the whole range: 0.25–0.5 C.
 - Battery connector: JST-PH 2.0, 2 pins. Sellers wire the polarity both ways, so it is checked with a multimeter before the first connection; the board marks + and − next to the connector.
 
 **Enclosure height (estimate).** Walls 2 × 1.5 mm + battery 6 mm + gap 1 mm + board 1.6 mm + tallest top part ~7 mm (USB-A receptacle, encoder body, OLED module on its header) ≈ 18.6 mm, so the enclosure is ~19 mm thick. The earlier 16 mm did not fit even a 5 mm cell.
@@ -95,7 +95,7 @@ USB 5 V ──► TP4056 charger ──► LiPo 1S (with protection board)
 
 **Calculations (from datasheets; to be confirmed by measurement).**
 
-- **Charge current:** RPROG = 5 kΩ → 250 mA (0.5 C for 500 mAh), per the TP4056 table. Lower current is kinder to the cell in the cold.
+- **Charge current:** RPROG = 5.1 kΩ (the nearest E24 value to the 5 kΩ in the TP4056 table) → ≈245 mA (0.5 C for 500 mAh). The exposed pad is soldered to a ground area with thermal vias, because a linear charger turns the voltage difference into heat. Lower current is kinder to the cell in the cold.
 - **5 V output:** MT3608 reference 0.6 V; R1 = 73.2 kΩ, R2 = 10 kΩ → 0.6 × (1 + 73.2 / 10) ≈ 5.0 V.
 - **Boost input current:** for 5 V × 0.5 A to the drone at VBAT = 3.4 V and ~85 % efficiency, I_in ≈ 2.5 W / (3.4 V × 0.85) ≈ 0.87 A — well below the MT3608 switch limit (4 A in the Aerosemi datasheet; some revisions state 2 A).
 - **3.3 V headroom:** ME6211 dropout is 110–280 mV at 100 mA depending on the datasheet revision, so the 3.3 V rail holds down to VBAT ≈ 3.45–3.6 V. Below that the firmware shows a low-battery warning, refuses to start a flash, and goes to sleep; the slide switch turns the device fully off.

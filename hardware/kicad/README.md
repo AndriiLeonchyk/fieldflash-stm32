@@ -13,7 +13,7 @@ Added as each design stage is completed:
 | File | What it is |
 | --- | --- |
 | `FieldFlash.kicad_pro` | project file |
-| `FieldFlash.kicad_sch` and sheet files | hierarchical schematic with the same sheets as the Altium project (`00_Top` … `06_UI`) |
+| `FieldFlash.kicad_sch` and sheet files | hierarchical schematic with the same sheets as the Altium project (`00_Top` … `06_UI`); the root file `FieldFlash.kicad_sch` plays the role of `00_Top`, each block is its own file, for example `02_Power.kicad_sch` |
 | `FieldFlash.kicad_pcb` | printed circuit board |
 | `libraries/` | project symbols (`.kicad_sym`), footprints (`.pretty/`) and 3D models |
 
@@ -25,4 +25,4 @@ Added as each design stage is completed:
 
 ## What is not stored in git
 
-KiCad backups (`*-backups/`), lock files and the footprint cache are in `.gitignore`.
+KiCad backups (`*-backups/`), local history (`.history/`), lock files (`*.lck`), the footprint cache and per-user view settings (`*.kicad_prl`) are in `.gitignore`.

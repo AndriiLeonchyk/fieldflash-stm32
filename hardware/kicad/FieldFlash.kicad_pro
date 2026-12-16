@@ -243,7 +243,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": ""
+      "sch_revision": "A"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -683,7 +683,7 @@
         "uuid": "a45c0c96-d241-4207-acf3-239f64d737d0"
       }
     ],
-    "used_designators": "#PWR1-10,C1-6,D1-3,J1-2,R1-4,U1-2",
+    "used_designators": "#FLG1-4,#PWR1-16,C1-7,D1-3,J1-2,Q1-2,R1-6,SW1-2,U1-4",
     "variants": []
   },
   "sheets": [

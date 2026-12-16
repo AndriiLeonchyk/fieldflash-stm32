@@ -91,6 +91,16 @@
 				(justify left)
 			)
 		)
+		(pin "V_RTC" output
+			(at 91.44 90.17 0)
+			(uuid "eb5a31cb-0920-44b8-b47e-3592edb7d339")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(instances
 			(project "FieldFlash"
 				(path "/a45c0c96-d241-4207-acf3-239f64d737d0"

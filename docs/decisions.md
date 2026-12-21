@@ -18,6 +18,15 @@ Each decision is recorded together with its reason and the rejected options — 
 - Layout: ~4 MB as a FAT drive for USB (`INBOX`, `REPORT.TXT`) — it only holds one package while it is checked — and the rest as LittleFS for verified profiles.
 - Note: capacities above 16 MB require 4-byte addressing — handled in the driver.
 
+**Schematic (sheet `05_Storage`).**
+
+- Part on the sheet: Winbond W25Q256JVFIQ, 3 V, 256 Mbit, SOIC-16 300 mil (7.5 × 10.3 mm body). Pins per the Winbond datasheet (section 3.3): 1 /HOLD or /RESET (IO3), 2 VCC, 3 /RESET, 7 /CS, 8 DO, 9 /WP, 10 GND, 15 DI, 16 CLK; pins 4–6 and 11–14 are N/C. The 1.8 V W25Q256JW has the same footprint and would be destroyed at 3.3 V — the part number must end in JV (or be the older FV), never JW.
+- 100 nF at VCC, next to the pin.
+- /CS has a 10 kΩ pull-up to 3.3 V: the MCU pin floats while the chip resets and boots, and a floating /CS could start a command.
+- /WP, /HOLD and /RESET share one 10 kΩ pull-up to 3.3 V. The firmware uses plain SPI (one data line each way), not quad mode, so IO2 and IO3 are idle. On the JVFIQ the datasheet fixes QE = 1, so pin 1 is IO3 and /HOLD is disabled; the pull-up is needed for the JVFIM variants (QE = 0, /HOLD active) and keeps pin 1 defined anyway. /RESET high means no reset; the datasheet allows pin 3 floating or tied to VCC. On the older W25Q256FV pin 3 is believed to be N/C, so the same resistor should be harmless there — not checked against the FV datasheet.
+- SPI1 on PA4–PA7 at up to 42 MHz (APB2 84 MHz / 2): the JV allows 133 MHz for fast-read commands at 3.0–3.6 V and 50 MHz for plain Read Data (03h), so there is plenty of margin. Series resistors are not added; the line is a few centimetres long.
+- **Sourcing (December 2026).** W25Q256JVFIQ is listed by RCS Components but out of stock. The older W25Q256FVFG (SOIC-16, same pinout and footprint) is in stock at two sellers on Prom.ua, about 250–300 UAH (a price seen on the shop pages, an estimate) — two sources. Counterfeit and relabelled flash is common on marketplaces: the first board reads the JEDEC ID and tests the full capacity before anything else. The W25Q512 in SOIC-16 (W25Q512JVFIQ) is also out of stock at RCS; only WSON and BGA versions are available to order there, so the 64 MB option depends on delivery from an EU distributor — to be confirmed before relying on it.
+
 **Decision: start with the W25Q256 (32 MB).** It is cheaper and easier to buy in Ukraine, and it holds enough profiles for a typical unit. The W25Q512 (64 MB) goes on the same footprint when a unit needs many ArduPilot profiles for H7 boards or several versions of every profile.
 
 **Memory map (estimate).**

@@ -244,7 +244,7 @@ fieldflash-stm32/
 - [x] Концепція, вимоги, архітектура й вибір компонентів
 - [x] Розпіновка перевірена в STM32CubeMX ([`firmware/cubemx/FieldFlash.ioc`](firmware/cubemx/FieldFlash.ioc))
 - [ ] Бібліотеки компонентів в Altium
-- [ ] Схема — у KiCad: `01_MCU`, `02_Power`, `03_USB_PC` і `04_Target` намальовано й перевірено ERC; `05_Storage`, `06_UI` ще попереду
+- [ ] Схема — у KiCad: `01_MCU`, `02_Power`, `03_USB_PC` і `04_Target` і `05_Storage` намальовано й перевірено ERC; `06_UI` ще попереду
 - [ ] Розміщення й розводка плати
 - [ ] DRC, файли для виробництва, 3D-рендер
 - [ ] Корпус

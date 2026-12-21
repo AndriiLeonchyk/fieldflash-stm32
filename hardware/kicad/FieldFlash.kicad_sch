@@ -253,7 +253,7 @@
 	(embedded_fonts no)
 	(sheet
 		(at 114.3 85.09)
-		(size 38.1 55.88)
+		(size 38.1 64.77)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -472,6 +472,46 @@
 		(pin "TGT_VTREF" input
 			(at 152.4 125.73 0)
 			(uuid "cd67b684-92d7-428a-b3e5-1a69611ed383")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "FLASH_CS" output
+			(at 152.4 129.54 0)
+			(uuid "bc685360-a7d6-462d-9536-f20c3908124a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "FLASH_SCK" output
+			(at 152.4 133.35 0)
+			(uuid "5ec18a75-bae9-4db4-9cd5-78876adc9eee")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "FLASH_MOSI" output
+			(at 152.4 137.16 0)
+			(uuid "9930f69c-5379-433b-8fd4-5334812f13b8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "FLASH_MISO" input
+			(at 152.4 140.97 0)
+			(uuid "05b5b738-cca8-4cee-9052-f86082074baf")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -875,7 +915,7 @@
 	)
 	(wire
 		(pts
-			(xy 99.06 109.22) (xy 99.06 146.05)
+			(xy 99.06 109.22) (xy 99.06 152.4)
 		)
 		(stroke
 			(width 0)
@@ -885,7 +925,7 @@
 	)
 	(wire
 		(pts
-			(xy 99.06 146.05) (xy 170.18 146.05)
+			(xy 99.06 152.4) (xy 170.18 152.4)
 		)
 		(stroke
 			(width 0)
@@ -895,7 +935,7 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 146.05) (xy 170.18 140.97)
+			(xy 170.18 152.4) (xy 170.18 140.97)
 		)
 		(stroke
 			(width 0)
@@ -912,5 +952,211 @@
 			(type default)
 		)
 		(uuid "dbe05c26-8089-40cd-8f26-5c26ed22c0f2")
+	)
+	(sheet
+		(at 114.3 157.48)
+		(size 38.1 24.13)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1016)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "364f6824-f25d-437a-94d3-4f38e3559344")
+		(property "Sheetname" "05_Storage"
+			(at 114.3 156.7938 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "05_Storage.kicad_sch"
+			(at 114.3 182.1942 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "FLASH_CS" input
+			(at 152.4 162.56 0)
+			(uuid "855341f1-8756-4498-9e5d-ec010f4dd5c8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "FLASH_SCK" input
+			(at 152.4 166.37 0)
+			(uuid "1c37e70d-c695-4c9b-86cc-eaca84100586")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "FLASH_MOSI" input
+			(at 152.4 170.18 0)
+			(uuid "25c30a02-f215-453b-8cd4-db763e64f6a7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "FLASH_MISO" output
+			(at 152.4 173.99 0)
+			(uuid "9c417470-422d-4710-aed5-8dfd38e30463")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "FieldFlash"
+				(path "/a45c0c96-d241-4207-acf3-239f64d737d0"
+					(page "6")
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 152.4 129.54) (xy 156.21 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8e411a14-aa06-44fb-bf53-5fd47da77398")
+	)
+	(wire
+		(pts
+			(xy 156.21 129.54) (xy 156.21 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "28150127-ae18-4878-81b0-a425224cf2f3")
+	)
+	(wire
+		(pts
+			(xy 156.21 162.56) (xy 152.4 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4e7a7126-8aec-4651-a16b-175b9c31c04c")
+	)
+	(wire
+		(pts
+			(xy 152.4 133.35) (xy 160.02 133.35)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "67896522-b94a-4e26-94b1-9a6d7f9e280b")
+	)
+	(wire
+		(pts
+			(xy 160.02 133.35) (xy 160.02 166.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e16f361c-79ff-48a4-9237-5e4fa85267f0")
+	)
+	(wire
+		(pts
+			(xy 160.02 166.37) (xy 152.4 166.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e3cee48f-77bf-406a-8a8a-9ee1ab4d7b25")
+	)
+	(wire
+		(pts
+			(xy 152.4 137.16) (xy 163.83 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d219aa5f-0af0-4b23-9dca-571e259765fb")
+	)
+	(wire
+		(pts
+			(xy 163.83 137.16) (xy 163.83 170.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3a906443-6fc6-4c76-9e9f-e97eed641eef")
+	)
+	(wire
+		(pts
+			(xy 163.83 170.18) (xy 152.4 170.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e71c5ae8-57e7-4e60-af77-b7836ee00c52")
+	)
+	(wire
+		(pts
+			(xy 152.4 140.97) (xy 167.64 140.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "01f5c8f8-4e8f-4e02-a148-fecc48b26e0f")
+	)
+	(wire
+		(pts
+			(xy 167.64 140.97) (xy 167.64 173.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1dd39a0d-3fb7-4d96-9268-afbb5bcd6c8b")
+	)
+	(wire
+		(pts
+			(xy 167.64 173.99) (xy 152.4 173.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "30c50bc9-2982-4d5a-9b53-948af5354881")
 	)
 )

@@ -4187,13 +4187,14 @@
 		)
 		(uuid "d82aef5e-215b-479c-b280-7858230c1b16")
 	)
-	(label "FLASH_CS"
+	(hierarchical_label "FLASH_CS"
+		(shape output)
 		(at 190.5 88.9 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "a36b90de-f92d-4bad-98c9-5a9db96eed3a")
 	)
@@ -4207,13 +4208,14 @@
 		)
 		(uuid "5bcc3be4-3be6-4c59-9131-09755741e2c1")
 	)
-	(label "FLASH_SCK"
+	(hierarchical_label "FLASH_SCK"
+		(shape output)
 		(at 190.5 91.44 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "66471af6-171e-4fe3-a9e3-c17551340878")
 	)
@@ -4227,13 +4229,14 @@
 		)
 		(uuid "2f0a8219-9e82-4661-9612-3f478500fea6")
 	)
-	(label "FLASH_MISO"
+	(hierarchical_label "FLASH_MISO"
+		(shape input)
 		(at 190.5 93.98 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "1260667a-1a6e-470d-bdc2-9f0ae61c2c8b")
 	)
@@ -4247,13 +4250,14 @@
 		)
 		(uuid "ad1979e2-59c0-4dd7-99c6-21caa0712f79")
 	)
-	(label "FLASH_MOSI"
+	(hierarchical_label "FLASH_MOSI"
+		(shape output)
 		(at 190.5 96.52 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "a21e824c-d579-4c8b-9e26-eec8c1173d43")
 	)

@@ -244,7 +244,7 @@ Every document has a Ukrainian version next to it, with the `.ua.md` suffix. Eve
 - [x] Concept, requirements, architecture and component selection
 - [x] Pinout verified in STM32CubeMX ([`firmware/cubemx/FieldFlash.ioc`](firmware/cubemx/FieldFlash.ioc))
 - [ ] Component libraries in Altium
-- [ ] Schematic — in KiCad: `01_MCU`, `02_Power`, `03_USB_PC` and `04_Target` drawn and ERC-checked; `05_Storage`, `06_UI` to do
+- [ ] Schematic — in KiCad: `01_MCU`, `02_Power`, `03_USB_PC` and `04_Target` and `05_Storage` drawn and ERC-checked; `06_UI` to do
 - [ ] Board placement and routing
 - [ ] DRC, manufacturing files, 3D render
 - [ ] Enclosure

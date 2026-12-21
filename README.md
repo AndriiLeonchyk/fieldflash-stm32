@@ -169,7 +169,7 @@ A hierarchical schematic, one sheet per functional block:
 | `00_Top` | top level: connections between blocks |
 | `01_MCU` | STM32F405, 8 MHz and 32.768 kHz crystals, power decoupling, VCAP, VBAT, BOOT0 with recovery button, BOOT1 pull-down, battery voltage divider, own SWD |
 | `02_Power` | LiPo, TP4056 charger with charge status and a charge temperature window (NTC), load sharing, power switch, MT3608 5 V boost, ME6211 3.3 V LDO, always-on RTC backup LDO, PC detection on VBUS, test pads |
-| `03_USB_PC` | USB-C to the PC, 5.1 kΩ resistors on CC1 and CC2, ESD protection |
+| `03_USB_PC` | USB-C to the PC, 5.1 kΩ resistors on CC1 and CC2, ESD protection, TVS and series resistor against surges on VBUS |
 | `04_Target` | USB-A host port to the drone, current-limited 5 V switch, JST-SH connector, series resistors and TVS |
 | `05_Storage` | SPI NOR flash (W25Q256 / W25Q512) |
 | `06_UI` | OLED module header, encoder with button |
@@ -220,6 +220,7 @@ fieldflash-stm32/
 │   ├── requirements.md       numeric requirements
 │   ├── decisions.md          key decisions and calculations
 │   ├── pinout.md             STM32 and drone connector pinout
+│   ├── footprints.md         footprint status of every part
 │   └── images/               renders, schematic and board screenshots
 ├── hardware/                 hardware
 │   ├── LICENSE               CERN-OHL-P-2.0 license (hardware)

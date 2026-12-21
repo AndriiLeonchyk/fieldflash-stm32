@@ -81,6 +81,7 @@ A full ArduPilot flash takes roughly 15–60 s (limited by the target's own flas
 ```mermaid
 flowchart LR
     PC["Admin PC<br/>USB-C"] -->|USB OTG FS<br/>INBOX drive| MCU
+    PC -->|VBUS 5 V| CHG
     BAT["LiPo 1S<br/>500–1000 mAh"] <--> CHG["TP4056 charger<br/>+ load sharing"]
     CHG -->|VSYS 3.0–5 V| LDO["ME6211<br/>3.3 V LDO"]
     PWR["Power switch"] -.->|CE| LDO
@@ -120,7 +121,7 @@ The full microcontroller and connector pinout is in [docs/pinout.md](docs/pinout
 | Discrete charger + boost + LDO instead of a power-bank IC | no light-load auto-shutdown; 5 V boost runs only while flashing; all parts sold in Ukraine; estimated ~7 mAh per flash → 50–60 flashes per charge |
 | Encoder + OLED | operation in gloves without a touchscreen |
 | 2-layer, 1.6 mm board | top layer for components and signals, bottom layer a solid ground plane — sufficient even for USB |
-| Parts available in Ukraine, hand-solderable packages | every part has two sources reachable from Ukraine; 0603 passives and leaded ICs allow hand assembly |
+| Parts available in Ukraine, hand-solderable packages | every part has two sources reachable from Ukraine; 0603 passives (1206 where voltage derating or current needs it) and leaded ICs allow hand assembly |
 
 More detail with calculations is in [docs/decisions.md](docs/decisions.md); numeric requirements are in [docs/requirements.md](docs/requirements.md).
 
@@ -167,7 +168,7 @@ A hierarchical schematic, one sheet per functional block:
 | --- | --- |
 | `00_Top` | top level: connections between blocks |
 | `01_MCU` | STM32F405, 8 MHz and 32.768 kHz crystals, power decoupling, VCAP, VBAT, BOOT0 with recovery button, own SWD |
-| `02_Power` | LiPo, TP4056 charger with charge status, load sharing, power switch, MT3608 5 V boost, ME6211 3.3 V LDO, always-on RTC backup LDO, battery voltage sensing |
+| `02_Power` | LiPo, TP4056 charger with charge status and a charge temperature window (NTC), load sharing, power switch, MT3608 5 V boost, ME6211 3.3 V LDO, always-on RTC backup LDO, PC detection on VBUS, battery voltage sensing, test pads |
 | `03_USB_PC` | USB-C to the PC, 5.1 kΩ resistors on CC1 and CC2, ESD protection |
 | `04_Target` | USB-A host port to the drone, current-limited 5 V switch, JST-SH connector, series resistors and TVS |
 | `05_Storage` | SPI NOR flash (W25Q256 / W25Q512) |
@@ -242,7 +243,7 @@ Every document has a Ukrainian version next to it, with the `.ua.md` suffix. Eve
 - [x] Concept, requirements, architecture and component selection
 - [ ] Pinout verified in STM32CubeMX
 - [ ] Component libraries in Altium
-- [ ] Schematic
+- [ ] Schematic — in KiCad: `02_Power` and `03_USB_PC` drawn and ERC-checked; `01_MCU`, `04_Target`, `05_Storage`, `06_UI` to do
 - [ ] Board placement and routing
 - [ ] DRC, manufacturing files, 3D render
 - [ ] Enclosure

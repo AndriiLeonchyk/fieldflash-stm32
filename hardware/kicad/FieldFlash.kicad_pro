@@ -694,6 +694,10 @@
     [
       "bffd9914-2459-481f-82fe-b93f08c082c0",
       "02_Power"
+    ],
+    [
+      "44af4ba3-2f8d-43e8-bb30-104789482c7b",
+      "03_USB_PC"
     ]
   ],
   "text_variables": {},

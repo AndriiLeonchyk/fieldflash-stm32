@@ -139,6 +139,112 @@
 			)
 		)
 	)
+	(sheet
+		(at 12.7 125.73)
+		(size 20.32 15.24)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1016)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "44af4ba3-2f8d-43e8-bb30-104789482c7b")
+		(property "Sheetname" "03_USB_PC"
+			(at 12.7 125.0438 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "03_USB_PC.kicad_sch"
+			(at 12.7 141.5542 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "VBUS" output
+			(at 33.02 128.27 0)
+			(uuid "48c43923-c00b-4b68-b560-f5d257dabc50")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "USB_DP" bidirectional
+			(at 33.02 133.35 0)
+			(uuid "676094c2-7f41-4669-9a97-640e6744ed11")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "USB_DM" bidirectional
+			(at 33.02 135.89 0)
+			(uuid "a722612c-d7ac-4be8-a7dd-f9beab309e17")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "FieldFlash"
+				(path "/a45c0c96-d241-4207-acf3-239f64d737d0"
+					(page "3")
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 33.02 128.27) (xy 38.1 128.27)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5983d686-5876-4761-b505-e2f3050d799b")
+	)
+	(wire
+		(pts
+			(xy 38.1 128.27) (xy 38.1 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "177d93c2-1553-4c56-8f43-823ee982deda")
+	)
+	(wire
+		(pts
+			(xy 38.1 100.33) (xy 43.18 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1301f6bc-f9a4-4de0-ae94-0cf4aedb7f0a")
+	)
 	(sheet_instances
 		(path "/"
 			(page "1")

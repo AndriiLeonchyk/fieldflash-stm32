@@ -17,6 +17,15 @@ Added as each design stage is completed:
 | `FieldFlash.kicad_pcb` | printed circuit board |
 | `libraries/` | project symbols (`.kicad_sym`), footprints (`.pretty/`) and 3D models |
 
+## Schematic progress
+
+| Sheet | State |
+| --- | --- |
+| `FieldFlash.kicad_sch` (`00_Top`) | links `02_Power` and `03_USB_PC`; other sheets are added as they are drawn |
+| `02_Power.kicad_sch` | done: charger with NTC, load sharing, 3.3 V and RTC LDOs, 5 V boost, VBUS sensing, test pads |
+| `03_USB_PC.kicad_sch` | done: USB-C receptacle, CC resistors, USBLC6-2SC6 |
+| `01_MCU`, `04_Target`, `05_Storage`, `06_UI` | to do |
+
 ## Keeping the two projects in step
 
 - The schematic sheets, net names and reference designators are the same in both tools, so the two BOMs can be compared line by line.

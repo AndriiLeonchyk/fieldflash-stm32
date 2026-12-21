@@ -71,7 +71,7 @@ The device must be buildable from parts that can be bought from Ukraine without 
 | S1 | Every part has at least two sources reachable from Ukraine: a Ukrainian distributor or shop, or a distributor in the EU that ships to Ukraine |
 | S2 | Where possible, a part has a drop-in alternative with the same footprint, so a shortage does not force a board change |
 | S3 | Microcontrollers and memory are bought only from sellers that guarantee genuine parts |
-| S4 | Packages are hand-solderable: passives 0603, ICs in SOIC, SOT, SOP or LQFP; QFN, WSON and BGA only when there is no alternative |
+| S4 | Packages are hand-solderable: passives 0603 (1206 where voltage derating or current needs it), ICs in SOIC, SOT, SOP or LQFP; QFN, WSON and BGA only when there is no alternative |
 | S5 | A single order of parts stays within the duty-free parcel limit where practical (currently €150 per parcel) |
 
 Notes:
@@ -89,5 +89,7 @@ Notes:
 - [x] Flash capacity: start with the W25Q256 (32 MB); the W25Q512 (64 MB) fits the same footprint when more profiles are needed (see [decisions.md](decisions.md))
 - [ ] A second EU source for the STM32F405 and the W25Q256 (TME does not stock them)
 - [ ] VBUS switch with current limiting and reverse-current blocking; TVS array for the JST-SH lines
+- [ ] Second Ukrainian source for the 4.7 µH 5020 inductor (L1); check generic 16-pin USB-C receptacles against the HRO TYPE-C-31-M-12 drawing
+- [ ] USB attach with ~55 µF on VBUS: test on the prototype with several laptops and chargers (see [decisions.md](decisions.md))
 - [ ] Operating temperature range
 - [ ] Confirm the numeric requirements by measurement

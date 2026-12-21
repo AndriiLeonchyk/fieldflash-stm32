@@ -7035,7 +7035,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "73.2k"
+		(property "Value" "110k"
 			(at 139.7 142.24 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7116,7 +7116,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "15k"
 			(at 139.7 154.94 0)
 			(show_name no)
 			(do_not_autoplace no)

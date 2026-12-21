@@ -15,7 +15,7 @@
 	(lib_symbols)
 	(sheet
 		(at 43.18 85.09)
-		(size 48.26 25.4)
+		(size 48.26 30.48)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -41,7 +41,7 @@
 			)
 		)
 		(property "Sheetfile" "02_Power.kicad_sch"
-			(at 43.18 111.0492 0)
+			(at 43.18 116.1292 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -89,6 +89,36 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+		(pin "BOOST_EN" input
+			(at 43.18 105.41 180)
+			(uuid "5e575999-a0af-4fdc-a167-c3465a3bba07")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "5V_BOOST" output
+			(at 91.44 109.22 0)
+			(uuid "ad615e4b-4155-4f2e-aadc-50c69998ad60")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "VBUS_SENSE" output
+			(at 91.44 113.03 0)
+			(uuid "443ae69c-7103-4b95-aa25-3e0f97cbe4dc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 		(pin "V_RTC" output

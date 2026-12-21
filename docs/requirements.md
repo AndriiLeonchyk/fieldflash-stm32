@@ -85,7 +85,7 @@ Notes:
 - [x] Target platforms: support by flashing method, in the priority order of [Target platforms](#target-platforms); confirm the order with operators and technicians
 - [x] Connector for the USB host port to the drone: through-hole USB-A receptacle (see [decisions.md](decisions.md))
 - [x] Power IC: IP5306 replaced by TP4056 + MT3608 + ME6211 (see [decisions.md](decisions.md))
-- [ ] Charging below 0 °C: dimension the NTC on the TP4056 TEMP pin
+- [x] Charging below 0 °C: NTC on the TP4056 TEMP pin, window ≈ +1…4 °C to 43…45 °C (see [decisions.md](decisions.md))
 - [x] Flash capacity: start with the W25Q256 (32 MB); the W25Q512 (64 MB) fits the same footprint when more profiles are needed (see [decisions.md](decisions.md))
 - [ ] A second EU source for the STM32F405 and the W25Q256 (TME does not stock them)
 - [ ] VBUS switch with current limiting and reverse-current blocking; TVS array for the JST-SH lines

@@ -8,7 +8,7 @@
 
 | Function | Pins | Note |
 | --- | --- | --- |
-| USB to PC (OTG FS) | PA11 (DM), PA12 (DP) | VBUS sensing disabled, or PA9 through a divider |
+| USB to PC (OTG FS) | PA11 (DM), PA12 (DP) | VBUS from the PC on PA9 through a 47 kΩ / 68 kΩ divider (≈3 V): the firmware does not flash a target while the PC is connected |
 | USB to drone (OTG HS, embedded FS PHY) | PB14 (DM), PB15 (DP) | operates as host at Full Speed |
 | 5 V switch on target VBUS | PC8 (EN), PC9 (FAULT) | current-limited switch; pull-down on EN keeps it off while the MCU starts or is unpowered |
 | 5 V boost enable (MT3608 EN) | PC7 (proposed) | GPIO; pull-down keeps the boost off; enabled before the VBUS switch |

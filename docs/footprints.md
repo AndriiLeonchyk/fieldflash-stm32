@@ -16,7 +16,7 @@ Status of the footprint of every part in the KiCad schematic (109 symbols, Decem
 | Q1 | AO3401A | `Package_TO_SOT_SMD:SOT-23` | ok |  |
 | D2, D3 | SS34 | `Diode_SMD:D_SMA` | check | The package of an SS34 depends on the maker (SMA or SMC). Ukrainian sellers list SS34 in SMA (DO-214AC) at about 1.35–5 UAH, so the footprint fits if the order says SMA explicitly; an SMC part will not fit. |
 | D5 | SMAJ5.0A (TVS) | `Diode_SMD:D_SMA` | ok | Cathode (pin 1) to VBUS_RAW, anode to ground. SMA body, same footprint as the SS34. |
-| L1 | 4.7 µH, 5020 class | `Inductor_SMD:L_Taiyo-Yuden_NR-50xx_HandSoldering` | check | The footprint is for the 4.9 × 4.9 mm Taiyo Yuden NR family. Check the land pattern of the inductor actually bought (the second source is still open, see requirements.md). |
+| L1 | 4.7 µH, 5020 class | `Inductor_SMD:L_Taiyo-Yuden_NR-50xx_HandSoldering` | check | The footprint is for the 4.9 × 4.9 mm Taiyo Yuden NR family. Not in stock in Ukraine in December 2026 (temporary, see parts.md). Check the land pattern of the inductor actually bought. |
 | Y1 | 8 MHz, 3225, 12 pF | `Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm_HandSoldering` | ok |  |
 | Y2 | 32.768 kHz, 3215, 6 pF | `Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm` | ok | Epson FC-135R is 3.2 × 1.5 mm. |
 | FB1 | BLM18PG121SN1 | `Inductor_SMD:L_0603_1608Metric` | ok |  |
@@ -24,10 +24,10 @@ Status of the footprint of every part in the KiCad schematic (109 symbols, Decem
 | J4 | USB-A, Würth 614004134726 | `Connector_USB:USB_A_Wuerth_614004134726_Horizontal` | check | Compare with the receptacle actually bought before ordering boards. |
 | J5 | JST SM08B-SRSS-TB | `Connector_JST:JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal` | ok |  |
 | J1 | JST PH 2 pin, side entry | `Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal` | ok | Battery connector; the polarity of the bought cell's plug is checked with a meter. |
-| J3 | SWD, 5 pin 1.27 mm | `Connector_PinHeader_1.27mm:PinHeader_1x05_P1.27mm_Vertical` | ok |  |
+| J3 | SWD, 5 pin 2.54 mm | `Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical` | ok | Changed in December 2026 from 1.27 mm: 2.54 mm headers are easy to buy and fit the Dupont cables of a ST-Link. |
 | J6 | OLED header, 4 pin 2.54 mm | `Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical` | ok | Module pin order is checked before soldering. |
 | SW1 | Slide switch C&K OS102011MS2Q | `Button_Switch_THT:SW_Slide_SPDT_Straight_CK_OS102011MS2Q` | check | The footprint is for this exact part. In Ukraine it is on Prom.ua at about 156–160 UAH (two sellers, estimate); RCS Components lists it and a KLS equivalent but out of stock. A cheaper generic slide switch would need its own footprint. |
-| SW2 | BOOT0 button, PTS810 | `Button_Switch_SMD:SW_SPST_PTS810` | ok |  |
+| SW2 | BOOT0 button, PTS810 | `Button_Switch_SMD:SW_SPST_PTS810` | ok | Listed in Ukraine but unavailable in December 2026 (temporary, see parts.md). |
 | SW3 | EC11-type encoder | `Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm` | ok | Mounting pad MP goes to ground. |
 | TH1 | NTC 10k B3950 | `Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm` | ok | Soldered on wires, glued to the cell. |
 | D1, D4 | LED 0603 | `LED_SMD:LED_0603_1608Metric` | ok |  |

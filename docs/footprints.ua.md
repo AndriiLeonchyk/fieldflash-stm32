@@ -16,7 +16,7 @@
 | Q1 | AO3401A | `Package_TO_SOT_SMD:SOT-23` | ok |  |
 | D2, D3 | SS34 | `Diode_SMD:D_SMA` | звірити | Корпус SS34 залежить від виробника (SMA або SMC). Українські продавці пропонують SS34 в SMA (DO-214AC) приблизно за 1,35–5 грн, тож місце підходить, якщо в замовленні прямо вказано SMA; деталь у SMC не стане. |
 | D5 | SMAJ5.0A (TVS) | `Diode_SMD:D_SMA` | ok | Катод (вивід 1) до VBUS_RAW, анод до землі. Корпус SMA, те саме посадкове місце, що й у SS34. |
-| L1 | 4.7 µH, 5020 class | `Inductor_SMD:L_Taiyo-Yuden_NR-50xx_HandSoldering` | звірити | Посадкове місце — для родини Taiyo Yuden NR 4,9 × 4,9 мм. Звірити посадкову схему дроселя, який купуємо (друге джерело ще відкрите, див. requirements.md). |
+| L1 | 4.7 µH, клас 5020 | `Inductor_SMD:L_Taiyo-Yuden_NR-50xx_HandSoldering` | звірити | Посадкове місце — для родини Taiyo Yuden NR 4,9 × 4,9 мм. У грудні 2026 в Україні немає в наявності (тимчасово, див. parts.ua.md). Звірити посадкову схему купленого дроселя. |
 | Y1 | 8 MHz, 3225, 12 pF | `Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm_HandSoldering` | ok |  |
 | Y2 | 32.768 kHz, 3215, 6 pF | `Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm` | ok | Epson FC-135R має розмір 3,2 × 1,5 мм. |
 | FB1 | BLM18PG121SN1 | `Inductor_SMD:L_0603_1608Metric` | ok |  |
@@ -24,10 +24,10 @@
 | J4 | USB-A, Würth 614004134726 | `Connector_USB:USB_A_Wuerth_614004134726_Horizontal` | звірити | Звірити з гніздом, яке купуємо, до замовлення плат. |
 | J5 | JST SM08B-SRSS-TB | `Connector_JST:JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal` | ok |  |
 | J1 | JST PH 2 pin, side entry | `Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal` | ok | Роз'єм акумулятора; полярність штекера куплених елементів перевіряється мультиметром. |
-| J3 | SWD, 5 pin 1.27 mm | `Connector_PinHeader_1.27mm:PinHeader_1x05_P1.27mm_Vertical` | ok |  |
+| J3 | SWD, 5 pin 2.54 mm | `Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical` | ok | Змінено в грудні 2026 з 1,27 мм: планки 2,54 мм легко купити, і до них підходять дротики Dupont від ST-Link. |
 | J6 | OLED header, 4 pin 2.54 mm | `Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical` | ok | Порядок виводів модуля перевіряється перед паянням. |
 | SW1 | Slide switch C&K OS102011MS2Q | `Button_Switch_THT:SW_Slide_SPDT_Straight_CK_OS102011MS2Q` | звірити | Місце — саме для цієї деталі. В Україні вона є на Prom.ua приблизно по 156–160 грн (два продавці, оцінка); RCS Components має її й аналог KLS у каталозі, але немає в наявності. Дешевший універсальний повзунковий перемикач потребує власного посадкового місця. |
-| SW2 | BOOT0 button, PTS810 | `Button_Switch_SMD:SW_SPST_PTS810` | ok |  |
+| SW2 | кнопка BOOT0, PTS810 | `Button_Switch_SMD:SW_SPST_PTS810` | ok | У грудні 2026 в Україні є в каталозі, але недоступна (тимчасово, див. parts.ua.md). |
 | SW3 | EC11-type encoder | `Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm` | ok | Монтажна площадка MP — на землю. |
 | TH1 | NTC 10k B3950 | `Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm` | ok | Припаяний на дротах, приклеєний до елемента. |
 | D1, D4 | LED 0603 | `LED_SMD:LED_0603_1608Metric` | ok |  |

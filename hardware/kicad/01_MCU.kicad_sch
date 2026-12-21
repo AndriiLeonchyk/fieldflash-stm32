@@ -3840,13 +3840,14 @@
 		)
 		(uuid "e7e6126e-49f7-45dd-9486-4a7a56784bb9")
 	)
-	(label "TGT_VTREF"
+	(hierarchical_label "TGT_VTREF"
+		(shape input)
 		(at 139.7 101.6 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify right)
 		)
 		(uuid "5e817382-76e7-4b24-b87b-8a852ddb31b1")
 	)
@@ -3964,13 +3965,14 @@
 		)
 		(uuid "5cbffcca-f28e-4e95-9c3a-a0e08e47b791")
 	)
-	(label "ESC_SIGNAL"
+	(hierarchical_label "ESC_SIGNAL"
+		(shape bidirectional)
 		(at 139.7 116.84 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify right)
 		)
 		(uuid "16a5f60a-9afa-49c9-a366-101e566ca1ad")
 	)
@@ -4005,13 +4007,14 @@
 		)
 		(uuid "d45e759c-bbba-485f-83dd-702d1635b416")
 	)
-	(label "TGT_VBUS_EN"
+	(hierarchical_label "TGT_VBUS_EN"
+		(shape output)
 		(at 139.7 121.92 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify right)
 		)
 		(uuid "a3391722-8087-4fa8-9644-6ea3e7222e34")
 	)
@@ -4025,13 +4028,14 @@
 		)
 		(uuid "294957f4-02ec-48ed-a85f-df2a020e209d")
 	)
-	(label "TGT_VBUS_FAULT"
+	(hierarchical_label "TGT_VBUS_SENSE"
+		(shape input)
 		(at 139.7 124.46 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify right)
 		)
 		(uuid "bb29e7ef-aea1-4b95-938b-7ead4f92af90")
 	)
@@ -4141,13 +4145,14 @@
 		)
 		(uuid "bfa89c95-35ae-4bc2-8329-28cbdc4c1780")
 	)
-	(label "TGT_UART_TX"
+	(hierarchical_label "TGT_UART_TX"
+		(shape output)
 		(at 190.5 83.82 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "b210dd33-beae-484e-b99b-408edaac60a8")
 	)
@@ -4161,13 +4166,14 @@
 		)
 		(uuid "c929c5b9-b414-4367-a601-46ea1b8d91c4")
 	)
-	(label "TGT_UART_RX"
+	(hierarchical_label "TGT_UART_RX"
+		(shape input)
 		(at 190.5 86.36 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "af5edaef-41da-47cc-999b-15d38ed1c606")
 	)
@@ -4261,13 +4267,14 @@
 		)
 		(uuid "0829bac6-18b9-4758-b783-7a6176276762")
 	)
-	(label "TGT_SWCLK"
+	(hierarchical_label "TGT_SWCLK"
+		(shape output)
 		(at 190.5 121.92 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "2165e5ca-af4b-4880-8239-b72684ad39ac")
 	)
@@ -4281,13 +4288,14 @@
 		)
 		(uuid "aed42034-73ad-4122-be03-a01899c119b3")
 	)
-	(label "TGT_SWDIO"
+	(hierarchical_label "TGT_SWDIO"
+		(shape bidirectional)
 		(at 190.5 124.46 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "b47a9007-b4af-4a52-ad16-09d6a8f78785")
 	)
@@ -4321,13 +4329,14 @@
 		)
 		(uuid "b525986a-a249-4070-afdf-364fc51f5c46")
 	)
-	(label "TGT_NRST"
+	(hierarchical_label "TGT_NRST"
+		(shape bidirectional)
 		(at 190.5 147.32 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "145e82df-5557-418d-b7a6-68e30cc7f98c")
 	)
@@ -4353,13 +4362,14 @@
 		)
 		(uuid "995c9206-39a7-46d6-8b1f-97121611aa57")
 	)
-	(label "TGT_USB_DM"
+	(hierarchical_label "TGT_USB_DM"
+		(shape bidirectional)
 		(at 190.5 157.48 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "b1053c56-db04-4388-8ff9-54c58dd97741")
 	)
@@ -4373,13 +4383,14 @@
 		)
 		(uuid "85078535-4c6c-405c-ad0c-84b4b75bf3e1")
 	)
-	(label "TGT_USB_DP"
+	(hierarchical_label "TGT_USB_DP"
+		(shape bidirectional)
 		(at 190.5 160.02 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "6aa0b5b5-6275-43e1-9ed0-c00d04358d95")
 	)

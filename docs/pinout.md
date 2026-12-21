@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | USB to PC (OTG FS) | PA11 (DM), PA12 (DP) | VBUS from the PC on PA9 through a 47 kΩ / 68 kΩ divider (≈3 V), read as a plain GPIO input; the OTG hardware VBUS sensing is off, because its threshold expects the full 5 V. The firmware does not flash a target while the PC is connected |
 | USB to drone (OTG HS, embedded FS PHY) | PB14 (DM), PB15 (DP) | operates as host at Full Speed |
-| 5 V switch on target VBUS | PC8 (EN), PC9 (FAULT) | current-limited switch; pull-down on EN keeps it off while the MCU starts or is unpowered |
+| 5 V switch on target VBUS | PC8 (EN), PC9 (VBUS sense) | SY6280AAC current-limited switch; pull-down on EN keeps it off while the MCU starts or is unpowered; PC9 reads the port voltage through a 47k/68k divider, so EN high with PC9 low means a fault |
 | 5 V boost enable (MT3608 EN) | PC7 | GPIO; pull-down keeps the boost off; enabled before the VBUS switch |
 | Charge status (TP4056 CHRG, STDBY) | PC4 (CHRG), PC5 (STDBY) | open-drain outputs; series resistors, because the charge LED pulls CHRG towards USB 5 V |
 | SPI flash W25Q256 / W25Q512 (SPI1) | PA4 CS, PA5 SCK, PA6 MISO, PA7 MOSI | short routing |

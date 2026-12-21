@@ -88,7 +88,7 @@ Notes:
 - [x] Charging below 0 °C: NTC on the TP4056 TEMP pin, window ≈ +1…4 °C to 43…45 °C (see [decisions.md](decisions.md))
 - [x] Flash capacity: start with the W25Q256 (32 MB); the W25Q512 (64 MB) fits the same footprint when more profiles are needed (see [decisions.md](decisions.md))
 - [ ] A second EU source for the STM32F405 and the W25Q256 (TME does not stock them)
-- [ ] VBUS switch with current limiting and reverse-current blocking; TVS array for the JST-SH lines
+- [x] VBUS switch with current limiting and reverse-current blocking (SY6280AAC, 0.51–0.85 A); ESD protection for the JST-SH lines (USBLC6-2SC6 and 100 Ω series resistors) — see [decisions.md](decisions.md)
 - [ ] Second Ukrainian source for the 4.7 µH 5020 inductor (L1); check generic 16-pin USB-C receptacles against the HRO TYPE-C-31-M-12 drawing
 - [ ] USB attach with ~55 µF on VBUS: test on the prototype with several laptops and chargers (see [decisions.md](decisions.md))
 - [ ] Operating temperature range

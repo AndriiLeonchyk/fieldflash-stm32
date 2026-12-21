@@ -702,6 +702,10 @@
     [
       "44af4ba3-2f8d-43e8-bb30-104789482c7b",
       "03_USB_PC"
+    ],
+    [
+      "24cd1a42-c0ac-4710-81c9-4720b54bc1de",
+      "04_Target"
     ]
   ],
   "text_variables": {},

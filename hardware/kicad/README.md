@@ -15,19 +15,20 @@ Added as each design stage is completed:
 | `FieldFlash.kicad_pro` | project file |
 | `FieldFlash.kicad_sch` and sheet files | hierarchical schematic with the same sheets as the Altium project (`00_Top` … `06_UI`); the root file `FieldFlash.kicad_sch` plays the role of `00_Top`, each block is its own file, for example `02_Power.kicad_sch` |
 | `FieldFlash.kicad_pcb` | printed circuit board |
-| `libraries/` | project symbols (`.kicad_sym`), footprints (`.pretty/`) and 3D models |
+| `libraries/`, `sym-lib-table` | project symbols (`FieldFlash.kicad_sym`: SY6280AAC, which is not in the KiCad library), footprints (`.pretty/`) and 3D models |
 
 ## Schematic progress
 
 | Sheet | State |
 | --- | --- |
-| `FieldFlash.kicad_sch` (`00_Top`) | links `01_MCU`, `02_Power` and `03_USB_PC`; other sheets are added as they are drawn |
-| `01_MCU.kicad_sch` | done: STM32F405RGT6, 8 MHz and 32.768 kHz crystals, decoupling, VDDA ferrite filter, VCAP, BOOT0 with recovery button, BOOT1 pull-down, NRST capacitor, 5-pin SWD header, battery divider, charger status resistors, status LED; lines for later sheets end in local net labels, which become hierarchical labels with sheet pins when those sheets are drawn |
+| `FieldFlash.kicad_sch` (`00_Top`) | links `01_MCU`, `02_Power`, `03_USB_PC` and `04_Target`; other sheets are added as they are drawn |
+| `01_MCU.kicad_sch` | done: STM32F405RGT6, 8 MHz and 32.768 kHz crystals, decoupling, VDDA ferrite filter, VCAP, BOOT0 with recovery button, BOOT1 pull-down, NRST capacitor, 5-pin SWD header, battery divider, charger status resistors, status LED; lines to the target port are hierarchical labels; flash, OLED and encoder lines still end in local net labels until their sheets are drawn |
 | `02_Power.kicad_sch` | done: charger with NTC, load sharing, 3.3 V and RTC LDOs, 5 V boost, VBUS sensing, test pads |
 | `03_USB_PC.kicad_sch` | done: USB-C receptacle, CC resistors, USBLC6-2SC6 |
-| `04_Target`, `05_Storage`, `06_UI` | to do |
+| `04_Target.kicad_sch` | done: SY6280AAC current-limited 5 V switch with port voltage sensing, USB-A receptacle, JST-SH 8-pin connector, 100 Ω series resistors, USBLC6-2SC6 ESD protection, VTref divider |
+| `05_Storage`, `06_UI` | to do |
 
-Expected ERC result until those sheets are drawn: 20 `isolated_pin_label` warnings for the local net labels on `01_MCU` that wait for later sheets (flash, OLED, encoder, target lines) and 1 `pin_not_connected` error for the `5V_BOOST` sheet pin, which goes to `04_Target`. Any other message is a real problem.
+Expected ERC result until those sheets are drawn: 9 `isolated_pin_label` warnings for the local net labels on `01_MCU` that wait for `05_Storage` and `06_UI` (flash, OLED, encoder). Any other message is a real problem.
 
 ## Keeping the two projects in step
 

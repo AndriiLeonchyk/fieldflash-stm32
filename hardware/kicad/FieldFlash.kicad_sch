@@ -369,6 +369,116 @@
 				(justify left)
 			)
 		)
+		(pin "TGT_VBUS_EN" output
+			(at 152.4 87.63 0)
+			(uuid "b1b2d7a0-9ccc-4440-ad9e-1382678dd92a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "TGT_VBUS_SENSE" input
+			(at 152.4 91.44 0)
+			(uuid "f3a66187-0e7d-408d-9029-fb6d1405180a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "TGT_USB_DP" bidirectional
+			(at 152.4 95.25 0)
+			(uuid "7cb5ca93-4f18-4c77-afac-3c96245fd404")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "TGT_USB_DM" bidirectional
+			(at 152.4 99.06 0)
+			(uuid "11269e26-88f9-4ae5-8ab1-a173d5b409f6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "TGT_UART_TX" output
+			(at 152.4 102.87 0)
+			(uuid "8181543e-64e0-4fa8-bfe1-85db7049dc03")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "TGT_UART_RX" input
+			(at 152.4 106.68 0)
+			(uuid "ceba69b8-8a92-4828-ac9c-dac309228872")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "TGT_SWDIO" bidirectional
+			(at 152.4 110.49 0)
+			(uuid "c9605e2c-7650-44e7-834b-a66c161106e8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "TGT_SWCLK" output
+			(at 152.4 114.3 0)
+			(uuid "f4755236-5fdd-45ad-8192-92bdbb823ab6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "TGT_NRST" bidirectional
+			(at 152.4 118.11 0)
+			(uuid "78a71703-f664-470d-b4d1-10898e05eec7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "ESC_SIGNAL" bidirectional
+			(at 152.4 121.92 0)
+			(uuid "37a9f85f-3195-474a-8730-8ce759cc4f83")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "TGT_VTREF" input
+			(at 152.4 125.73 0)
+			(uuid "cd67b684-92d7-428a-b3e5-1a69611ed383")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(instances
 			(project "FieldFlash"
 				(path "/a45c0c96-d241-4207-acf3-239f64d737d0"
@@ -476,5 +586,331 @@
 			(type default)
 		)
 		(uuid "d7556eea-48d3-4a36-865e-28ce0b581931")
+	)
+	(sheet
+		(at 180.34 85.09)
+		(size 38.1 58.42)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1016)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "24cd1a42-c0ac-4710-81c9-4720b54bc1de")
+		(property "Sheetname" "04_Target"
+			(at 180.34 84.4038 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "04_Target.kicad_sch"
+			(at 180.34 144.0942 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "TGT_VBUS_EN" input
+			(at 180.34 87.63 180)
+			(uuid "43dc858a-364a-400c-86c9-e351595131ff")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "TGT_VBUS_SENSE" output
+			(at 180.34 91.44 180)
+			(uuid "5d84c2da-558e-4451-8652-b280084010a5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "TGT_USB_DP" bidirectional
+			(at 180.34 95.25 180)
+			(uuid "c4093025-3d3e-4954-b298-6bf558c7f8da")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "TGT_USB_DM" bidirectional
+			(at 180.34 99.06 180)
+			(uuid "90adec45-2c59-42a5-bc91-a1ca5c8660d0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "TGT_UART_TX" input
+			(at 180.34 102.87 180)
+			(uuid "26b7b0b3-f1cb-4f64-b593-900135e7f85e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "TGT_UART_RX" output
+			(at 180.34 106.68 180)
+			(uuid "f49f1ed9-e987-487d-9228-5a0c3f8372ee")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "TGT_SWDIO" bidirectional
+			(at 180.34 110.49 180)
+			(uuid "ded29825-aee6-4a56-aa90-186e309a472f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "TGT_SWCLK" input
+			(at 180.34 114.3 180)
+			(uuid "9d1148a7-45d3-48f1-b616-bf99ab527930")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "TGT_NRST" bidirectional
+			(at 180.34 118.11 180)
+			(uuid "594aba7f-a0d1-4709-bce5-16b8e1e8c853")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "ESC_SIGNAL" bidirectional
+			(at 180.34 121.92 180)
+			(uuid "c3ee5e0c-d688-40d7-ab80-a7692b4468af")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "TGT_VTREF" output
+			(at 180.34 125.73 180)
+			(uuid "83b0f2f8-e59e-41b7-aa82-8c300421a76e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "5V_BOOST" input
+			(at 180.34 140.97 180)
+			(uuid "677edb22-2890-4f2e-b066-65420f17155c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "FieldFlash"
+				(path "/a45c0c96-d241-4207-acf3-239f64d737d0"
+					(page "5")
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 152.4 87.63) (xy 180.34 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dde4d39c-2dcf-48ac-a7fa-1a00554b3a56")
+	)
+	(wire
+		(pts
+			(xy 152.4 91.44) (xy 180.34 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2b0b3190-4683-4118-8427-f54f8226b595")
+	)
+	(wire
+		(pts
+			(xy 152.4 95.25) (xy 180.34 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b02b3232-1787-4d69-885b-22be4f62122c")
+	)
+	(wire
+		(pts
+			(xy 152.4 99.06) (xy 180.34 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "36844a98-e51d-45c9-aaad-cfa94bbeeb6c")
+	)
+	(wire
+		(pts
+			(xy 152.4 102.87) (xy 180.34 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b87ce7c3-ebd1-4173-bca3-f0390547a740")
+	)
+	(wire
+		(pts
+			(xy 152.4 106.68) (xy 180.34 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a0ee209a-197c-4f98-ae20-6f793fef2646")
+	)
+	(wire
+		(pts
+			(xy 152.4 110.49) (xy 180.34 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "819fb94a-6c07-49e0-bc0e-dcfc26ea78e2")
+	)
+	(wire
+		(pts
+			(xy 152.4 114.3) (xy 180.34 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e654847d-f33e-4e87-80cb-7c79ad392171")
+	)
+	(wire
+		(pts
+			(xy 152.4 118.11) (xy 180.34 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "16b11496-72ed-4986-8e49-2990ce800129")
+	)
+	(wire
+		(pts
+			(xy 152.4 121.92) (xy 180.34 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "088e0a67-afa1-4643-b985-f511166519b4")
+	)
+	(wire
+		(pts
+			(xy 152.4 125.73) (xy 180.34 125.73)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "db8de005-a429-4050-9755-133d213cef02")
+	)
+	(wire
+		(pts
+			(xy 91.44 109.22) (xy 99.06 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "839259b7-fdbd-49bb-8d9e-acf8a0ae053e")
+	)
+	(wire
+		(pts
+			(xy 99.06 109.22) (xy 99.06 146.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4df73c2f-a07a-4659-8018-cd1a02ee8bb1")
+	)
+	(wire
+		(pts
+			(xy 99.06 146.05) (xy 170.18 146.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "51e48065-294f-4e7b-aabe-8c53ea56dfef")
+	)
+	(wire
+		(pts
+			(xy 170.18 146.05) (xy 170.18 140.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2dd302c4-bb49-4504-8cc3-d60ad8c4516e")
+	)
+	(wire
+		(pts
+			(xy 170.18 140.97) (xy 180.34 140.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dbe05c26-8089-40cd-8f26-5c26ed22c0f2")
 	)
 )

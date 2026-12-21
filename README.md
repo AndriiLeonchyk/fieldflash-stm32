@@ -221,6 +221,7 @@ fieldflash-stm32/
 │   ├── decisions.md          key decisions and calculations
 │   ├── pinout.md             STM32 and drone connector pinout
 │   ├── footprints.md         footprint status of every part
+│   ├── parts.md              where to buy each part in Ukraine (two sources)
 │   └── images/               renders, schematic and board screenshots
 ├── hardware/                 hardware
 │   ├── LICENSE               CERN-OHL-P-2.0 license (hardware)

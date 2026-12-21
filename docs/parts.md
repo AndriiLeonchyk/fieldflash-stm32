@@ -1,0 +1,63 @@
+**English** | [Українська](parts.ua.md)
+
+# Parts and sources
+
+Where every part of the schematic can be bought in Ukraine (requirement S1 in [requirements.md](requirements.md): at least two sources). Checked on 21 December 2026 on [Prom.ua](https://prom.ua) (a marketplace: two different sellers count as two sources) and on [RCS Components](https://www.rcscomponents.kiev.ua) (Radiomag). Prices are per piece in UAH as listed that day, without delivery. They are snapshots and change often: treat them as estimates and re-check before ordering.
+
+Status: **2+** = at least two sellers list the exact part; **1** = one seller or a close variant only; **open** = not found, or the listed part does not fit the footprint. RCS often lists "on order, 14–60 days": its rows count only as a second source, not as stock.
+
+## Active parts and connectors
+
+| Reference | Part | Sources found (UAH) | Status | Note |
+| --- | --- | --- | --- | --- |
+| U6 | STM32F405RGT6 | Prom: Тепла крихта 365, Allchips 457, RADIOBOX 550; RCS: 1269 on order, 21–31 days | 2+ | Requirement S3: buy only from a seller that guarantees genuine parts. The Prom prices are far below RCS and TME, and Allchips also lists a used ("б/в") unit at 330: ask the seller for the batch and the datasheet marking before buying. TME lists the part as hardly available. |
+| U12 | W25Q256JVFIQ | none in stock; alternative W25Q256FVFG: Prom: імпорттайм 252, М-Сервіс 300 (a 90 UAH listing exists and looks too cheap to be genuine) | 1 | The FV is the older version of the same chip in SOIC-16. Before using it, compare its pin 3, the QE bit default and the 4-byte address commands with the JV datasheet (see decisions.md). |
+| U1 | TP4056 | Prom: Collide 9, Магазин Радіодеталей 12, Printek 14.6; KLY-SHOP sells "TP4056-42-ESOP8" 48 (pack of 2); RCS: TP4056 SOP-8 | 2+ | Most listings are plain SOP-8. Our footprint has the exposed pad (ESOP-8): ask for the ESOP-8 version or check the underside of the package; see footprints.md. |
+| U2, U3 | ME6211C33M5G | Prom: Epstik 7.8, ЗНАКОМО 10.5; RCS: on order, 14–28 days | 2+ | |
+| U4 | MT3608 | Prom: РадіоЗнам 5, Epstik 8.3, Allchips 9.9; RCS: SOT-23-6 chip listed | 2+ | Marking varies (B628x): any maker is fine, the pinout is the same. |
+| U7 | SY6280AAC | Prom: Epstik 11.3, ЗНАКОМО 16.5, RADIOBOX 20; RCS: on order, 31–60 days | 2+ | |
+| U5, U8–U11 | USBLC6-2SC6 | Prom: Printek 6.2, КОНДЕНСАТОР 8.1, Філур 27.5; RCS: listed | 2+ | Five per board. |
+| Q1 | AO3401A | Prom: PLUM market 0.9, Магазин Радіодеталей 3, Epstik 4.7 and more; RCS | 2+ | |
+| D2, D3 | SS34 | Prom: Printek 2.25 (SMA), Філур 10.5; RCS: SMA by two makers, SMC by another | 2+ | Some sellers list SS34 in SMB or SMC: the footprint is SMA, so confirm the package before buying. |
+| D5 | SMAJ5.0A | Prom: КОНДЕНСАТОР 3.4, Філур 5.5, LeChat 7.5; RCS: Littelfuse listed, Diodes on order (min 140) | 2+ | |
+| FB1 | BLM18PG121SN1 | Prom: Філур 3.7 (BLM18PG121SN1D) | 1 | Find a second seller or pick an equal 0603 bead (120 Ω at 100 MHz, ≥ 0.5 A). |
+| J2 | HRO TYPE-C-31-M-12 | Prom: Філур 18.3; generic 16-pin receptacles at 5–42; RCS: listed, out of stock | 2+ | Generic ones must be compared with the HRO drawing (footprints.md). |
+| J4 | USB-A, Würth 614004134726 footprint | Prom: generic right-angle THT USB-A from 4.9 (Techline) | open | The Würth part itself was not found. The generic one must match the pad drawing, or the footprint must be changed to it. |
+| J5 | JST SM08B-SRSS-TB | RCS: SM08B-SRSS-TB(LF)(SN), on order 14–28 days; Prom: only BM08B (top entry) and the SM series in other pin counts | 1 | The side-entry SM08B is the footprint. The BM08B has another pin layout: do not substitute. Ready cables with an 8-pin SH plug cost about 24 (Prom). |
+| J1 | JST S2B-PH-K-S | Prom: Spot 118, Houzee 121, OnWay 123 (packs of 5) | 2+ | The battery comes with its own plug: match the plug and the polarity. |
+| J3 | 5-pin 1.27 mm header (SWD) | not found | open | Search again with "1.27 mm pin header", or use a cable with an SH or Tag-Connect plug. |
+| J6 + OLED | 0.96" I2C OLED module, 4 pins | Prom: MENstudio 120, magaz_ua23 169 | 2+ | Some modules use the SSD1315 instead of the SSD1306; the driver must handle both. |
+| SW3 | EC11 encoder with button | Prom: Магазин Радіодеталей 28, Колайдер 28, Printek 52; RCS: 95 | 2+ | Take the 20-pulse, 20-detent version with a shaft that fits the 20 mm footprint. |
+| SW1 | slide switch, SPDT (C&K OS102011MS2Q footprint) | Prom: C&K 156–160 (December, earlier check); cheap MSK-12C02 at 5; RCS: out of stock | 1 | The MSK-12C02 is not pad-compatible. Decide: keep the C&K, or change the footprint to a cheap switch. |
+| SW2 | BOOT0 button, PTS810 | Prom: two listings, both unavailable | open | Choose a button that is in stock and change the footprint to match. |
+| TH1 | NTC 10 kΩ, B3950, wire leads | Prom: Dancoshop 19 (MF52D), IT Electronics 35 | 2+ | |
+| BT | LiPo 1S 500–1000 mAh with protection board | Prom: 400 mAh with PCM 84, 4000 mAh with PCM 325; none in the 500–1000 mAh range yet | open | The cell must have a protection board (decisions.md). |
+| L1 | 4.7 µH, ≥ 2 A, 4.9×4.9 mm (NR50xx) | Prom: 4.7 µH 6045 (6×6 mm) at 25.5; no NR5040 found | open | The land pattern may have to change to a part that can be bought. |
+
+## Crystals
+
+| Reference | Part | Sources found (UAH) | Status | Note |
+| --- | --- | --- | --- | --- |
+| Y1 | 8 MHz, 12 pF, 3225 4-pin | none | open | Only 24–27 MHz parts in this size, an 8 MHz ceramic resonator, and 8 MHz HC-49SM (different footprint). |
+| Y2 | 32.768 kHz, 6 pF, 3215 | none with 6 pF | open | Sellers list 12.5 pF parts. The STM32F4 oscillator is made for a low load capacitance: do not swap in 12.5 pF without checking AN2867 and the load capacitors. ЗНАКОМО has an ABS25 6 pF crystal (8×3.8 mm, 55) in another package. |
+
+## Passives
+
+Resistors 0603, capacitors 0603, with 1206 for C7, C8, C26, R8 and R44. The Prom and RCS catalogues list these in bulk, but only part of the range was checked one by one:
+
+| Value | Result |
+| --- | --- |
+| 100 nF, 1 µF, 10 kΩ, 100 kΩ, 1 kΩ, 100 Ω, 5.1 kΩ, 4.7 kΩ | common values: not checked one by one |
+| 0.47 Ω 1206 (R44) | Prom: BestMarketTrading 2; the others listed are leaded power resistors |
+| 560 kΩ 0603 (R5) | Prom: only a 5000 pcs reel (technoWatt, 400) |
+| 5.6 pF, 15 pF 0603 (C20–C23) | 5.6 pF found only in 0805 and leaded form |
+| 22 µF 1206 (C7, C8, C26), 10 µF 0603 (C1, C2), 4.7 µF 0603, 120 kΩ, 75 kΩ | not found in this pass |
+| LED 0603, red (D1) | Prom: several listings, all unavailable |
+
+Capacitors of 10 µF and more lose capacity under DC bias: take parts rated at least 10 V (footprints.md).
+
+## What this changes
+
+1. **Open items that need a design decision:** Y1 and Y2 (a crystal that can be bought), L1 (land pattern), SW1, SW2, J3 and J4 (footprints) and the battery.
+2. **To check before ordering:** genuine STM32 and Winbond chips (S3), the exposed pad of the TP4056, the SS34 package, the FC-135R crystal in Europe (a distributor that ships to Ukraine).
+3. A rough sum of the listed prices for the chips, connectors, OLED, encoder, switch and battery is about 1500 UAH per board at the Prom prices, without passives, the PCB and delivery (a crude estimate, not a quote).

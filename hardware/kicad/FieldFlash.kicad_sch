@@ -253,7 +253,7 @@
 	(embedded_fonts no)
 	(sheet
 		(at 114.3 85.09)
-		(size 38.1 64.77)
+		(size 38.1 78.74)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -512,6 +512,56 @@
 		(pin "FLASH_MISO" input
 			(at 152.4 140.97 0)
 			(uuid "05b5b738-cca8-4cee-9052-f86082074baf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "ENC_A" input
+			(at 152.4 144.78 0)
+			(uuid "ac72b6e6-ded2-4c09-959a-c330f8c7de12")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "ENC_B" input
+			(at 152.4 148.59 0)
+			(uuid "be864c81-1396-4ade-a24d-ddfa630a0420")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "ENC_BTN" input
+			(at 152.4 152.4 0)
+			(uuid "9edc787c-f22f-4546-b6ca-8075bb42a887")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "OLED_SCL" output
+			(at 152.4 156.21 0)
+			(uuid "584e75f3-50f4-45f1-8416-0f589e983d2f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "OLED_SDA" bidirectional
+			(at 152.4 160.02 0)
+			(uuid "0e933fe1-fdf8-4c8d-8640-53f8ed60cc26")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -915,7 +965,7 @@
 	)
 	(wire
 		(pts
-			(xy 99.06 109.22) (xy 99.06 152.4)
+			(xy 99.06 109.22) (xy 99.06 168.91)
 		)
 		(stroke
 			(width 0)
@@ -925,7 +975,7 @@
 	)
 	(wire
 		(pts
-			(xy 99.06 152.4) (xy 170.18 152.4)
+			(xy 99.06 168.91) (xy 175.26 168.91)
 		)
 		(stroke
 			(width 0)
@@ -935,7 +985,7 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 152.4) (xy 170.18 140.97)
+			(xy 175.26 168.91) (xy 175.26 140.97)
 		)
 		(stroke
 			(width 0)
@@ -945,7 +995,7 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 140.97) (xy 180.34 140.97)
+			(xy 175.26 140.97) (xy 180.34 140.97)
 		)
 		(stroke
 			(width 0)
@@ -953,8 +1003,8 @@
 		)
 		(uuid "dbe05c26-8089-40cd-8f26-5c26ed22c0f2")
 	)
-	(sheet
-		(at 114.3 157.48)
+		(sheet
+		(at 240.03 30.48)
 		(size 38.1 24.13)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -970,7 +1020,7 @@
 		)
 		(uuid "364f6824-f25d-437a-94d3-4f38e3559344")
 		(property "Sheetname" "05_Storage"
-			(at 114.3 156.7938 0)
+			(at 240.03 29.7938 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -981,7 +1031,7 @@
 			)
 		)
 		(property "Sheetfile" "05_Storage.kicad_sch"
-			(at 114.3 182.1942 0)
+			(at 240.03 55.1942 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -992,49 +1042,145 @@
 			)
 		)
 		(pin "FLASH_CS" input
-			(at 152.4 162.56 0)
-			(uuid "855341f1-8756-4498-9e5d-ec010f4dd5c8")
+			(at 240.03 35.56 180)
+			(uuid "b2e4d3a4-9d46-49db-ae46-29d82c0c57b1")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(pin "FLASH_SCK" input
-			(at 152.4 166.37 0)
-			(uuid "1c37e70d-c695-4c9b-86cc-eaca84100586")
+			(at 240.03 39.37 180)
+			(uuid "6f52a7c5-d464-4160-93f6-abfed440ccc7")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(pin "FLASH_MOSI" input
-			(at 152.4 170.18 0)
-			(uuid "25c30a02-f215-453b-8cd4-db763e64f6a7")
+			(at 240.03 43.18 180)
+			(uuid "fae5e2de-481b-44bc-965a-0c4acbbe90d3")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(pin "FLASH_MISO" output
-			(at 152.4 173.99 0)
-			(uuid "9c417470-422d-4710-aed5-8dfd38e30463")
+			(at 240.03 46.99 180)
+			(uuid "d9e8d7ae-1353-4002-a619-8cefd7293201")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(instances
 			(project "FieldFlash"
 				(path "/a45c0c96-d241-4207-acf3-239f64d737d0"
 					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 240.03 85.09)
+		(size 38.1 24.13)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1016)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "20100e26-8222-4815-8ce1-65e79ea1b16b")
+		(property "Sheetname" "06_UI"
+			(at 240.03 84.4038 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "06_UI.kicad_sch"
+			(at 240.03 109.8042 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "ENC_A" output
+			(at 240.03 90.17 180)
+			(uuid "cb7d2d42-4bb5-40a4-b7e2-768fd4a50b7a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "ENC_B" output
+			(at 240.03 93.98 180)
+			(uuid "ecf405e8-8279-4379-a882-e4f4f7ee84d3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "ENC_BTN" output
+			(at 240.03 97.79 180)
+			(uuid "5999644d-1d8a-4501-9d22-5ed7fad6da0a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "OLED_SCL" input
+			(at 240.03 101.6 180)
+			(uuid "957f9d86-d2e3-481b-a2a5-1148048523cf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "OLED_SDA" bidirectional
+			(at 240.03 105.41 180)
+			(uuid "949e52f4-ad8f-4817-81d0-bab3dcb7fd65")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "FieldFlash"
+				(path "/a45c0c96-d241-4207-acf3-239f64d737d0"
+					(page "7")
 				)
 			)
 		)
@@ -1047,116 +1193,356 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8e411a14-aa06-44fb-bf53-5fd47da77398")
+		(uuid "29af52cb-56d5-4260-bc10-cf2451a8a6c3")
+	)
+	(label "FLASH_CS"
+		(at 156.21 129.54 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bc8f7e42-b45b-4429-81b1-173a75d3ef48")
 	)
 	(wire
 		(pts
-			(xy 156.21 129.54) (xy 156.21 162.56)
+			(xy 152.4 133.35) (xy 156.21 133.35)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "28150127-ae18-4878-81b0-a425224cf2f3")
+		(uuid "d9a9221f-5ee4-4339-9b71-8510f5dcce8a")
+	)
+	(label "FLASH_SCK"
+		(at 156.21 133.35 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7cc54e19-a642-4d26-b921-89fcd23da0b4")
 	)
 	(wire
 		(pts
-			(xy 156.21 162.56) (xy 152.4 162.56)
+			(xy 152.4 137.16) (xy 156.21 137.16)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "4e7a7126-8aec-4651-a16b-175b9c31c04c")
+		(uuid "add5df8a-7d0c-45de-9f74-ce76f98e0e5d")
+	)
+	(label "FLASH_MOSI"
+		(at 156.21 137.16 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3a362b52-c6e5-433a-a0c4-cb06b6abcf1a")
 	)
 	(wire
 		(pts
-			(xy 152.4 133.35) (xy 160.02 133.35)
+			(xy 152.4 140.97) (xy 156.21 140.97)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "67896522-b94a-4e26-94b1-9a6d7f9e280b")
+		(uuid "f9ad43e7-7a22-4a06-ae73-4b38f8b3783f")
+	)
+	(label "FLASH_MISO"
+		(at 156.21 140.97 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "dd4ef3ff-2572-4cc3-9415-e779b60b3e6b")
 	)
 	(wire
 		(pts
-			(xy 160.02 133.35) (xy 160.02 166.37)
+			(xy 152.4 144.78) (xy 156.21 144.78)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "e16f361c-79ff-48a4-9237-5e4fa85267f0")
+		(uuid "33eec00e-d4f6-43f6-a302-26da3d674e72")
+	)
+	(label "ENC_A"
+		(at 156.21 144.78 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a6547a2e-26c7-4ae2-a3a2-bc21ba18f885")
 	)
 	(wire
 		(pts
-			(xy 160.02 166.37) (xy 152.4 166.37)
+			(xy 152.4 148.59) (xy 156.21 148.59)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "e3cee48f-77bf-406a-8a8a-9ee1ab4d7b25")
+		(uuid "88e4c050-4356-4650-b973-440338ca3935")
+	)
+	(label "ENC_B"
+		(at 156.21 148.59 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "87ce71d1-a9fa-4b78-a592-a29488d6475b")
 	)
 	(wire
 		(pts
-			(xy 152.4 137.16) (xy 163.83 137.16)
+			(xy 152.4 152.4) (xy 156.21 152.4)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "d219aa5f-0af0-4b23-9dca-571e259765fb")
+		(uuid "7b1ff143-4fca-4d9e-b934-e6d6ac60cb86")
+	)
+	(label "ENC_BTN"
+		(at 156.21 152.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "cdc76e16-4e78-4dde-86f9-dcd9951c0d0a")
 	)
 	(wire
 		(pts
-			(xy 163.83 137.16) (xy 163.83 170.18)
+			(xy 152.4 156.21) (xy 156.21 156.21)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "3a906443-6fc6-4c76-9e9f-e97eed641eef")
+		(uuid "c040c822-695e-4bfa-9e11-1cc01c8c410f")
+	)
+	(label "OLED_SCL"
+		(at 156.21 156.21 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6e3a25eb-05b6-4d49-b7a2-499efe77c5bd")
 	)
 	(wire
 		(pts
-			(xy 163.83 170.18) (xy 152.4 170.18)
+			(xy 152.4 160.02) (xy 156.21 160.02)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "e71c5ae8-57e7-4e60-af77-b7836ee00c52")
+		(uuid "2c80d373-57b4-4ade-8dd5-fb78b2a95c49")
+	)
+	(label "OLED_SDA"
+		(at 156.21 160.02 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2518273d-9f60-43d1-9d35-13fad2739e58")
 	)
 	(wire
 		(pts
-			(xy 152.4 140.97) (xy 167.64 140.97)
+			(xy 240.03 35.56) (xy 236.22 35.56)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "01f5c8f8-4e8f-4e02-a148-fecc48b26e0f")
+		(uuid "31576394-9439-4bbc-8035-11bc4a471446")
+	)
+	(label "FLASH_CS"
+		(at 236.22 35.56 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "23927dec-be04-4af0-8b44-7ccd15146111")
 	)
 	(wire
 		(pts
-			(xy 167.64 140.97) (xy 167.64 173.99)
+			(xy 240.03 39.37) (xy 236.22 39.37)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "1dd39a0d-3fb7-4d96-9268-afbb5bcd6c8b")
+		(uuid "8176d024-9aea-4cd8-b95a-e4c2507b18b8")
+	)
+	(label "FLASH_SCK"
+		(at 236.22 39.37 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "3e720b27-5275-4fff-9400-1455a2d4ea67")
 	)
 	(wire
 		(pts
-			(xy 167.64 173.99) (xy 152.4 173.99)
+			(xy 240.03 43.18) (xy 236.22 43.18)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "30c50bc9-2982-4d5a-9b53-948af5354881")
+		(uuid "8b767f8a-6e7a-490c-ade9-d3b1ade2aad1")
+	)
+	(label "FLASH_MOSI"
+		(at 236.22 43.18 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ae66585b-e550-4b32-abe8-c5c92809360d")
+	)
+	(wire
+		(pts
+			(xy 240.03 46.99) (xy 236.22 46.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1f71c7a7-311d-4703-9f68-40f705955190")
+	)
+	(label "FLASH_MISO"
+		(at 236.22 46.99 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5a39a4b9-73db-4f12-9dd8-74f566e334f6")
+	)
+	(wire
+		(pts
+			(xy 240.03 90.17) (xy 236.22 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d3aec570-65fc-4a12-8bf2-cc4490f7fc32")
+	)
+	(label "ENC_A"
+		(at 236.22 90.17 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f9afc6ee-1a82-495f-a4c7-b25d2e4fbfbf")
+	)
+	(wire
+		(pts
+			(xy 240.03 93.98) (xy 236.22 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9038c42d-babb-44ee-8afe-aadf96573857")
+	)
+	(label "ENC_B"
+		(at 236.22 93.98 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "86d19a12-6c95-47a9-9962-c4cccf028cfa")
+	)
+	(wire
+		(pts
+			(xy 240.03 97.79) (xy 236.22 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "37c48cdb-0c55-49cc-a4de-29e3dea1186d")
+	)
+	(label "ENC_BTN"
+		(at 236.22 97.79 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "8c01cfa8-302a-49f1-aff7-1339bb0fc226")
+	)
+	(wire
+		(pts
+			(xy 240.03 101.6) (xy 236.22 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fe374d61-2bec-454f-8dce-2a2f4de798f0")
+	)
+	(label "OLED_SCL"
+		(at 236.22 101.6 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d64d5bf6-2b27-4b02-83e3-b43a5410517f")
+	)
+	(wire
+		(pts
+			(xy 240.03 105.41) (xy 236.22 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3fb332b9-4e12-42fe-9205-65d79ef3e0b7")
+	)
+	(label "OLED_SDA"
+		(at 236.22 105.41 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "cc569c1f-0a99-4b74-be2b-7a8d599f5740")
 	)
 )

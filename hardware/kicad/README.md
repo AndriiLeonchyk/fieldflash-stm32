@@ -21,15 +21,15 @@ Added as each design stage is completed:
 
 | Sheet | State |
 | --- | --- |
-| `FieldFlash.kicad_sch` (`00_Top`) | links `01_MCU`, `02_Power`, `03_USB_PC`, `04_Target` and `05_Storage`; other sheets are added as they are drawn |
-| `01_MCU.kicad_sch` | done: STM32F405RGT6, 8 MHz and 32.768 kHz crystals, decoupling, VDDA ferrite filter, VCAP, BOOT0 with recovery button, BOOT1 pull-down, NRST capacitor, 5-pin SWD header, battery divider, charger status resistors, status LED; lines to the target port are hierarchical labels; OLED and encoder lines still end in local net labels until `06_UI` is drawn |
+| `FieldFlash.kicad_sch` (`00_Top`) | links `01_MCU`, `02_Power`, `03_USB_PC`, `04_Target`, `05_Storage` and `06_UI` |
+| `01_MCU.kicad_sch` | done: STM32F405RGT6, 8 MHz and 32.768 kHz crystals, decoupling, VDDA ferrite filter, VCAP, BOOT0 with recovery button, BOOT1 pull-down, NRST capacitor, 5-pin SWD header, battery divider, charger status resistors, status LED; lines to the target port are hierarchical labels; the flash lines and, on the right of the box, the OLED and encoder lines are hierarchical labels |
 | `02_Power.kicad_sch` | done: charger with NTC, load sharing, 3.3 V and RTC LDOs, 5 V boost, VBUS sensing, test pads |
 | `03_USB_PC.kicad_sch` | done: USB-C receptacle, CC resistors, USBLC6-2SC6 |
 | `04_Target.kicad_sch` | done: SY6280AAC current-limited 5 V switch with port voltage sensing, USB-A receptacle, JST-SH 8-pin connector, 100 Ω series resistors, USBLC6-2SC6 ESD protection, VTref divider |
 | `05_Storage.kicad_sch` | done: W25Q256JVFIQ in SOIC-16, 100 nF, pull-ups on /CS and on /WP, /HOLD and /RESET |
-| `06_UI` | to do |
+| `06_UI.kicad_sch` | done: EC11-type encoder with button (10 kΩ pull-ups, 100 nF, 1 kΩ series on each line), 4-pin OLED header with 4.7 kΩ I2C pull-ups |
 
-Expected ERC result until those sheets are drawn: 5 `isolated_pin_label` warnings for the local net labels on `01_MCU` that wait for `06_UI` (OLED, encoder). Any other message is a real problem.
+Expected ERC result: 0 violations. Any message is a real problem. The root sheet links `01_MCU` to `05_Storage` and `06_UI` with net labels, not wires.
 
 ## Keeping the two projects in step
 

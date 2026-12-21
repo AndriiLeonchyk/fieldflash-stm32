@@ -3720,13 +3720,14 @@
 		)
 		(uuid "9da5f442-7b51-4fd7-bc63-55167d0ca3ed")
 	)
-	(label "ENC_BTN"
+	(hierarchical_label "ENC_BTN"
+		(shape input)
 		(at 139.7 134.62 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify right)
 		)
 		(uuid "4a4af63b-9a69-4c71-ae9c-138e1d4c0140")
 	)
@@ -4105,13 +4106,14 @@
 		)
 		(uuid "fed3659f-6494-4fe3-94d2-e7fce5587073")
 	)
-	(label "ENC_A"
+	(hierarchical_label "ENC_A"
+		(shape input)
 		(at 190.5 78.74 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "df80851a-5f68-41ef-b93c-3778bbb851a8")
 	)
@@ -4125,13 +4127,14 @@
 		)
 		(uuid "9e0667a1-10e5-40fc-88c1-e664dec5d61c")
 	)
-	(label "ENC_B"
+	(hierarchical_label "ENC_B"
+		(shape input)
 		(at 190.5 81.28 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "2971719d-1393-44ff-8332-f1a93357fcf0")
 	)
@@ -4535,13 +4538,14 @@
 		)
 		(uuid "f51b1582-4a81-4d56-822d-f13faa44a725")
 	)
-	(label "OLED_SCL"
+	(hierarchical_label "OLED_SCL"
+		(shape output)
 		(at 190.5 137.16 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "daa4ad58-5e15-4c2e-b243-85684722d220")
 	)
@@ -4555,13 +4559,14 @@
 		)
 		(uuid "73efd84c-5d59-4dd9-80a9-f74d1f4fb7ea")
 	)
-	(label "OLED_SDA"
+	(hierarchical_label "OLED_SDA"
+		(shape bidirectional)
 		(at 190.5 139.7 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "a50d4a54-7794-4977-984f-4760ac99d15a")
 	)

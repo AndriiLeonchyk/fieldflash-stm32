@@ -134,7 +134,7 @@
 		(instances
 			(project "FieldFlash"
 				(path "/a45c0c96-d241-4207-acf3-239f64d737d0"
-					(page "2")
+					(page "3")
 				)
 			)
 		)
@@ -210,7 +210,7 @@
 		(instances
 			(project "FieldFlash"
 				(path "/a45c0c96-d241-4207-acf3-239f64d737d0"
-					(page "3")
+					(page "4")
 				)
 			)
 		)
@@ -251,4 +251,230 @@
 		)
 	)
 	(embedded_fonts no)
+	(sheet
+		(at 114.3 85.09)
+		(size 38.1 55.88)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1016)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "f0638222-4b26-4e0d-9530-e171629578d5")
+		(property "Sheetname" "01_MCU"
+			(at 114.3 84.4038 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "01_MCU.kicad_sch"
+			(at 114.3 141.5542 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "V_RTC" input
+			(at 114.3 90.17 180)
+			(uuid "7996afc6-c5fa-4cc2-bab0-7ef354910bc3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "VBAT" input
+			(at 114.3 95.25 180)
+			(uuid "d640135c-18c1-4a76-9cc0-90599fd34aee")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "CHG_CHRG" input
+			(at 114.3 101.6 180)
+			(uuid "01d87cf8-0289-4eee-ac92-c19a479c6db4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "CHG_STDBY" input
+			(at 114.3 105.41 180)
+			(uuid "0a407655-141f-4509-b41f-cb4a14382c5f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "VBUS_SENSE" input
+			(at 114.3 113.03 180)
+			(uuid "013573c5-04f7-4f4d-9023-5b19e74dd034")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "BOOST_EN" output
+			(at 114.3 120.65 180)
+			(uuid "ba4e50b3-2c98-4acc-a1d5-1b056aa2028d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "USB_DP" bidirectional
+			(at 114.3 133.35 180)
+			(uuid "db8e662f-6aa7-47b9-9c40-ec7612d12695")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "USB_DM" bidirectional
+			(at 114.3 135.89 180)
+			(uuid "4b51db2d-d27a-4874-ae8e-371c6ad09d0d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "FieldFlash"
+				(path "/a45c0c96-d241-4207-acf3-239f64d737d0"
+					(page "2")
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 91.44 90.17) (xy 114.3 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c9213910-f06e-4819-8e2d-c7c8bb4e8260")
+	)
+	(wire
+		(pts
+			(xy 91.44 95.25) (xy 114.3 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d56ddcd2-11da-4da5-97f4-0a707ed9d780")
+	)
+	(wire
+		(pts
+			(xy 91.44 101.6) (xy 114.3 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "717490d7-5882-4e2b-b102-61e122bed39e")
+	)
+	(wire
+		(pts
+			(xy 91.44 105.41) (xy 114.3 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "df09a4d5-d107-46d3-b87d-8b6f96ca585f")
+	)
+	(wire
+		(pts
+			(xy 91.44 113.03) (xy 114.3 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "94233328-d9f2-4f35-aa47-9efc81f2c40f")
+	)
+	(wire
+		(pts
+			(xy 114.3 120.65) (xy 40.64 120.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5059df9f-108c-4711-bcaa-259f4b306846")
+	)
+	(wire
+		(pts
+			(xy 40.64 120.65) (xy 40.64 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "01fc11ad-3746-4adb-94ae-e2dd611f9345")
+	)
+	(wire
+		(pts
+			(xy 40.64 105.41) (xy 43.18 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f61f8254-9af9-4686-ab2a-2704249db94d")
+	)
+	(wire
+		(pts
+			(xy 33.02 133.35) (xy 114.3 133.35)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2380d56a-d34e-43f8-9bc7-5d7fe306549d")
+	)
+	(wire
+		(pts
+			(xy 33.02 135.89) (xy 114.3 135.89)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d7556eea-48d3-4a36-865e-28ce0b581931")
+	)
 )

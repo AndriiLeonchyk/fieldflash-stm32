@@ -113,7 +113,13 @@ USB 5 V ──► TP4056 charger ──► LiPo 1S (with protection board)
 
 **Clock for the log.** The log records the time of every flash (requirement F6), so the RTC must keep running while the device is off.
 
-- 32.768 kHz crystal on PC14/PC15 (LSE). The F4 LSE oscillator has low drive, so the crystal and its load capacitors are chosen per ST application note AN2867 (crystal with CL of about 6–7 pF; to be checked).
+- 32.768 kHz crystal on PC14/PC15 (LSE), 3215 footprint. The F4 LSE oscillator has low drive: the crystal's critical transconductance must stay below Gm_crit_max = 0.56 µA/V (datasheet DS8626), per ST application note AN2867: gm_crit = 4·ESR·(2πf)²·(C0+CL)².
+  - Current choice: Abracon ABS07-120-32.768kHz-T (Abracon datasheet: CL 6 pF, ESR 55 kΩ typical / 60 kΩ max, C0 ≤ 1.6 pF). With typical ESR and the largest C0, gm_crit ≈ 0.54 µA/V; with ESR at its maximum, ≈ 0.59 µA/V — slightly above the limit. The margin is thin, so the ABS07-120 is only the fallback.
+  - Preferred: Epson FC-135R 32.7680KA, 6 pF variant (for example FC-135R 32.7680KA-E3), same 3215 package. Epson datasheet: ESR 50 kΩ max, C0 1.0 pF typical. gm_crit ≈ 0.42 µA/V with typical C0 and ≈ 0.45 µA/V with C0 = 1.3 pF (estimate of the spread), both below the limit. Distributors list it as 6 pF / 50 kΩ; RCS Components lists it without stock (order on request); DigiKey and Mouser have stock, delivery to Ukraine still to be confirmed. Whichever part is bought, the RTC start-up is checked on the prototype in the cold.
+  - Checked and rejected: SJK 7L series (ESR 80 kΩ max in the 7 pF datasheet), Geyer KX-327NHT (ESR 70–80 kΩ max), ECS-.327-6-12 (90 kΩ), NDK NX3215SA and Raltron RT3215 (70 kΩ).
+  - Crystals with CL 12.5 pF or ESR 70 kΩ are clearly above the limit and may not start.
+  - Load capacitors: C = 2·(CL − Cstray) ≈ 2·(6 − 3) pF ≈ 5.6 pF C0G (Cstray ~3 pF is an estimate); the value is tuned on the first board by measuring the RTC drift.
+- 8 MHz HSE crystal, 3225 package, CL 12 pF, with 15 pF C0G load capacitors (2·(12 − ~5) pF; estimate). The HSE oscillator has plenty of drive (Gm_crit_max 1 mA/V, datasheet Table 32), so any common 8 MHz crystal starts.
 - The VBAT pin accepts at most 3.6 V, so it cannot take the cell voltage directly (up to 4.2 V). It is fed by a second, always-on ME6211 — the same part as the main LDO, so nothing new to source. The XC6206 (~1 µA quiescent current instead of ~40 µA) is a lower-drain alternative once two sources in Ukraine are confirmed; so far one Ukrainian distributor lists it.
 - The time is set from the administrator's PC: the Python tool writes a signed time file into `INBOX`, and the device sets the RTC from it. Until the clock has been set, the log records an entry number instead of a time.
 
@@ -124,7 +130,9 @@ USB 5 V ──► TP4056 charger ──► LiPo 1S (with protection board)
 - ESD: USBLC6-2SC6 (SOT-23-6) next to the receptacle, the data lines pass straight through its I/O pins; its VBUS pin clamps the supply rail too. December 2026: two sellers on Prom (~8–28 UAH). No series resistors on D+/D−: the STM32 OTG FS PHY drives the lines directly (check against ST AN4879).
 - Capacitance on VBUS at plug-in: C1 10 µF, plus C3 1 µF and C7 22 µF through D2, plus C8 22 µF through L1 and D3 while the boost is off — about 55 µF. USB 2.0 allows a device at most 10 µF at attach. Most PC ports and chargers tolerate this, but some laptops may briefly reset the port and the device may not enumerate on the first try (estimate). Decision: keep the simple circuit and test attach on the prototype with several laptops and chargers; if it fails, add a soft start (P-MOSFET with an RC on its gate, or a load switch IC) between VBUS and the rest of the board.
 - The receptacle shell goes straight to GND: the device runs from its own battery and has no earth connection, so there is no ground loop to break.
-- Battery voltage divider: high values (about 1 MΩ in total) with 100 nF at the ADC pin, so it draws only a few µA while the device is off.
+- Battery voltage divider: 470 kΩ / 470 kΩ with 100 nF at PC1, so it draws ~4.5 µA all the time (4.2 V / 940 kΩ, included in the off-state budget above); 4.2 V on the cell gives 2.1 V at the pin.
+  - Source resistance 235 kΩ. The datasheet table gives RAIN ≤ 50 kΩ for the shortest sampling time; its Equation 1 with 480 cycles at a 21 MHz ADC clock allows ≈ 580 kΩ, and the 100 nF capacitor supplies the sampling charge anyway.
+  - Pin leakage is up to ±1 µA (datasheet maximum), which in the worst case shifts the reading by up to 0.24 V at the pin (0.47 V at the cell). Typical leakage is far lower (estimate); the reading is checked against a multimeter on the prototype and calibrated in firmware.
 - Charge status: the TP4056 CHRG and STDBY outputs go to the MCU, so the screen can show "charging" / "charged". A charge LED on CHRG also works while the device is switched off.
 
 - A simple boost has no output disconnect: with EN low, VBAT minus a diode drop still reaches its output. The current-limited VBUS switch after the boost provides the real disconnect.

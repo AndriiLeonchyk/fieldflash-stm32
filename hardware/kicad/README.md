@@ -21,10 +21,13 @@ Added as each design stage is completed:
 
 | Sheet | State |
 | --- | --- |
-| `FieldFlash.kicad_sch` (`00_Top`) | links `02_Power` and `03_USB_PC`; other sheets are added as they are drawn |
+| `FieldFlash.kicad_sch` (`00_Top`) | links `01_MCU`, `02_Power` and `03_USB_PC`; other sheets are added as they are drawn |
+| `01_MCU.kicad_sch` | done: STM32F405RGT6, 8 MHz and 32.768 kHz crystals, decoupling, VDDA ferrite filter, VCAP, BOOT0 with recovery button, BOOT1 pull-down, NRST capacitor, 5-pin SWD header, battery divider, charger status resistors, status LED; lines for later sheets end in local net labels, which become hierarchical labels with sheet pins when those sheets are drawn |
 | `02_Power.kicad_sch` | done: charger with NTC, load sharing, 3.3 V and RTC LDOs, 5 V boost, VBUS sensing, test pads |
 | `03_USB_PC.kicad_sch` | done: USB-C receptacle, CC resistors, USBLC6-2SC6 |
-| `01_MCU`, `04_Target`, `05_Storage`, `06_UI` | to do |
+| `04_Target`, `05_Storage`, `06_UI` | to do |
+
+Expected ERC result until those sheets are drawn: 20 `isolated_pin_label` warnings for the local net labels on `01_MCU` that wait for later sheets (flash, OLED, encoder, target lines) and 1 `pin_not_connected` error for the `5V_BOOST` sheet pin, which goes to `04_Target`. Any other message is a real problem.
 
 ## Keeping the two projects in step
 

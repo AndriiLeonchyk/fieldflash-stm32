@@ -231,7 +231,8 @@ fieldflash-stm32/
 ├── firmware/                 STM32 firmware in C
 │   ├── core/                 hardware-independent logic
 │   ├── platform/             STM32-specific code (HAL, USB, SPI, display)
-│   └── tests/                host tests for core/
+│   ├── tests/                host tests for core/
+│   └── cubemx/               STM32CubeMX project (pinout, clocks)
 └── tools/                    Python tool
     └── fieldflash_pkg/       building and signing .pkg packages
 ```
@@ -241,7 +242,7 @@ Every document has a Ukrainian version next to it, with the `.ua.md` suffix. Eve
 ## Status
 
 - [x] Concept, requirements, architecture and component selection
-- [ ] Pinout verified in STM32CubeMX
+- [x] Pinout verified in STM32CubeMX ([`firmware/cubemx/FieldFlash.ioc`](firmware/cubemx/FieldFlash.ioc))
 - [ ] Component libraries in Altium
 - [ ] Schematic — in KiCad: `02_Power` and `03_USB_PC` drawn and ERC-checked; `01_MCU`, `04_Target`, `05_Storage`, `06_UI` to do
 - [ ] Board placement and routing

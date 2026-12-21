@@ -231,7 +231,8 @@ fieldflash-stm32/
 ├── firmware/                 прошивка STM32 на C
 │   ├── core/                 апаратно-незалежна логіка
 │   ├── platform/             код для STM32 (HAL, USB, SPI, дисплей)
-│   └── tests/                тести core/ на ПК
+│   ├── tests/                тести core/ на ПК
+│   └── cubemx/               проєкт STM32CubeMX (розпіновка, тактування)
 └── tools/                    програма на Python
     └── fieldflash_pkg/       збирання й підпис пакетів .pkg
 ```
@@ -241,7 +242,7 @@ fieldflash-stm32/
 ## Стан
 
 - [x] Концепція, вимоги, архітектура й вибір компонентів
-- [ ] Розпіновка перевірена в STM32CubeMX
+- [x] Розпіновка перевірена в STM32CubeMX ([`firmware/cubemx/FieldFlash.ioc`](firmware/cubemx/FieldFlash.ioc))
 - [ ] Бібліотеки компонентів в Altium
 - [ ] Схема — у KiCad: `02_Power` і `03_USB_PC` намальовано й перевірено ERC; `01_MCU`, `04_Target`, `05_Storage`, `06_UI` ще попереду
 - [ ] Розміщення й розводка плати

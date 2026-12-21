@@ -11,6 +11,7 @@ Language: C. Target microcontroller: STM32F405RGT6.
 | [`core/`](core/) | flashing protocols (ArduPilot bootloader, DFU, SWD, ESC, MAVLink), profiles, signature verification, log, flashing state machine | no |
 | [`platform/`](platform/) | STM32 initialization, USB device and USB host, SPI flash, display, encoder, power | yes |
 | [`tests/`](tests/) | host tests for `core/` on a PC | no |
+| [`cubemx/`](cubemx/) | STM32CubeMX project: pinout and clocks checked by CubeMX | yes |
 
 **Why this split.** The logic in `core/` knows nothing about STM32 registers and talks to the hardware through small interfaces. That makes it testable on a PC — fast and without a board — while `platform/` stays a thin layer that is easy to port to another microcontroller.
 

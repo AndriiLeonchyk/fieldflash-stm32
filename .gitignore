@@ -26,6 +26,10 @@ Release/
 *.elf
 *.map
 
+# --- STM32CubeMX generated code (rebuilt from firmware/cubemx/FieldFlash.ioc) ---
+firmware/cubemx/*
+!firmware/cubemx/FieldFlash.ioc
+
 # --- Python ---
 __pycache__/
 *.pyc

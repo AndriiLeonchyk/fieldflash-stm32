@@ -28,6 +28,7 @@ Added as each design stage is completed:
 | `04_Target.kicad_sch` | done: SY6280AAC current-limited 5 V switch with port voltage sensing, USB-A receptacle, JST-SH 8-pin connector, 100 Ω series resistors, USBLC6-2SC6 ESD protection, VTref divider |
 | `05_Storage.kicad_sch` | done: W25Q256JVFIQ in SOIC-16, 100 nF, pull-ups on /CS and on /WP, /HOLD and /RESET |
 | `06_UI.kicad_sch` | done: EC11-type encoder with button (10 kΩ pull-ups, 100 nF, 1 kΩ series on each line), 4-pin OLED header with 4.7 kΩ I2C pull-ups |
+| `FieldFlash.kicad_pcb` | first-pass placement: outline 45 × 75 mm, all 111 footprints placed, nets assigned, ground zone on the bottom, nothing routed yet (DRC shows only the unconnected nets and silkscreen notes) |
 
 Expected ERC result: 0 violations. Any message is a real problem. The root sheet links `01_MCU` to `05_Storage` and `06_UI` with net labels, not wires.
 

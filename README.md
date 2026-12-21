@@ -138,7 +138,7 @@ A field tool is only useful if it can be built, repaired and replicated where it
 | IP5306 power-bank IC | TP4056 charger + MT3608 boost + ME6211 LDO + AO3401 / SS34 load sharing | the IP5306 switches its output off at light load, and the I2C variant that fixes this is not sold in Ukraine; the new parts are sold by several Ukrainian sellers and are easy to solder |
 | W25Q512 flash only (64 MB) | SOIC-16 footprint for W25Q256 (32 MB) or W25Q512 (64 MB) | the W25Q256 is cheaper and easier to find in Ukraine; the same footprint takes either chip, so capacity is chosen at purchase time without changing the board |
 | 0402 passives considered for size | 0603 passives | can be soldered and reworked with an ordinary iron |
-| any package | leaded packages only: SOIC, SOP, SOT, LQFP | pins are visible, so every joint can be inspected and fixed by hand; no QFN or BGA |
+| any package | leaded packages only: SOIC, SOP, SOT, LQFP | pins are visible, so every joint can be inspected and fixed by hand; QFN, WSON or BGA only when there is no leaded alternative |
 | USB-C or other port to the drone | through-hole USB-A receptacle | soldered with any iron and mechanically strong; operators already carry USB-A to USB-C and USB-A to micro-USB cables; a host port needs no USB-C CC logic |
 | bare OLED panel on a flex cable | ready-made 0.96" OLED module (I2C, 4 pins) | sold in almost every Ukrainian electronics shop; the panel, its booster capacitors and pull-ups are already on the module; only four pins to solder |
 
@@ -167,8 +167,8 @@ A hierarchical schematic, one sheet per functional block:
 | Sheet | Contents |
 | --- | --- |
 | `00_Top` | top level: connections between blocks |
-| `01_MCU` | STM32F405, 8 MHz and 32.768 kHz crystals, power decoupling, VCAP, VBAT, BOOT0 with recovery button, own SWD |
-| `02_Power` | LiPo, TP4056 charger with charge status and a charge temperature window (NTC), load sharing, power switch, MT3608 5 V boost, ME6211 3.3 V LDO, always-on RTC backup LDO, PC detection on VBUS, battery voltage sensing, test pads |
+| `01_MCU` | STM32F405, 8 MHz and 32.768 kHz crystals, power decoupling, VCAP, VBAT, BOOT0 with recovery button, BOOT1 pull-down, battery voltage divider, own SWD |
+| `02_Power` | LiPo, TP4056 charger with charge status and a charge temperature window (NTC), load sharing, power switch, MT3608 5 V boost, ME6211 3.3 V LDO, always-on RTC backup LDO, PC detection on VBUS, test pads |
 | `03_USB_PC` | USB-C to the PC, 5.1 kΩ resistors on CC1 and CC2, ESD protection |
 | `04_Target` | USB-A host port to the drone, current-limited 5 V switch, JST-SH connector, series resistors and TVS |
 | `05_Storage` | SPI NOR flash (W25Q256 / W25Q512) |

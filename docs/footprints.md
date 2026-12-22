@@ -2,7 +2,7 @@
 
 # Footprints
 
-Status of the footprint of every part in the KiCad schematic (109 symbols, December 2026). "ok" means the footprint exists in KiCad 10 and its pad names match the symbol pins. "check" means the package must still be compared with the datasheet or the drawing of the part that will be bought, before boards are ordered.
+Status of the footprint of every part in the KiCad schematic (111 symbols, December 2026). "ok" means the footprint exists in KiCad 10 and its pad names match the symbol pins. "check" means the package must still be compared with the datasheet or the drawing of the part that will be bought, before boards are ordered.
 
 | Reference | Part | Footprint | Status | Note |
 | --- | --- | --- | --- | --- |

@@ -121,7 +121,7 @@ The full microcontroller and connector pinout is in [docs/pinout.md](docs/pinout
 | Discrete charger + boost + LDO instead of a power-bank IC | no light-load auto-shutdown; 5 V boost runs only while flashing; all parts sold in Ukraine; estimated ~7 mAh per flash → 50–60 flashes per charge |
 | Encoder + OLED | operation in gloves without a touchscreen |
 | 2-layer, 1.6 mm board | top layer for components and signals, bottom layer a solid ground plane — sufficient even for USB |
-| Parts available in Ukraine, hand-solderable packages | every part has two sources reachable from Ukraine; 0603 passives (1206 where voltage derating or current needs it) and leaded ICs allow hand assembly |
+| Parts available in Ukraine, hand-solderable packages | the goal is two sources reachable from Ukraine for every part (open items are listed in `docs/parts.md`); 0603 passives (1206 where voltage derating or current needs it) and leaded ICs allow hand assembly |
 
 More detail with calculations is in [docs/decisions.md](docs/decisions.md); numeric requirements are in [docs/requirements.md](docs/requirements.md).
 
@@ -179,7 +179,7 @@ A hierarchical schematic, one sheet per functional block:
 Before routing, design rules are set in Altium so that DRC catches errors automatically:
 
 - USB differential pairs — routed as pairs, short and length-matched. The link is USB 2.0 Full Speed (12 Mbit/s), so traces of a few centimetres are electrically short; a true 90 Ω pair on a 2-layer 1.6 mm board would need traces of roughly 0.8–1 mm, too wide for 0.5 mm LQFP pins and USB-C pads. Coplanar ground on both sides of the pair is used instead;
-- 5 V power traces to the drone — at least 0.5 mm wide;
+- 5 V power traces to the drone — at least 0.8 mm wide;
 - clearances and minimum sizes — matched to the PCB manufacturer's capabilities;
 - layer stack: 2 layers, FR-4, 1.6 mm.
 
@@ -246,7 +246,7 @@ Every document has a Ukrainian version next to it, with the `.ua.md` suffix. Eve
 - [x] Concept, requirements, architecture and component selection
 - [x] Pinout verified in STM32CubeMX ([`firmware/cubemx/FieldFlash.ioc`](firmware/cubemx/FieldFlash.ioc))
 - [ ] Component libraries in Altium
-- [ ] Schematic — in KiCad: all six sheets (`01_MCU` … `06_UI`) drawn and ERC-checked (0 violations); next the PCB layout
+- [ ] Schematic — in KiCad: all six sheets (`01_MCU` … `06_UI`) drawn and ERC-checked (0 violations); first-pass PCB placement done, routing not started
 - [ ] Board placement and routing
 - [ ] DRC, manufacturing files, 3D render
 - [ ] Enclosure

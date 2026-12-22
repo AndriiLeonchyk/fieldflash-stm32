@@ -559,7 +559,7 @@
         "clearance": 0.2,
         "diff_pair_gap": 0.2,
         "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.4,
+        "diff_pair_width": 0.3,
         "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
@@ -567,7 +567,7 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 2,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.4,
+        "track_width": 0.3,
         "tuning_profile": "",
         "via_diameter": 0.6,
         "via_drill": 0.3,
@@ -582,47 +582,59 @@
     "netclass_patterns": [
       {
         "netclass": "Power",
-        "pattern": "*VBUS*"
+        "pattern": "/02_Power/VBUS"
       },
       {
         "netclass": "Power",
-        "pattern": "*VBAT*"
+        "pattern": "/03_USB_PC/VBUS_RAW"
       },
       {
         "netclass": "Power",
-        "pattern": "*3V3*"
+        "pattern": "/01_MCU/VDDA"
       },
       {
         "netclass": "Power",
-        "pattern": "*VDDA*"
+        "pattern": "+3V3"
       },
       {
         "netclass": "Power_heavy",
-        "pattern": "*VSYS*"
+        "pattern": "/02_Power/VSYS"
       },
       {
         "netclass": "Power_heavy",
-        "pattern": "*5V_BOOST*"
+        "pattern": "/01_MCU/VBAT"
       },
       {
         "netclass": "Power_heavy",
-        "pattern": "*TGT_VBUS*"
+        "pattern": "Net-(J1-Pin_1)"
+      },
+      {
+        "netclass": "Power_heavy",
+        "pattern": "Net-(D3-A)"
+      },
+      {
+        "netclass": "Power_heavy",
+        "pattern": "*5V_BOOST"
+      },
+      {
+        "netclass": "Power_heavy",
+        "pattern": "/04_Target/TGT_VBUS"
       },
       {
         "netclass": "USB",
-        "pattern": "*USB_DP*"
+        "pattern": "*/USB_DP"
       },
       {
         "netclass": "USB",
-        "pattern": "*USB_DM*"
+        "pattern": "*/USB_DM"
       },
       {
         "netclass": "USB",
-        "pattern": "*TGT_DP*"
+        "pattern": "*/TGT_USB_DP"
       },
       {
         "netclass": "USB",
-        "pattern": "*TGT_DM*"
+        "pattern": "*/TGT_USB_DM"
       }
     ]
   },

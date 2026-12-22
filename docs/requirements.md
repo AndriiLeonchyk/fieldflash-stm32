@@ -33,7 +33,7 @@ In one minute, restore a supported drone or UGV to the unit's reference firmware
 | Drain when switched off | ~55 µA | estimate: RTC backup LDO, RTC, charger leakage, battery divider, boost feedback divider; a 500 mAh charge lasts about a year in storage |
 | Board size | ~45×75 mm | |
 | Battery pocket | up to 34×50×6 mm | fits cells from ~500 mAh (502535 class) to ~1000 mAh (603450 class) |
-| Enclosure size | ~50×82×19 mm | estimate: stack-up in [decisions.md](decisions.md) |
+| Enclosure size | ~50×82×20 mm | estimate: stack-up in [decisions.md](decisions.md) |
 | Radio modules | none | security requirement |
 | Operating temperature | to be defined | open question |
 

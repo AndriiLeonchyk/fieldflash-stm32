@@ -21,9 +21,9 @@
 | Y2 | 32.768 kHz, 3215, 6 pF | `Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm` | ok | Epson FC-135R має розмір 3,2 × 1,5 мм. |
 | FB1 | BLM18PG121SN1 | `Inductor_SMD:L_0603_1608Metric` | ok |  |
 | J2 | USB-C, HRO TYPE-C-31-M-12 | `Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12` | ok | Власне посадкове місце KiCad для цієї деталі. Універсальні 16-контактні гнізда треба порівняти з кресленням HRO (відкритий пункт у requirements.md). |
-| J4 | USB-A, Würth 614004134726 | `Connector_USB:USB_A_Wuerth_614004134726_Horizontal` | звірити | Звірити з гніздом, яке купуємо, до замовлення плат. |
+| J4 | USB-A, Connfly DS1095 (пласке, кутове) | `Connector_USB:USB_A_Connfly_DS1095` | ok | Площадки збігаються з кресленням Connfly. У Molex 67643 у KiCad ті самі положення площадок. Куплену деталь звірити до замовлення плат. |
 | J5 | JST SM08B-SRSS-TB | `Connector_JST:JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal` | ok |  |
-| J1 | JST PH 2 pin, side entry | `Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal` | ok | Роз'єм акумулятора; полярність штекера куплених елементів перевіряється мультиметром. |
+| J1 | JST PH 2 pin, side entry | `Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal` | ok | Роз'єм акумулятора, на нижньому боці; полярність штекера куплених елементів перевіряється мультиметром. |
 | J3 | SWD, 5 pin 2.54 mm | `Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical` | ok | Змінено в грудні 2026 з 1,27 мм: планки 2,54 мм легко купити, і до них підходять дротики Dupont від ST-Link. |
 | J6 | OLED header, 4 pin 2.54 mm | `Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical` | ok | Порядок виводів модуля перевіряється перед паянням. |
 | SW1 | Slide switch C&K OS102011MS2Q | `Button_Switch_THT:SW_Slide_SPDT_Straight_CK_OS102011MS2Q` | звірити | Місце — саме для цієї деталі. В Україні вона є на Prom.ua приблизно по 156–160 грн (два продавці, оцінка); RCS Components має її й аналог KLS у каталозі, але немає в наявності. Дешевший універсальний повзунковий перемикач потребує власного посадкового місця. |

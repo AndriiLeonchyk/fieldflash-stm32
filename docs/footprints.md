@@ -21,9 +21,9 @@ Status of the footprint of every part in the KiCad schematic (111 symbols, Decem
 | Y2 | 32.768 kHz, 3215, 6 pF | `Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm` | ok | Epson FC-135R is 3.2 × 1.5 mm. |
 | FB1 | BLM18PG121SN1 | `Inductor_SMD:L_0603_1608Metric` | ok |  |
 | J2 | USB-C, HRO TYPE-C-31-M-12 | `Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12` | ok | KiCad's own footprint for this part. Generic 16-pin receptacles must be compared with the HRO drawing (open item in requirements.md). |
-| J4 | USB-A, Würth 614004134726 | `Connector_USB:USB_A_Wuerth_614004134726_Horizontal` | check | Compare with the receptacle actually bought before ordering boards. |
+| J4 | USB-A, Connfly DS1095 (flat, right angle) | `Connector_USB:USB_A_Connfly_DS1095` | ok | Pads match the Connfly drawing. Molex 67643 has the same pad positions in KiCad. Check the part actually bought before ordering boards. |
 | J5 | JST SM08B-SRSS-TB | `Connector_JST:JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal` | ok |  |
-| J1 | JST PH 2 pin, side entry | `Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal` | ok | Battery connector; the polarity of the bought cell's plug is checked with a meter. |
+| J1 | JST PH 2 pin, side entry | `Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal` | ok | Battery connector, on the bottom side; the polarity of the bought cell's plug is checked with a meter. |
 | J3 | SWD, 5 pin 2.54 mm | `Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical` | ok | Changed in December 2026 from 1.27 mm: 2.54 mm headers are easy to buy and fit the Dupont cables of a ST-Link. |
 | J6 | OLED header, 4 pin 2.54 mm | `Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical` | ok | Module pin order is checked before soldering. |
 | SW1 | Slide switch C&K OS102011MS2Q | `Button_Switch_THT:SW_Slide_SPDT_Straight_CK_OS102011MS2Q` | check | The footprint is for this exact part. In Ukraine it is on Prom.ua at about 156–160 UAH (two sellers, estimate); RCS Components lists it and a KLS equivalent but out of stock. A cheaper generic slide switch would need its own footprint. |

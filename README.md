@@ -106,7 +106,7 @@ flowchart LR
 | User interface | 0.96" OLED module (I2C, 4 pins), rotary encoder with button, LED | works in gloves, readable outdoors |
 | Connectors | USB-C (PC), USB-A receptacle (drone), JST-SH 8-pin | USB flashing with the operator's usual cable, UART, SWD, ESC |
 
-Board size is about 45×75 mm; the enclosure is about 50×82×19 mm, with a pocket for a battery of up to 34×50×6 mm under the board.
+Board size is about 45×75 mm; the enclosure is about 50×82×20 mm, with a pocket for a battery of up to 34×50×6 mm under the board.
 
 The full microcontroller and connector pinout is in [docs/pinout.md](docs/pinout.md).
 

@@ -3310,7 +3310,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_USB:USB_A_Wuerth_614004134726_Horizontal"
+		(property "Footprint" "Connector_USB:USB_A_Connfly_DS1095"
 			(at 177.8 50.8 0)
 			(hide yes)
 			(show_name no)

@@ -22,10 +22,10 @@ Status: **2+** = at least two sellers list the exact part; **1** = one seller or
 | D5 | SMAJ5.0A | Prom: КОНДЕНСАТОР 3.4, Філур 5.5, LeChat 7.5; RCS: Littelfuse listed, Diodes on order (min 140) | 2+ | |
 | FB1 | BLM18PG121SN1 | Prom: Філур 3.7 (BLM18PG121SN1D) | 1 | Find a second seller or pick an equal 0603 bead (120 Ω at 100 MHz, ≥ 0.5 A). |
 | J2 | HRO TYPE-C-31-M-12 | Prom: Філур 18.3; generic 16-pin receptacles at 5–42; RCS: listed, out of stock | 2+ | Generic ones must be compared with the HRO drawing (footprints.md). |
-| J4 | USB-A, right angle, THT | Prom: GCT USB1125-GF-B at ЗНАКОМО 94.5 (also a 40-pack at Giga.LUXE); generic 4-pin THT from 4.9 (Techline), 12.9 (RadioStore) | open | The Würth 614004134726 of the current footprint was not found. KiCad has no footprint for the GCT part: draw it from the GCT datasheet before ordering boards, or choose a generic part whose drawing is available. |
+| J4 | USB-A, right angle, THT, flat (DS1095-WNR0 or Molex 67643) | Prom: DS1095-WNR0 at Giga.LUXE, 30 pcs for 2 900; Molex 67643-0910 (20 pcs, 3 100) at Giga.LUXE and 67643-3910 (20 pcs, 3 600) at Iskra; RCS Components: DS1095-01-WNR0 on order, 16.96 without VAT, from 78 pcs, 31–60 days | 2+ | Sold only in packs. The drawing checked is DS1095-WNR0. GCT USB1125 does not fit this footprint and is marked "not recommended for new designs". |
 | J5 | JST SM08B-SRSS-TB | RCS: SM08B-SRSS-TB(LF)(SN), on order 14–28 days; Prom: only BM08B (top entry) and the SM series in other pin counts | 1 | The side-entry SM08B is the footprint. The BM08B has another pin layout: do not substitute. Ready cables with an 8-pin SH plug cost about 24 (Prom). |
-| J1 | JST S2B-PH-K-S | Prom: Spot 118, Houzee 121, OnWay 123 (packs of 5) | 2+ | The battery comes with its own plug: match the plug and the polarity. |
-| J3 | 5-pin 2.54 mm header (SWD) | Prom: pin strips 2.54 mm from 3.5 (TRACKER-PI), 18 for 1×40 (LeChat), more | 2+ | Changed in December 2026 from 1.27 mm: the common 2.54 mm strip fits ST-Link Dupont cables. |
+| J1 | JST S2B-PH-K-S | Prom: Spot 118, Houzee 121, OnWay 123 (packs of 5) | 2+ | Mounted on the bottom side. The battery comes with its own plug: match the plug and the polarity. |
+| J3 | 5-pin 2.54 mm header (SWD) | Prom: pin strips 2.54 mm from 3.5 (TRACKER-PI), 18 for 1×40 (LeChat), more | 2+ | Changed in December 2026 from 1.27 mm: the common 2.54 mm strip fits ST-Link Dupont cables. Left unfitted in a finished device (too tall for the case). |
 | J6 + OLED | 0.96" I2C OLED module, 4 pins | Prom: MENstudio 120, magaz_ua23 169 | 2+ | Some modules use the SSD1315 instead of the SSD1306; the driver must handle both. |
 | SW3 | EC11 encoder with button | Prom: Магазин Радіодеталей 28, Колайдер 28, Printek 52; RCS: 95 | 2+ | Take the 20-pulse, 20-detent version with a shaft that fits the 20 mm footprint. |
 | SW1 | slide switch, SPDT (C&K OS102011MS2Q footprint) | Prom: C&K 156–160 (December, earlier check); cheap MSK-12C02 at 5; RCS: out of stock | 1 | The MSK-12C02 is not pad-compatible. Decide: keep the C&K, or change the footprint to a cheap switch. |
@@ -58,6 +58,6 @@ Capacitors of 10 µF and more lose capacity under DC bias: take parts rated at l
 
 ## What this changes
 
-1. **Open items:** Y1 and Y2 (crystals), J4 (a USB-A with a known drawing), SW1 and the battery need a decision. L1 and SW2 are only out of stock for now: the design keeps its parts and does not change for a temporary gap. J3 became a 2.54 mm header (a design choice for ST-Link cables).
+1. **Open items:** Y1 and Y2 (crystals), SW1 and the battery need a decision. L1 and SW2 are only out of stock for now: the design keeps its parts and does not change for a temporary gap. J3 became a 2.54 mm header (a design choice for ST-Link cables).
 2. **To check before ordering:** genuine STM32 and Winbond chips (S3), the exposed pad of the TP4056, the SS34 package, the FC-135R crystal in Europe (a distributor that ships to Ukraine).
 3. A rough sum of the listed prices for the chips, connectors, OLED, encoder, switch and battery is about 1500 UAH per board at the Prom prices, without passives, the PCB and delivery (a crude estimate, not a quote).

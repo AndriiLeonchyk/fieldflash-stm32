@@ -120,7 +120,7 @@ The full microcontroller and connector pinout is in [docs/pinout.md](docs/pinout
 | Loading "like a USB stick" via `INBOX` | familiar to the administrator, yet only verified files reach working storage |
 | Discrete charger + boost + LDO instead of a power-bank IC | no light-load auto-shutdown; 5 V boost runs only while flashing; all parts sold in Ukraine; estimated ~7 mAh per flash → 50–60 flashes per charge |
 | Encoder + OLED | operation in gloves without a touchscreen |
-| 2-layer, 1.6 mm board | top layer for components and signals, bottom layer a solid ground plane — sufficient even for USB |
+| 4-layer, 1.6 mm board | parts and signals outside, solid ground and 3.3 V planes inside: every signal has a short return path |
 | Parts available in Ukraine, hand-solderable packages | the goal is two sources reachable from Ukraine for every part (open items are listed in `docs/parts.md`); 0603 passives (1206 where voltage derating or current needs it) and leaded ICs allow hand assembly |
 
 More detail with calculations is in [docs/decisions.md](docs/decisions.md); numeric requirements are in [docs/requirements.md](docs/requirements.md).
@@ -178,10 +178,10 @@ A hierarchical schematic, one sheet per functional block:
 
 Before routing, design rules are set in Altium so that DRC catches errors automatically:
 
-- USB differential pairs — routed as pairs, short and length-matched. The link is USB 2.0 Full Speed (12 Mbit/s), so traces of a few centimetres are electrically short; a true 90 Ω pair on a 2-layer 1.6 mm board would need traces of roughly 0.8–1 mm, too wide for 0.5 mm LQFP pins and USB-C pads. Coplanar ground on both sides of the pair is used instead;
+- USB differential pairs — routed as pairs, short, without vias, over the solid inner ground. The link is USB 2.0 Full Speed (12 Mbit/s), so traces of a few centimetres are electrically short and an exact 90 Ω is not required;
 - 5 V power traces to the drone — at least 0.8 mm wide;
 - clearances and minimum sizes — matched to the PCB manufacturer's capabilities;
-- layer stack: 2 layers, FR-4, 1.6 mm.
+- layer stack: 4 layers (signals, ground, 3.3 V, signals), FR-4, 1.6 mm.
 
 ### 4. Placement and routing — `hardware/altium/FieldFlash.PcbDoc`
 
@@ -194,7 +194,7 @@ Routing goes from the most critical nets to the least critical, by hand:
 5. **Power circuits** — compact MT3608 switching loop (input capacitor, inductor, diode, output capacitor close together), wide 5 V traces.
 6. All other signals.
 
-The bottom layer is a solid ground plane, uncut under USB, SPI and the crystal; every ground pad has a via to ground next to it.
+The first inner layer is a solid ground plane without tracks; every ground pad has a via to it close by.
 
 ### 5. Checks and manufacturing files — `hardware/outputs/`
 
@@ -247,7 +247,7 @@ Every document has a Ukrainian version next to it, with the `.ua.md` suffix. Eve
 - [x] Concept, requirements, architecture and component selection
 - [x] Pinout verified in STM32CubeMX ([`firmware/cubemx/FieldFlash.ioc`](firmware/cubemx/FieldFlash.ioc))
 - [ ] Component libraries in Altium
-- [ ] Schematic — in KiCad: all six sheets (`01_MCU` … `06_UI`) drawn and ERC-checked (0 violations); PCB placed and routed in a first pass (DRC: 0 errors, silkscreen warnings left)
+- [ ] Schematic — in KiCad: all six sheets (`01_MCU` … `06_UI`) drawn and ERC-checked (0 violations); PCB placed and routed on four layers (DRC: 0 errors, 0 warnings)
 - [ ] Board placement and routing
 - [ ] DRC, manufacturing files, 3D render
 - [ ] Enclosure

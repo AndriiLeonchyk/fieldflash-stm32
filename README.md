@@ -176,16 +176,16 @@ A hierarchical schematic, one sheet per functional block:
 
 ### 3. Board rules
 
-Before routing, design rules are set in Altium so that DRC catches errors automatically:
+Before routing, design rules are set so that DRC catches errors automatically:
 
 - USB differential pairs — routed as pairs, short, without vias, over the solid inner ground. The link is USB 2.0 Full Speed (12 Mbit/s), so traces of a few centimetres are electrically short and an exact 90 Ω is not required;
 - 5 V power traces to the drone — at least 0.8 mm wide;
 - clearances and minimum sizes — matched to the PCB manufacturer's capabilities;
 - layer stack: 4 layers (signals, ground, 3.3 V, signals), FR-4, 1.6 mm.
 
-### 4. Placement and routing — `hardware/altium/FieldFlash.PcbDoc`
+### 4. Placement and routing — `hardware/kicad/FieldFlash.kicad_pcb`
 
-Routing goes from the most critical nets to the least critical, by hand:
+Routing goes from the most critical nets to the least critical:
 
 1. **USB** — short, length-matched pairs with no vias and ground pour on both sides, ESD protection next to the connector.
 2. **Crystal** — right next to PH0/PH1, solid ground underneath.
@@ -198,17 +198,17 @@ The first inner layer is a solid ground plane without tracks; every ground pad h
 
 ### 5. Checks and manufacturing files — `hardware/outputs/`
 
-After a clean DRC/ERC, a single `FieldFlash.OutJob` file generates everything needed for manufacturing and review:
+After a clean DRC/ERC, a single script, `hardware/outputs/build.py`, generates everything needed for manufacturing and review:
 
 - Gerber and drill files;
 - bill of materials (BOM) and pick-and-place file for automated assembly;
 - schematic and board drawings as PDF;
 - STEP model of the board for enclosure design;
-- 3D renders of the finished device.
+- 3D renders of the board.
 
 ### 6. Enclosure — `hardware/mechanical/`
 
-The board's STEP model from Altium is imported into FreeCAD / Fusion 360, where the enclosure (PETG or TPU) is designed around it, with a window for the OLED and an opening for the encoder.
+The board's STEP model from `hardware/outputs/` is imported into FreeCAD / Fusion 360, where the enclosure (PETG or TPU) is designed around it, with a window for the OLED and an opening for the encoder.
 
 ## Repository structure
 
@@ -247,9 +247,9 @@ Every document has a Ukrainian version next to it, with the `.ua.md` suffix. Eve
 - [x] Concept, requirements, architecture and component selection
 - [x] Pinout verified in STM32CubeMX ([`firmware/cubemx/FieldFlash.ioc`](firmware/cubemx/FieldFlash.ioc))
 - [ ] Component libraries in Altium
-- [ ] Schematic — in KiCad: all six sheets (`01_MCU` … `06_UI`) drawn and ERC-checked (0 violations); PCB placed and routed on four layers (DRC: 0 errors, 0 warnings)
-- [ ] Board placement and routing
-- [ ] DRC, manufacturing files, 3D render
+- [x] Schematic — in KiCad: all six sheets (`01_MCU` … `06_UI`) drawn and ERC-checked (0 violations)
+- [x] Board placement and routing — in KiCad, on four layers (DRC: 0 errors, 0 warnings)
+- [x] Manufacturing files and 3D render ([`hardware/outputs/`](hardware/outputs/)); the board has not been manufactured or measured yet
 - [ ] Enclosure
 - [ ] Firmware: SWD, menu, USB DFU, ArduPilot protocol, MAVLink
 - [ ] Python tool for `.pkg` packages

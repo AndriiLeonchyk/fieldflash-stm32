@@ -7,6 +7,13 @@
 		(legacy_teardrops no)
 	)
 	(paper "A4")
+	(title_block
+		(title "FieldFlash")
+		(date "2026-12-23")
+		(rev "A")
+		(company "Andrii Leonchyk")
+		(comment 1 "Hardware licence: CERN-OHL-P-2.0")
+	)
 	(layers
 		(0 "F.Cu" signal)
 		(4 "In1.Cu" power)

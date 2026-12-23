@@ -2244,7 +2244,7 @@
 			)
 		)
 		(property "Value" "USBLC6-2SC6"
-			(at 95.25 102.87 0)
+			(at 95.25 113.03 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2577,7 +2577,7 @@
 	)
 	(symbol
 		(lib_id "Diode:SMAJ5.0A")
-		(at 81.28 78.74 270)
+		(at 109.22 78.74 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2587,7 +2587,7 @@
 		(dnp no)
 		(uuid "5db56147-d261-4905-a702-dde769e03781")
 		(property "Reference" "D5"
-			(at 83.82 77.47 0)
+			(at 111.76 77.47 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2598,7 +2598,7 @@
 			)
 		)
 		(property "Value" "SMAJ5.0A"
-			(at 83.82 80.01 0)
+			(at 111.76 80.01 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2609,7 +2609,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_SMA"
-			(at 81.28 78.74 0)
+			(at 109.22 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2620,7 +2620,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.littelfuse.com/media?resourcetype=datasheets&itemid=75e32973-b177-4ee3-a0ff-cedaf1abdb93&filename=smaj-datasheet"
-			(at 81.28 78.74 0)
+			(at 109.22 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2631,7 +2631,7 @@
 			)
 		)
 		(property "Description" "400W unidirectional Transient Voltage Suppressor, 5.0Vr, SMA(DO-214AC)"
-			(at 81.28 78.74 0)
+			(at 109.22 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2658,7 +2658,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 81.28 82.55 0)
+		(at 109.22 82.55 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2668,7 +2668,7 @@
 		(dnp no)
 		(uuid "429093c0-1439-4838-b104-986b83752061")
 		(property "Reference" "#PWR40"
-			(at 81.28 88.9 0)
+			(at 109.22 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2679,7 +2679,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 81.28 86.36 0)
+			(at 109.22 86.36 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2689,7 +2689,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 81.28 82.55 0)
+			(at 109.22 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2700,7 +2700,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 81.28 82.55 0)
+			(at 109.22 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2711,7 +2711,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 81.28 82.55 0)
+			(at 109.22 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2735,7 +2735,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 96.52 73.66 90)
+		(at 124.46 73.66 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2745,7 +2745,7 @@
 		(dnp no)
 		(uuid "89d33fb7-a4a4-43b6-b7b5-e32d4f7e63a5")
 		(property "Reference" "R44"
-			(at 96.52 71.12 0)
+			(at 124.46 71.12 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2755,7 +2755,7 @@
 			)
 		)
 		(property "Value" "0.47"
-			(at 96.52 76.2 0)
+			(at 124.46 76.2 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2765,7 +2765,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
-			(at 96.52 73.66 0)
+			(at 124.46 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2776,7 +2776,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 96.52 73.66 0)
+			(at 124.46 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2787,7 +2787,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 96.52 73.66 0)
+			(at 124.46 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2814,7 +2814,7 @@
 	)
 	(wire
 		(pts
-			(xy 66.04 73.66) (xy 81.28 73.66)
+			(xy 66.04 73.66) (xy 109.22 73.66)
 		)
 		(stroke
 			(width 0)
@@ -2824,7 +2824,7 @@
 	)
 	(wire
 		(pts
-			(xy 81.28 73.66) (xy 81.28 74.93)
+			(xy 109.22 73.66) (xy 109.22 74.93)
 		)
 		(stroke
 			(width 0)
@@ -2833,14 +2833,14 @@
 		(uuid "29ca0f05-6500-4341-93dc-b964cd0efaa7")
 	)
 	(junction
-		(at 81.28 73.66)
+		(at 109.22 73.66)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "1a7ef89d-f4d6-49e5-b8bd-c76963e6b427")
 	)
 	(wire
 		(pts
-			(xy 81.28 73.66) (xy 92.71 73.66)
+			(xy 109.22 73.66) (xy 120.65 73.66)
 		)
 		(stroke
 			(width 0)
@@ -2850,7 +2850,7 @@
 	)
 	(wire
 		(pts
-			(xy 100.33 73.66) (xy 111.76 73.66)
+			(xy 128.27 73.66) (xy 139.7 73.66)
 		)
 		(stroke
 			(width 0)
@@ -2860,7 +2860,7 @@
 	)
 	(hierarchical_label "VBUS"
 		(shape output)
-		(at 111.76 73.66 0)
+		(at 139.7 73.66 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2880,7 +2880,7 @@
 		(uuid "c296333b-0b1b-48e8-8df3-9c3257770df8")
 	)
 	(label "VBUS_RAW"
-		(at 88.9 99.06 90)
+		(at 88.9 99.06 0)
 		(effects
 			(font
 				(size 1.27 1.27)

@@ -1,0 +1,51 @@
+Item,Quantity,References,Part to buy,Footprint,Note
+1,2,"C1,C2",10 uF 0603 ceramic,C_0603_1608Metric,"X5R or X7R, rated 10 V or more"
+2,5,"C3,C4,C5,C6,C14",1 uF 0603 ceramic,C_0603_1608Metric,"X5R or X7R, rated 10 V or more"
+3,3,"C7,C8,C26",22 uF 1206 ceramic,C_1206_3216Metric,"16 V, X5R, for example Samsung CL31A226KOHNNNE"
+4,11,"C9,C10,C11,C12,C18,C19,C24,C27,C28,C29,C30",100 nF 0603 ceramic,C_0603_1608Metric,"X7R, rated 16 V or more"
+5,2,"C13,C25",4.7 uF 0603 ceramic,C_0603_1608Metric,"X5R or X7R, rated 10 V or more"
+6,1,C15,10 nF 0603 ceramic,C_0603_1608Metric,"X7R, rated 16 V or more"
+7,2,"C16,C17",2.2 uF 0603 ceramic,C_0603_1608Metric,"X5R or X7R, rated 10 V or more"
+8,2,"C20,C21",15 pF 0603 C0G,C_0603_1608Metric,
+9,2,"C22,C23",5.6 pF 0603 C0G,C_0603_1608Metric,tune by measuring the clock drift
+10,1,D1,red LED 0603,LED_0603_1608Metric,
+11,2,"D2,D3",SS34,D_SMA,SMA package
+12,1,D4,LED 0603,LED_0603_1608Metric,"red, yellow or yellow-green; blue and white are too dim here"
+13,1,D5,SMAJ5.0A,D_SMA,
+14,1,FB1,BLM18PG121SN1D,L_0603_1608Metric,120 ohm at 100 MHz
+15,1,J1,JST S2B-PH-K-S,JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal,mounted on the bottom side
+16,1,J2,HRO TYPE-C-31-M-12,USB_C_Receptacle_HRO_TYPE-C-31-M-12,
+17,1,J3,1x5 pin header 2.54 mm,PinHeader_1x05_P2.54mm_Vertical,for flashing; leave unfitted in a finished device
+18,1,J4,Connfly DS1095-WNR0,USB_A_Connfly_DS1095,
+19,1,J5,JST SM08B-SRSS-TB,JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal,do not substitute BM08B
+20,1,J6,1x4 pin header 2.54 mm,PinHeader_1x04_P2.54mm_Vertical,for the 0.96 inch I2C OLED module; check that its pins are GND VCC SCL SDA
+21,1,L1,Taiyo Yuden NRS5020T4R7MMGJ,L_Taiyo-Yuden_NR-50xx_HandSoldering,or Sunlord SWPA5020S4R7MT
+22,1,Q1,AO3401A,SOT-23,
+23,3,"R1,R13,R14",5.1 kohm 0603 resistor,R_0603_1608Metric,
+24,5,"R2,R17,R39,R40,R41",1 kohm 0603 resistor,R_0603_1608Metric,
+25,6,"R3,R4,R7,R22,R26,R27",100 kohm 0603 resistor,R_0603_1608Metric,
+26,1,R5,560 kohm 0603 resistor,R_0603_1608Metric,1 %: sets the 5 V output
+27,1,R6,75 kohm 0603 resistor,R_0603_1608Metric,1 %: sets the 5 V output
+28,1,R8,0 ohm 1206,R_1206_3216Metric,must carry up to 1.8 A
+29,2,"R9,R24",47 kohm 0603 resistor,R_0603_1608Metric,
+30,2,"R10,R25",68 kohm 0603 resistor,R_0603_1608Metric,
+31,1,R11,5.6 kohm 0603 resistor,R_0603_1608Metric,1 %: sets the charge temperature window
+32,1,R12,120 kohm 0603 resistor,R_0603_1608Metric,1 %: sets the charge temperature window
+33,10,"R15,R16,R20,R21,R23,R34,R35,R36,R37,R38",10 kohm 0603 resistor,R_0603_1608Metric,
+34,2,"R18,R19",470 kohm 0603 resistor,R_0603_1608Metric,
+35,6,"R28,R29,R30,R31,R32,R33",100 ohm 0603 resistor,R_0603_1608Metric,
+36,2,"R42,R43",4.7 kohm 0603 resistor,R_0603_1608Metric,
+37,1,R44,0.47 ohm 1206,R_1206_3216Metric,
+38,1,SW1,C&K OS102011MS2Q,SW_Slide_SPDT_Straight_CK_OS102011MS2Q,
+39,1,SW2,C&K PTS810,SW_SPST_PTS810,
+40,1,SW3,EC11 encoder with button,RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm,20 pulses and 20 detents
+41,1,TH1,NTC 10k B3950 on leads,SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm,MF52 class; glued to the battery cell
+42,1,U1,TP4056 (ESOP-8),SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm_ThermalVias,must have the exposed pad
+43,2,"U2,U3",ME6211C33M5G,SOT-23-5,
+44,1,U4,MT3608,SOT-23-6,SOT-23-6; any maker
+45,5,"U5,U8,U9,U10,U11",USBLC6-2SC6,SOT-23-6,
+46,1,U6,STM32F405RGT6,LQFP-64_10x10mm_P0.5mm,buy only from a seller that guarantees genuine parts
+47,1,U7,SY6280AAC,SOT-23-5,
+48,1,U12,W25Q256JVFIQ,SOIC-16W_7.5x10.3mm_P1.27mm,JV version; the older FV only after checking its datasheet; never JW: it is a 1.8 V part and 3.3 V destroys it
+49,1,Y1,8 MHz crystal 3225 4-pin 12 pF,Crystal_SMD_3225-4Pin_3.2x2.5mm_HandSoldering,no source found yet
+50,1,Y2,32.768 kHz crystal 3215 6 pF,Crystal_SMD_3215-2Pin_3.2x1.5mm,12.5 pF parts are not a substitute

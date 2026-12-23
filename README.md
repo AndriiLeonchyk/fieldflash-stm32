@@ -221,6 +221,7 @@ fieldflash-stm32/
 │   ├── decisions.md          key decisions and calculations
 │   ├── pinout.md             STM32 and drone connector pinout
 │   ├── footprints.md         footprint status of every part
+│   ├── package-format.md     layout of the signed .pkg and time files
 │   ├── parts.md              where to buy each part in Ukraine (two sources)
 │   ├── routing.md            PCB routing: widths, USB pairs, known compromises
 │   └── images/               renders, schematic and board screenshots
@@ -237,7 +238,8 @@ fieldflash-stm32/
 │   ├── tests/                host tests for core/
 │   └── cubemx/               STM32CubeMX project (pinout, clocks)
 └── tools/                    Python tool
-    └── fieldflash_pkg/       building and signing .pkg packages
+    ├── fieldflash_pkg/       building and signing .pkg packages
+    └── tests/                tests and signed reference files
 ```
 
 Every document has a Ukrainian version next to it, with the `.ua.md` suffix. Every main folder has its own `README.md` (and `README.ua.md`) explaining what it contains and how to work with it. The English version is the primary one.
@@ -252,12 +254,12 @@ Every document has a Ukrainian version next to it, with the `.ua.md` suffix. Eve
 - [x] Manufacturing files and 3D render ([`hardware/outputs/`](hardware/outputs/)); the board has not been manufactured or measured yet
 - [ ] Enclosure
 - [ ] Firmware: SWD, menu, USB DFU, ArduPilot protocol, MAVLink
-- [ ] Python tool for `.pkg` packages
+- [x] Python tool for `.pkg` packages ([`tools/`](tools/), format in [docs/package-format.md](docs/package-format.md)); not tried with real firmware releases yet
 
 ## Security
 
 - The device flashes only **own or permitted** firmware carrying the unit's digital signature. The private key is held only by the administrator; the device contains only the public key.
-- Old profiles cannot be replayed: every package carries a version number, and the device rejects a package older than the version it already holds for that profile. To roll back on purpose, the administrator signs the older firmware again as a new version.
+- Old profiles cannot be replayed: every package carries a version number, and the device rejects a package older than the highest version it has accepted for that profile. A new device, or one whose profiles were all erased, has nothing to compare with. To roll back on purpose, the administrator signs the older firmware again as a new version.
 - No radio modules — the device cannot be detected or attacked over the air.
 - After the programmer itself is flashed, flash read-out protection is enabled (RDP level 1). Updates are made only by the administrator; a BOOT0 button allows recovery after a failed update. A later bootloader will accept only signed updates. See [docs/decisions.md](docs/decisions.md#protecting-the-programmer-and-updating-its-firmware).
 - If the device may be lost or captured, the menu item "Erase all profiles" wipes the profiles, the log and the `INBOX` drive. Profiles will later be encrypted with a per-device key, so erasing the key makes them unreadable at once.

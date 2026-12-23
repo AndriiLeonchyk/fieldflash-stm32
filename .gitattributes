@@ -10,3 +10,6 @@
 # Altium text files
 *.PrjPcb  text eol=crlf
 *.OutJob  text eol=crlf
+
+# Signed test files must keep every byte
+tools/tests/vectors/* binary

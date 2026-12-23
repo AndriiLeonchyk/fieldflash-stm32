@@ -40,6 +40,14 @@ keys/
 *.pem
 *.key
 
+# --- Signed packages and their inputs: they hold the unit's firmware and settings ---
+*.pkg
+*.sig
+*.SIG
+*.apj
+*.param
+!tools/tests/vectors/*
+
 # --- OS and editors ---
 Thumbs.db
 .DS_Store

@@ -222,7 +222,7 @@ fieldflash-stm32/
 │   ├── pinout.md             STM32 and drone connector pinout
 │   ├── footprints.md         footprint status of every part
 │   ├── parts.md              where to buy each part in Ukraine (two sources)
-│   ├── routing.md            placement finish and routing plan
+│   ├── routing.md            PCB routing: widths, USB pairs, known compromises
 │   └── images/               renders, schematic and board screenshots
 ├── hardware/                 hardware
 │   ├── LICENSE               CERN-OHL-P-2.0 license (hardware)
@@ -247,7 +247,7 @@ Every document has a Ukrainian version next to it, with the `.ua.md` suffix. Eve
 - [x] Concept, requirements, architecture and component selection
 - [x] Pinout verified in STM32CubeMX ([`firmware/cubemx/FieldFlash.ioc`](firmware/cubemx/FieldFlash.ioc))
 - [ ] Component libraries in Altium
-- [ ] Schematic — in KiCad: all six sheets (`01_MCU` … `06_UI`) drawn and ERC-checked (0 violations); first-pass PCB placement done, routing not started
+- [ ] Schematic — in KiCad: all six sheets (`01_MCU` … `06_UI`) drawn and ERC-checked (0 violations); PCB placed and routed in a first pass (DRC: 0 errors, silkscreen warnings left)
 - [ ] Board placement and routing
 - [ ] DRC, manufacturing files, 3D render
 - [ ] Enclosure

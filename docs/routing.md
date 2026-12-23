@@ -1,66 +1,51 @@
 **English** | [Українська](routing.ua.md)
 
-# Placement finish and routing plan
+# PCB routing
 
-The board is placed and has no tracks yet. Work in KiCad, in the order below. After each step: press **B** (refill zones), run **Inspect → Design Rules Checker**, then save.
+First pass, December 2026. Every net is connected. DRC reports no errors, no unconnected items and no differences from the schematic; 154 silkscreen warnings remain. The board has not been manufactured or measured yet.
 
-## Before you start
+The tracks were laid by a script written for this board, not by hand. The boost converter, the crystals and the paths of both USB pairs were set by coordinates; the script found the paths of the other nets. Review the board in KiCad before ordering.
 
-- Commit the current board, so that any step can be undone.
-- Board coordinates below are the ones KiCad shows: the top-left corner of the board is at (100, 100) mm.
-- Track widths come from the net classes. Check them in **File → Board Setup → Net Classes**.
+| Top | Bottom (seen through the board) |
+| --- | --- |
+| ![Top copper](images/pcb-top.png) | ![Bottom copper](images/pcb-bottom.png) |
 
-| Net class | Width | Via (size / drill) |
+Orange: power. Light blue: USB. Red: signals. Grey: ground tracks. Green: ground pour.
+
+## Track widths
+
+| Nets | Width | Exceptions |
 | --- | --- | --- |
-| Default (signals) | 0.2 mm | 0.6 / 0.3 |
-| Power (VBUS, 3.3 V, VDDA) | 0.5 mm | 0.6 / 0.3 |
-| Power_heavy (battery, VSYS, boost, 5 V) | 0.8 mm or wider | 0.8 / 0.4 |
-| USB | 0.3 mm | no vias |
+| VSYS, VBAT, 5V_BOOST, TGT_VBUS | 0.8 mm | 0.6 mm at the MT3608 input and between paired vias; 0.3 mm in short sections next to small pads |
+| MT3608 switch node | 1.0 mm | — |
+| 3.3 V, VDDA, both VBUS nets | 0.5 mm | 0.25 mm next to small pads |
+| USB pairs | 0.2 mm, 0.2 mm gap | — |
+| Signals | 0.2 mm | — |
 
-## Step 1. The boost and port switch block (done)
+VSYS changes layers through two vias side by side.
 
-The block is already placed on the board. Look at it before routing (not to scale).
+## USB pairs
 
-```text
-   C26                    C7                R6
-                                     U4     R5
-   R23   U7             L1                     C8
-   R22   C25                             D3
-          ^                               |
-          +--------- 5 V, y 119.5 ---------+
-```
+| Pair | D+ | D− | Vias |
+| --- | --- | --- | --- |
+| To the PC | 50.2 mm | 46.2 mm | 0 |
+| To the drone | 48.6 mm | 46.3 mm | 0 |
 
-It was checked in a copy of the board: the connections of steps 2 and 3 were routed by script and passed DRC. The project board itself has no tracks. Ground vias were not part of that test.
+The lengths include the links between the double USB-C contacts and through the ESD arrays.
 
-## Step 2. Route the boost (short and wide)
+## Known compromises
 
-1. **Input:** C7 pin 1 to U4 pin 5 on top: down and right to y = 111.35, east, then down into the pin. Use 0.6 mm here, because the gap between U9 and the unused U4 pin 6 does not take 0.8 mm. Then C7 pin 1 to L1 pin 1, 0.8 mm or wider.
-2. **Switch node:** U4 pin 1 to the D3 anode and to L1 pin 2, 1.0 mm, top only.
-3. **Output loop:** D3 cathode to C8 pin 1 (1.0 mm), then C8 pin 2 to U4 pin 2 on top (0.8 mm), passing below the FB pin.
-4. **Ground:** 2 or 3 vias beside the ground pads of C7, C8 and U4.
-5. **Feedback:** U4 pin 3 to R5 pin 2 and R6 pin 1 (0.2 mm). Take 5 V for R5 pin 1 from C8 pin 1 with a 0.3 mm track.
-6. **5 V and port:** from C8 pin 1 along y = 119.5 west to U7 pin 5 and C25, 0.8 mm. Then U7 pin 1 to C26 and on to the USB-A VBUS pin, 0.8 mm.
+- **Ground under the MCU.** Signals cross on the bottom layer there. Ground copper covers only about 9 % of the bottom and 15 % of the top under the MCU body. The drone USB pair has no ground on the opposite layer for about half of its length (longest stretch 13 mm), the PC pair for up to 20 of 50 mm, and most of the SPI lines run without it too. There is no room for ground vias right at MCU pins 12, 18 and 63. At 12 Mbit/s USB should work (estimate); check USB, SPI and ADC noise on the prototype. Four layers with a solid inner ground would remove this problem.
+- **Tracks under the battery.** The bottom has power and signal tracks and vias where the LiPo lies. Put an insulating sheet (for example Kapton) over the whole battery pocket; solder mask alone is not enough.
+- **USB track width.** 0.2 mm instead of 0.3 mm: a wider PC pair does not fit without vias. Neither width gives 90 Ω on this board.
+- **32 kHz crystal.** OSC32_OUT has two vias and a short section on the bottom, because only one track fits between the 8 MHz crystal and the MCU pins.
+- **BOOT0 (57 mm), NRST (61 mm) and the encoder button (50 mm)** take detours. BOOT0 has a 10 kΩ pull-down.
+- **SPI to the flash:** 17 to 36 mm with two vias per line. Start at a low clock and raise it on the prototype.
 
-BOOST_EN (U4 pin 4) goes to the MCU later through a via; that path was not tested.
+## Before ordering boards
 
-## Step 3. Route the drone signals
-
-Route the JST-SH lines (VTREF, UART TX and RX, SWDIO, SWCLK, NRST, ESC) right after the boost, in 0.2 mm, from the protection arrays to their resistors. They fit: in the test, UART, SWDIO, NRST and ESC needed short sections on the bottom (1 or 2 vias each). Do not run them on top under the metal shell of the USB-A receptacle.
-
-## Step 4. The rest, in this order
-
-1. **8 MHz crystal** (Y1, C20, C21 to PH0 and PH1): short, no vias, no other signals next to it.
-2. **USB pairs:** PC side (J2, U5, PA11, PA12) and drone side (J4, U8, PB14, PB15). Two tracks side by side, about the same length, no vias, unbroken ground under them. USB-C has two D+ and two D- pads: join each pair at the connector.
-3. **MCU power:** the supply enters the capacitor pad first, then the pin. A ground via next to every capacitor. VCAP1 and VCAP2 as short as possible. At the LQFP pads narrow the 3.3 V and VDDA tracks to 0.3 mm or less.
-4. **32 kHz crystal** (Y2, C22, C23): same care as the 8 MHz one.
-5. **SPI to the flash:** short, over unbroken ground.
-6. **Power buses:** battery plug, R8, Q1, VSYS to the boost and the LDOs, VBUS from USB-C.
-7. **Remaining signals:** OLED, encoder, LED, buttons, SWD, sense dividers.
-8. **Top ground pour** on the free area and stitching vias, especially along the board edge and near the crystals.
-
-## Checks before calling it done
-
-- DRC: no errors and no unconnected items.
-- The bottom ground is not cut under USB, SPI or the crystals.
-- Every ground pad on top has a via nearby.
-- The 3D view shows nothing colliding.
+- Clean up the silkscreen.
+- Check the footprints against the parts actually bought, first of all those marked `check` in [footprints.md](footprints.md) (U1, D2, D3, L1, SW1), and the J1 polarity against the battery cable.
+- Check in the USB-A and encoder drawings whether their metal bodies touch the board: tracks and vias run under both.
+- Look at the board in the 3D viewer.
+- Generate Gerber files and check them in a separate viewer.
